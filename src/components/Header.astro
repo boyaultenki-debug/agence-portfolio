@@ -1,0 +1,88 @@
+---
+import Logo from './Logo.astro';
+
+interface Props {
+  agencyName: string;
+}
+const { agencyName } = Astro.props;
+
+const links = [
+  { href: '/projets/', label: 'Projets' },
+  { href: '/#secteurs', label: 'Secteurs' },
+  { href: '/services/', label: 'Services' },
+  { href: '/contact/', label: 'Contact' },
+];
+
+const path = Astro.url.pathname;
+const isCurrent = (href: string) => !href.includes('#') && path.startsWith(href);
+---
+
+<header class="wrap relative">
+  <div class="flex items-center justify-between gap-6 py-6 lg:py-8">
+    <a href="/" class="text-2xl" aria-label={`${agencyName}, accueil`}>
+      <Logo name={agencyName} />
+    </a>
+
+    <nav aria-label="Navigation principale" class="hidden md:block">
+      <ul class="flex items-center gap-8 text-base font-medium">
+        {
+          links.map((l) => (
+            <li>
+              <a
+                href={l.href}
+                class="link-hover"
+                aria-current={isCurrent(l.href) ? 'page' : undefined}
+              >
+                {l.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    <!-- Menu mobile sans JavaScript (élément <details>). -->
+    <details class="mobile-menu md:hidden">
+      <summary class="cursor-pointer list-none py-2 text-base font-medium">
+        <span class="menu-open">Menu</span><span class="menu-close">Fermer</span>
+      </summary>
+      <nav aria-label="Navigation principale (mobile)" class="absolute inset-x-0 z-20 border-b border-ink bg-white">
+        <ul class="wrap flex flex-col py-4">
+          {
+            links.map((l) => (
+              <li class="border-t border-ink first:border-t-0">
+                <a
+                  href={l.href}
+                  class="link-hover block py-4 text-2xl font-bold tracking-[-0.03em]"
+                  aria-current={isCurrent(l.href) ? 'page' : undefined}
+                >
+                  {l.label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+    </details>
+  </div>
+</header>
+
+<style>
+  .mobile-menu summary::-webkit-details-marker {
+    display: none;
+  }
+  .mobile-menu .menu-close {
+    display: none;
+  }
+  .mobile-menu[open] .menu-open {
+    display: none;
+  }
+  .mobile-menu[open] .menu-close {
+    display: inline;
+  }
+  [aria-current='page'] {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 6px;
+  }
+</style>

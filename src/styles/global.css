@@ -1,0 +1,287 @@
+@import 'tailwindcss';
+
+/* Inter Tight auto-hébergée (aucun appel à Google Fonts). Sous-ensembles latin + latin-ext. */
+@import '@fontsource/inter-tight/latin-400.css';
+@import '@fontsource/inter-tight/latin-500.css';
+@import '@fontsource/inter-tight/latin-700.css';
+@import '@fontsource/inter-tight/latin-ext-400.css';
+@import '@fontsource/inter-tight/latin-ext-500.css';
+@import '@fontsource/inter-tight/latin-ext-700.css';
+
+/*
+ * Design tokens « Swiss minimal ».
+ * On remet à zéro les palettes, ombres et arrondis de Tailwind pour qu'aucune
+ * classe hors charte (shadow-*, rounded-*, bg-blue-*…) ne puisse être utilisée.
+ */
+@theme {
+  --color-*: initial;
+  --color-white: #ffffff;
+  --color-ink: #111111;
+  --color-ink-2: #444444;
+  --color-muted: #888888;
+  --color-card: #f2f2f2;
+  --color-accent: #e4002b;
+  --color-transparent: transparent;
+  --color-current: currentColor;
+
+  --shadow-*: initial;
+  --inset-shadow-*: initial;
+  --drop-shadow-*: initial;
+  --text-shadow-*: initial;
+  --radius-*: initial;
+
+  --font-sans: 'Inter Tight', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+
+  --text-body: 1.125rem;
+  --text-body--line-height: 1.5;
+
+  --breakpoint-sm: 40rem;
+  --breakpoint-md: 48rem;
+  --breakpoint-lg: 64rem;
+  --breakpoint-xl: 80rem;
+  --breakpoint-2xl: 96rem;
+
+  --ease-out-soft: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    background: var(--color-white);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: var(--text-body);
+    line-height: 1.5;
+    font-weight: 400;
+  }
+
+  ::selection {
+    background: var(--color-ink);
+    color: var(--color-white);
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  /* Focus visible : contour accent, partout. */
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+}
+
+@layer components {
+  /* Conteneur : marges latérales 20px (mobile) → 64px (desktop). */
+  .wrap {
+    width: 100%;
+    max-width: 1920px;
+    margin-inline: auto;
+    padding-inline: 20px;
+  }
+  @media (min-width: 64rem) {
+    .wrap {
+      padding-inline: 64px;
+    }
+  }
+
+  /* Grille 12 colonnes, gouttière 24px. */
+  .grid-12 {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: 24px;
+  }
+
+  /* Grands titres. */
+  .display {
+    font-weight: 700;
+    letter-spacing: -0.045em;
+    line-height: 0.95;
+  }
+  .h1-hero {
+    font-size: clamp(2.75rem, 1.25rem + 5.2vw, 5.75rem);
+  }
+  .h1-page {
+    font-size: clamp(2.5rem, 1.4rem + 3.6vw, 4.5rem);
+  }
+  .h2 {
+    font-size: clamp(2rem, 1.4rem + 2vw, 3rem);
+  }
+  .h3 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+  }
+
+  .rule {
+    border-top: 1px solid var(--color-ink);
+  }
+
+  .eyebrow {
+    font-size: 0.875rem;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+  }
+
+  /* Boutons. */
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 16px 28px;
+    background: var(--color-ink);
+    color: var(--color-white);
+    font-weight: 500;
+    line-height: 1.2;
+    border: 0;
+    border-radius: 0;
+    cursor: pointer;
+    transition: background-color 150ms ease;
+  }
+  .btn-primary:hover {
+    background: var(--color-accent);
+  }
+
+  .btn-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-weight: 500;
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 6px;
+    transition: color 150ms ease;
+  }
+  .btn-link:hover {
+    color: var(--color-accent);
+  }
+
+  .link-hover {
+    transition: color 150ms ease;
+  }
+  .link-hover:hover {
+    color: var(--color-accent);
+  }
+
+  /* Placeholder à remplir : bien visible, sans sortir de la charte. */
+  .todo {
+    background: var(--color-ink);
+    color: var(--color-white);
+    padding: 0 0.3em;
+    font-weight: 500;
+  }
+
+  /* Texte riche (sections d'études de cas, intros de secteurs, pages légales). */
+  .prose-swiss {
+    color: var(--color-ink-2);
+    max-width: 68ch;
+  }
+  .prose-swiss > * + * {
+    margin-top: 1em;
+  }
+  .prose-swiss strong {
+    color: var(--color-ink);
+    font-weight: 700;
+  }
+  .prose-swiss a {
+    color: var(--color-ink);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+  }
+  .prose-swiss a:hover {
+    color: var(--color-accent);
+  }
+  .prose-swiss ul {
+    list-style: none;
+    padding: 0;
+  }
+  .prose-swiss ul > li {
+    padding-left: 1.25em;
+    position: relative;
+  }
+  .prose-swiss ul > li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.72em;
+    width: 0.5em;
+    height: 1px;
+    background: var(--color-ink);
+  }
+  .prose-swiss ol {
+    list-style: decimal;
+    padding-left: 1.25em;
+  }
+  .prose-swiss h2,
+  .prose-swiss h3 {
+    color: var(--color-ink);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1.15;
+    margin-top: 1.6em;
+  }
+  .prose-swiss h2 {
+    font-size: 1.5rem;
+  }
+  .prose-swiss h3 {
+    font-size: 1.25rem;
+  }
+
+  /* Zoom léger des captures au survol. */
+  .zoom-frame {
+    overflow: hidden;
+  }
+  .zoom-frame img {
+    transition: transform 600ms var(--ease-out-soft);
+  }
+  @media (hover: hover) {
+    .group:hover .zoom-frame img,
+    .zoom-frame:hover img {
+      transform: scale(1.03);
+    }
+  }
+}
+
+/* Apparition au scroll (fondu + 8px). N'agit que si le JS est actif et le mouvement autorisé. */
+@media (prefers-reduced-motion: no-preference) {
+  .js [data-reveal] {
+    opacity: 0;
+    transform: translateY(8px);
+    transition:
+      opacity 600ms var(--ease-out-soft),
+      transform 600ms var(--ease-out-soft);
+  }
+  .js [data-reveal].is-visible {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .zoom-frame img {
+    transform: none !important;
+  }
+}

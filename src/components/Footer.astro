@@ -1,0 +1,38 @@
+---
+import Logo from './Logo.astro';
+import type { Settings } from '../lib/content';
+
+interface Props {
+  settings: Settings;
+}
+const { settings } = Astro.props;
+const year = new Date().getFullYear();
+---
+
+<footer class="wrap mt-32 pb-10">
+  <div class="rule grid-12 gap-y-10 pt-10">
+    <div class="col-span-12 lg:col-span-5">
+      <a href="/" class="text-3xl"><Logo name={settings.nom} /></a>
+      <p class="mt-5 max-w-sm text-base text-ink-2">{settings.presentation}</p>
+    </div>
+    <div class="col-span-6 lg:col-span-3">
+      <h2 class="eyebrow text-ink-2">Contact</h2>
+      <ul class="mt-4 space-y-2 text-base">
+        <li><a class="link-hover" href={`mailto:${settings.email}`}>{settings.email}</a></li>
+        {settings.telephone && <li>{settings.telephone}</li>}
+        <li>{settings.ville}</li>
+      </ul>
+    </div>
+    <div class="col-span-6 lg:col-span-4">
+      <h2 class="eyebrow text-ink-2">Agence</h2>
+      <ul class="mt-4 space-y-2 text-base">
+        <li><a class="link-hover" href="/projets/">Projets</a></li>
+        <li><a class="link-hover" href="/services/">Services</a></li>
+        <li><a class="link-hover" href="/contact/">Contact</a></li>
+        <li><a class="link-hover" href="/mentions-legales/">Mentions légales</a></li>
+        <li><a class="link-hover" href="/confidentialite/">Confidentialité</a></li>
+      </ul>
+    </div>
+  </div>
+  <p class="mt-16 text-sm text-ink-2">© {year} {settings.nom}. Site sans cookie ni traceur.</p>
+</footer>

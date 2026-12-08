@@ -1,0 +1,20 @@
+---
+/**
+ * Titre de section numéroté : « 01 » en accent, filet de 1px au-dessus.
+ */
+interface Props {
+  number: string;
+  title: string;
+  id?: string;
+  as?: 'h1' | 'h2';
+}
+const { number, title, id, as: Tag = 'h2' } = Astro.props;
+---
+
+<div class="rule grid-12 gap-y-4 pt-5" data-reveal>
+  <span class="col-span-12 text-base font-medium text-accent md:col-span-2" aria-hidden="true">{number}</span>
+  <div class="col-span-12 flex flex-wrap items-end justify-between gap-6 md:col-span-10">
+    <Tag id={id} class="display h2">{title}</Tag>
+    <slot />
+  </div>
+</div>

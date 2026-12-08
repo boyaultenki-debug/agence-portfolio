@@ -1,0 +1,11 @@
+---
+interface Props {
+  name: string;
+  class?: string;
+}
+const { name, class: className = '' } = Astro.props;
+---
+
+<span class:list={['font-bold tracking-[-0.045em] leading-none', className]}
+  >{name}<span class="text-accent" aria-hidden="true">.</span></span
+>
