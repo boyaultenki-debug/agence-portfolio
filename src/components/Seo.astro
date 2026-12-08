@@ -38,8 +38,7 @@ if (breadcrumbs && breadcrumbs.length > 1) blocks.push(breadcrumbLd(breadcrumbs,
 
 <title>{title}</title>
 <meta name="description" content={description} />
-<link rel="canonical" href={canonical} />
-{noindex && <meta name="robots" content="noindex" />}
+{noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
 
 <meta property="og:type" content={type} />
 <meta property="og:locale" content="fr_FR" />

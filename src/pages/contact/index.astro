@@ -169,7 +169,10 @@ const crumbs = [
     outline-offset: 2px;
   }
   .field [aria-invalid='true'] {
-    border-color: var(--color-accent);
+    border-bottom-width: 2px;
+  }
+  .field textarea[aria-invalid='true'] {
+    border-width: 2px;
   }
   button[disabled] {
     opacity: 0.4;

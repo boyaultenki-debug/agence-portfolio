@@ -79,7 +79,7 @@ const description = data.resume || `${typeLabel(data.type)} réalisé par ${sett
   type="article"
   breadcrumbs={crumbs}
   jsonLd={JSON.parse(JSON.stringify(creativeWork))}
-  noindex={isDraft(project)}
+  noindex={isDraft(project) && import.meta.env.DEV}
 >
   {
     isDraft(project) && (
