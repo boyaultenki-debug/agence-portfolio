@@ -1,0 +1,44 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from './PageHeader.astro';
+import { LEGAL_UPDATED } from '../data/legal';
+
+interface Props {
+  title: string;
+  metaTitle: string;
+  description: string;
+  path: string;
+}
+const { title, metaTitle, description, path } = Astro.props;
+const crumbs = [
+  { name: 'Accueil', path: '/' },
+  { name: title, path },
+];
+---
+
+<BaseLayout title={metaTitle} description={description} breadcrumbs={crumbs}>
+  <PageHeader title={title} crumbs={crumbs} />
+  <div class="wrap mt-16">
+    <div class="rule grid-12 pt-8">
+      <div class="legal prose-swiss col-span-12 lg:col-span-8 lg:col-start-3">
+        <slot />
+        <p class="text-sm">Dernière mise à jour : {LEGAL_UPDATED}.</p>
+      </div>
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .legal :global(h2) {
+    font-size: 1.5rem;
+    margin-top: 2.5em;
+  }
+  .legal :global(h2:first-child) {
+    margin-top: 0;
+  }
+  .legal :global(dt) {
+    color: var(--color-ink);
+    font-weight: 500;
+    margin-top: 0.75em;
+  }
+</style>

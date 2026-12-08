@@ -1,0 +1,70 @@
+---
+import type { GetStaticPaths } from 'astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+import SectionTitle from '../../components/SectionTitle.astro';
+import CtaBlock from '../../components/CtaBlock.astro';
+import { getActiveSectors, getProjects, getSettings } from '../../lib/content';
+import { renderRichText } from '../../lib/markdoc';
+import { filled } from '../../lib/seo';
+
+// Seuls les secteurs ayant au moins un projet visible ont une page.
+export const getStaticPaths = (async () => {
+  const sectors = await getActiveSectors();
+  return sectors.map(({ sector, count }) => ({ params: { slug: sector.id }, props: { sector, count } }));
+}) satisfies GetStaticPaths;
+
+const { sector, count } = Astro.props;
+const settings = await getSettings();
+const projects = (await getProjects()).filter((p) => p.data.secteur === sector.id);
+const intro = renderRichText(sector.data.intro);
+const ville = settings.ville;
+
+const h1 = `Création de site web pour ${sector.data.pluriel} à ${ville}`;
+const crumbs = [
+  { name: 'Accueil', path: '/' },
+  { name: 'Projets', path: '/projets/' },
+  { name: sector.data.nom, path: `/secteurs/${sector.id}/` },
+];
+const description = (
+  filled(sector.data.accroche)
+    ? `Site web pour ${sector.data.pluriel} à ${ville} : ${sector.data.accroche} ${count} réalisation${count > 1 ? 's' : ''} à découvrir.`
+    : `Création de site web pour ${sector.data.pluriel} à ${ville}. ${count} réalisation${count > 1 ? 's' : ''} à découvrir.`
+).slice(0, 160);
+---
+
+<BaseLayout title={`${h1} | ${settings.nom}`} description={description} breadcrumbs={crumbs}>
+  <PageHeader title={h1} crumbs={crumbs}>
+    <p slot="eyebrow" class="eyebrow mb-4 text-ink-2">Secteur · {sector.data.nom}</p>
+    <div class="mt-10 flex flex-wrap items-center gap-x-8 gap-y-4">
+      <a href={`/contact/?secteur=${sector.id}`} class="btn-primary">Démarrer un projet <span aria-hidden="true">→</span></a>
+      <a href="#realisations" class="btn-link">Voir les réalisations ({count})</a>
+    </div>
+  </PageHeader>
+
+  {
+    intro && (
+      <section class="wrap mt-24" aria-label="Présentation">
+        <div class="rule grid-12 pt-8">
+          <div class="prose-swiss col-span-12 text-lg md:col-span-10 md:col-start-3 lg:col-span-7 lg:col-start-4" set:html={intro} />
+        </div>
+      </section>
+    )
+  }
+
+  <section class="wrap mt-24" aria-labelledby="realisations">
+    <SectionTitle number="01" title={`Nos réalisations : ${sector.data.nom.toLowerCase()}`} id="realisations">
+      <a href="/projets/" class="btn-link text-base">Tous les projets</a>
+    </SectionTitle>
+    <div class="mt-10 grid gap-x-6 gap-y-14 md:grid-cols-2 lg:grid-cols-3">
+      {projects.map((p, i) => <ProjectCard project={p} sectorName={sector.data.nom} eager={i < 2} headingLevel="h3" />)}
+    </div>
+  </section>
+
+  <CtaBlock
+    title={`Un site pour votre activité à ${ville} ?`}
+    text={`Dites-nous en plus sur votre activité : le formulaire est déjà réglé sur « ${sector.data.nom} ».`}
+    href={`/contact/?secteur=${sector.id}`}
+  />
+</BaseLayout>

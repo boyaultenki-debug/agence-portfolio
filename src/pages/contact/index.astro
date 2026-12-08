@@ -1,0 +1,230 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import Txt from '../../components/Txt.astro';
+import { getActiveSectors, getSettings, PROJECT_TYPES } from '../../lib/content';
+import { absoluteUrl, filled } from '../../lib/seo';
+
+const settings = await getSettings();
+const sectors = await getActiveSectors();
+const hasKey = filled(settings.web3formsKey);
+const redirectUrl = absoluteUrl('/contact/merci/', Astro.site);
+
+const BUDGETS = ['Moins de 1 500 €', '1 500 € à 3 000 €', '3 000 € à 6 000 €', 'Plus de 6 000 €', 'Je ne sais pas encore'];
+
+const crumbs = [
+  { name: 'Accueil', path: '/' },
+  { name: 'Contact', path: '/contact/' },
+];
+---
+
+<BaseLayout
+  title={`Contact : démarrer un projet de site web | ${settings.nom}`}
+  description={`Parlez-nous de votre projet de site web. ${settings.nom}, agence web à ${settings.ville}, vous répond personnellement.`}
+  breadcrumbs={crumbs}
+>
+  <PageHeader title="Démarrer un projet" crumbs={crumbs} lead="Quelques questions pour comprendre votre besoin. On vous répond personnellement." />
+
+  <section class="wrap mt-16" aria-label="Formulaire de contact">
+    <div class="rule grid-12 gap-y-12 pt-8">
+      <aside class="col-span-12 text-base lg:col-span-3">
+        <h2 class="eyebrow text-ink-2">Ou directement</h2>
+        <ul class="mt-4 space-y-2">
+          <li><a class="link-hover underline underline-offset-4" href={`mailto:${settings.email}`}><Txt text={settings.email} /></a></li>
+          {settings.telephone && <li>{settings.telephone}</li>}
+          <li><Txt text={settings.ville} /></li>
+        </ul>
+      </aside>
+
+      <div class="col-span-12 lg:col-span-8 lg:col-start-5">
+        {
+          !hasKey && (
+            <p class="mb-10 border border-ink p-4 text-base" role="note">
+              <span class="todo">[À REMPLIR]</span> Le formulaire n’est pas encore relié à Web3Forms : renseignez la clé dans
+              /keystatic › Réglages. En attendant, écrivez-nous à l’adresse ci-contre.
+            </p>
+          )
+        }
+
+        <form
+          action="https://api.web3forms.com/submit"
+          method="POST"
+          class="contact-form grid gap-x-6 gap-y-8 sm:grid-cols-2"
+          data-contact-form
+          novalidate
+        >
+          <input type="hidden" name="access_key" value={settings.web3formsKey} />
+          <input type="hidden" name="subject" value={`Nouvelle demande de projet (${settings.nom})`} />
+          <input type="hidden" name="from_name" value={`Site ${settings.nom}`} />
+          <input type="hidden" name="redirect" value={redirectUrl} data-redirect />
+          <!-- Anti-spam : case invisible que seuls les robots cochent. -->
+          <input type="checkbox" name="botcheck" class="hidden" style="display: none" tabindex="-1" autocomplete="off" aria-hidden="true" />
+
+          <div class="field">
+            <label for="f-nom">Nom <span aria-hidden="true">*</span></label>
+            <input id="f-nom" name="nom" type="text" autocomplete="name" required />
+          </div>
+          <div class="field">
+            <label for="f-entreprise">Entreprise</label>
+            <input id="f-entreprise" name="entreprise" type="text" autocomplete="organization" />
+          </div>
+          <div class="field">
+            <label for="f-email">Email <span aria-hidden="true">*</span></label>
+            <input id="f-email" name="email" type="email" autocomplete="email" required />
+          </div>
+          <div class="field">
+            <label for="f-tel">Téléphone</label>
+            <input id="f-tel" name="telephone" type="tel" autocomplete="tel" />
+          </div>
+          <div class="field">
+            <label for="f-secteur">Secteur</label>
+            <select id="f-secteur" name="secteur" data-secteur-select>
+              <option value="">Choisir…</option>
+              {sectors.map(({ sector }) => <option value={sector.data.nom} data-slug={sector.id}>{sector.data.nom}</option>)}
+              <option value="Autre">Autre</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="f-type">Type de projet</label>
+            <select id="f-type" name="type_de_projet">
+              <option value="">Choisir…</option>
+              {PROJECT_TYPES.map((t) => <option value={t.label}>{t.label}</option>)}
+              <option value="Maintenance">Maintenance</option>
+              <option value="Je ne sais pas encore">Je ne sais pas encore</option>
+            </select>
+          </div>
+          <div class="field sm:col-span-2">
+            <label for="f-budget">Budget</label>
+            <select id="f-budget" name="budget">
+              <option value="">Choisir…</option>
+              {BUDGETS.map((b) => <option value={b}>{b}</option>)}
+            </select>
+          </div>
+          <div class="field sm:col-span-2">
+            <label for="f-message">Votre projet <span aria-hidden="true">*</span></label>
+            <textarea id="f-message" name="message" rows="6" required></textarea>
+          </div>
+
+          <div class="sm:col-span-2">
+            <p class="text-sm text-ink-2">
+              Les champs marqués * sont obligatoires. Vos informations servent uniquement à répondre à votre demande
+              (<a href="/confidentialite/" class="underline underline-offset-2 link-hover">politique de confidentialité</a>).
+            </p>
+            <button type="submit" class="btn-primary mt-6" disabled={!hasKey} data-submit>
+              Envoyer la demande <span aria-hidden="true">→</span>
+            </button>
+            <p class="mt-4 text-base" role="status" aria-live="polite" data-status></p>
+          </div>
+        </form>
+
+        <div class="hidden border-t border-ink pt-8" data-success tabindex="-1">
+          <p class="display h2">Merci, c’est bien reçu.</p>
+          <p class="mt-4 text-ink-2">On revient vers vous rapidement, par email ou par téléphone.</p>
+          <a href="/projets/" class="btn-link mt-8">Voir les projets en attendant</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+  .field label {
+    font-size: 0.875rem;
+    font-weight: 500;
+  }
+  .field input,
+  .field select,
+  .field textarea {
+    width: 100%;
+    border: 0;
+    border-bottom: 1px solid var(--color-ink);
+    border-radius: 0;
+    background: transparent;
+    padding: 0.6rem 0;
+    font: inherit;
+    color: var(--color-ink);
+    appearance: none;
+  }
+  .field select {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23111111' stroke-width='1.5'/%3E%3C/svg%3E");
+    background-position: right 4px center;
+    background-size: 12px 8px;
+    background-repeat: no-repeat;
+    padding-right: 2rem;
+  }
+  .field textarea {
+    border: 1px solid var(--color-ink);
+    padding: 0.75rem;
+    resize: vertical;
+  }
+  .field input:focus-visible,
+  .field select:focus-visible,
+  .field textarea:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+  .field [aria-invalid='true'] {
+    border-color: var(--color-accent);
+  }
+  button[disabled] {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+</style>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('[data-contact-form]');
+  if (form) {
+    // Pré-remplissage du secteur via ?secteur=<slug>
+    const slug = new URLSearchParams(location.search).get('secteur');
+    const select = form.querySelector<HTMLSelectElement>('[data-secteur-select]');
+    if (slug && select) {
+      const option = [...select.options].find((o) => o.dataset.slug === slug);
+      if (option) select.value = option.value;
+    }
+
+    const status = form.querySelector<HTMLElement>('[data-status]')!;
+    const submit = form.querySelector<HTMLButtonElement>('[data-submit]')!;
+    const success = document.querySelector<HTMLElement>('[data-success]')!;
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const required = [...form.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>('[required]')];
+      let firstInvalid: HTMLElement | null = null;
+      for (const field of required) {
+        const ok = field.checkValidity() && field.value.trim() !== '';
+        field.setAttribute('aria-invalid', ok ? 'false' : 'true');
+        if (!ok && !firstInvalid) firstInvalid = field;
+      }
+      if (firstInvalid) {
+        status.textContent = 'Merci de compléter les champs obligatoires (nom, email valide, message).';
+        firstInvalid.focus();
+        return;
+      }
+
+      const data = Object.fromEntries(new FormData(form));
+      delete data.redirect; // inutile en envoi JavaScript
+      submit.disabled = true;
+      status.textContent = 'Envoi en cours…';
+      try {
+        const res = await fetch(form.action, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify(data),
+        });
+        if (!res.ok) throw new Error(String(res.status));
+        form.hidden = true;
+        success.classList.remove('hidden');
+        success.focus();
+      } catch {
+        status.textContent = 'L’envoi a échoué. Réessayez, ou écrivez-nous directement par email.';
+        submit.disabled = false;
+      }
+    });
+  }
+</script>

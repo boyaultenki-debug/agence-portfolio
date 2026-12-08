@@ -1,0 +1,79 @@
+---
+import LegalPage from '../components/LegalPage.astro';
+import Txt from '../components/Txt.astro';
+import { getSettings } from '../lib/content';
+import { HEBERGEUR } from '../data/legal';
+
+const s = await getSettings();
+const v = (x: string) => x || '[À REMPLIR]';
+---
+
+<LegalPage
+  title="Mentions légales"
+  metaTitle={`Mentions légales | ${s.nom}`}
+  description={`Mentions légales du site de ${s.nom} : éditeur, directeur de la publication, hébergeur et propriété intellectuelle.`}
+  path="/mentions-legales/"
+>
+  <p>
+    Conformément à l’article 6 de la loi n° 2004-575 du 21 juin 2004 pour la confiance dans l’économie numérique (LCEN),
+    voici les informations relatives à l’éditeur et à l’hébergeur de ce site.
+  </p>
+
+  <h2>Éditeur du site</h2>
+  <dl>
+    <dt>Nom commercial</dt>
+    <dd><Txt text={v(s.nom)} /></dd>
+    <dt>Responsable</dt>
+    <dd><Txt text={v(s.responsable)} /></dd>
+    <dt>Statut juridique</dt>
+    <dd><Txt text={v(s.statutJuridique)} /></dd>
+    <dt>SIRET</dt>
+    <dd><Txt text={v(s.siret)} /></dd>
+    {
+      s.rcs && (
+        <>
+          <dt>Immatriculation</dt>
+          <dd><Txt text={s.rcs} /></dd>
+        </>
+      )
+    }
+    <dt>TVA</dt>
+    <dd><Txt text={v(s.tva)} /></dd>
+    <dt>Adresse</dt>
+    <dd><Txt text={v(s.adresse)} /></dd>
+    <dt>Email</dt>
+    <dd><a href={`mailto:${s.email}`}><Txt text={v(s.email)} /></a></dd>
+    {
+      s.telephone && (
+        <>
+          <dt>Téléphone</dt>
+          <dd>{s.telephone}</dd>
+        </>
+      )
+    }
+  </dl>
+
+  <h2>Directeur de la publication</h2>
+  <p><Txt text={v(s.responsable)} /></p>
+
+  <h2>Hébergeur</h2>
+  <p>
+    {HEBERGEUR.nom}<br />
+    {HEBERGEUR.adresse}<br />
+    Téléphone : {HEBERGEUR.telephone}<br />
+    <a href={HEBERGEUR.site} rel="noopener">{HEBERGEUR.site.replace('https://', '')}</a>
+  </p>
+
+  <h2>Propriété intellectuelle</h2>
+  <p>
+    L’ensemble des contenus de ce site (textes, mise en page, logo) est la propriété de <Txt text={s.nom} />, sauf
+    mention contraire. Les captures et visuels des projets présentés restent la propriété de leurs clients respectifs
+    et sont reproduits avec leur accord. Toute reproduction sans autorisation est interdite.
+  </p>
+
+  <h2>Données personnelles et cookies</h2>
+  <p>
+    Ce site ne dépose aucun cookie et n’utilise aucun traceur. Le traitement des informations envoyées via le formulaire
+    de contact est décrit dans la <a href="/confidentialite/">politique de confidentialité</a>.
+  </p>
+</LegalPage>
