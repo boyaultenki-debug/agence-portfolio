@@ -10,7 +10,9 @@
     "build": "astro check && astro build",
     "preview": "astro preview",
     "check": "astro check",
-    "astro": "astro"
+    "astro": "astro",
+    "capture": "node scripts/capture.ts",
+    "seed:images": "node scripts/seed-images.ts"
   },
   "dependencies": {
     "@astrojs/react": "^7.1.9",
@@ -27,7 +29,6 @@
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
-    "@types/js-yaml": "^4.0.9",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
     "js-yaml": "^5.5.1",
