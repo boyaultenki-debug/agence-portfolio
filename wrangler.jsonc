@@ -1,0 +1,12 @@
+{
+  // Déploiement sur Cloudflare Workers (assets statiques uniquement, aucun code serveur).
+  // Doc : https://developers.cloudflare.com/workers/framework-guides/web-apps/astro/
+  "$schema": "https://unpkg.com/wrangler@4/config-schema.json",
+  "name": "agence-portfolio",
+  "compatibility_date": "2026-12-08",
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "404-page",
+    "html_handling": "auto-trailing-slash"
+  }
+}

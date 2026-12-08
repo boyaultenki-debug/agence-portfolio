@@ -12,7 +12,8 @@
     "check": "astro check",
     "astro": "astro",
     "capture": "node scripts/capture.ts",
-    "seed:images": "node scripts/seed-images.ts"
+    "seed:images": "node scripts/seed-images.ts",
+    "deploy": "npm run build && npx wrangler@4 deploy"
   },
   "dependencies": {
     "@astrojs/react": "^7.1.9",

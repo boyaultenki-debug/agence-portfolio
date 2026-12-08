@@ -1,20 +1,98 @@
 # Décisions techniques et éléments à remplir
 
-Ce fichier liste les choix faits sans te consulter (non bloquants) et tout ce qui reste à compléter.
+Ce fichier liste les choix faits sans te consulter (non bloquants) et **tout ce qui reste à compléter**.
+
+---
+
+## À remplir avant la mise en ligne
+
+### Bloquant (obligations légales ou fonctionnement)
+- [ ] **Réglages › identité** : nom de l’agence (`[NOM]`), ville (`[VILLE]`), email (`[EMAIL]`), texte de présentation.
+- [ ] **Réglages › légal** : responsable / directeur de la publication, statut juridique, SIRET, TVA (« TVA non applicable, art. 293 B du CGI » en micro-entreprise), adresse. Obligatoires selon la LCEN : l’entreprise doit être immatriculée avant la mise en ligne.
+- [ ] **Réglages › clé Web3Forms** : sans elle, le bouton d’envoi du formulaire reste désactivé.
+- [ ] **`site.config.mjs`** : le vrai nom de domaine (aujourd’hui `https://example.com`). Il sert aux URLs canoniques, au sitemap, à Open Graph, et à la redirection du formulaire sans JavaScript (Web3Forms n’accepte que des URLs absolues sur le même domaine).
+- [ ] **Au moins un projet publié** : les 3 projets d’exemple sont des brouillons, invisibles en ligne. Tant qu’aucun projet n’est publié, l’accueil affiche « Les premières réalisations arrivent bientôt » et aucun secteur n’apparaît.
+
+### Contenu
+- [ ] **Prix** des 4 offres : `src/data/offre.ts` (`[PRIX]`).
+- [ ] **Textes des services et du process** (`src/data/offre.ts`) : rédigés de façon générique et factuelle, à relire et adapter à ta façon de travailler.
+- [ ] **Intro des 8 secteurs** (`[À REMPLIR]`, 150 à 300 mots chacune, dans Keystatic › Secteurs). Seules les pages des secteurs ayant un projet publié sont visibles.
+- [ ] **Sous-titre du hero** : je n’avais pas la maquette, seulement le titre et les deux boutons. J’ai écrit « Sites vitrines, e-commerce et sur mesure pour les commerces, artisans et indépendants qui veulent être trouvés et contactés. » (`src/pages/index.astro`). À remplacer par celui de la maquette.
+- [ ] **Tranches de budget** du formulaire : `src/pages/contact/index.astro` (constante `BUDGETS`).
+- [ ] **Supprimer les 3 projets d’exemple** (`exemple-*`) quand tu auras tes vrais projets (Keystatic › Projets › la fiche › icône poubelle).
+
+### À vérifier
+- [ ] **Web3Forms et RGPD** : Web3Forms est édité par Web3Creative (Inde) et ses serveurs sont aux États-Unis ; il indique ne pas stocker les messages. La page Confidentialité le mentionne. Sa politique de confidentialité (web3forms.com/privacy) n’a pas pu être consultée automatiquement (accès refusé) : à lire toi-même. Si tu veux un prestataire hébergé dans l’UE, le formulaire est facile à rebrancher sur un autre service.
+- [ ] **Cloudflare et le Data Privacy Framework** : la page Confidentialité indique que Cloudflare encadre ses transferts par ce cadre. À revérifier au moment de la mise en ligne.
+- [ ] **Durée de conservation** des demandes : 3 ans après le dernier échange (recommandation CNIL pour les prospects). À ajuster si besoin dans `src/pages/confidentialite.astro`.
+
+---
 
 ## Choix validés avec toi
-- Identité de l'agence : placeholders `[À REMPLIR]` pour l'instant, modifiables dans `/keystatic` › Réglages.
-- Hébergeur : Cloudflare.
-- Formulaire : Web3Forms.
-- Statut légal : pas encore immatriculé. Les champs légaux sont prévus et doivent être remplis avant la mise en ligne.
+- Identité de l’agence : placeholders pour l’instant, modifiables dans `/keystatic` › Réglages.
+- Hébergeur : **Cloudflare** (Workers avec assets statiques).
+- Formulaire : **Web3Forms**.
+- Statut légal : pas encore immatriculé. Les champs sont prévus et signalés plus haut.
+
+---
 
 ## Choix techniques
-- **Dossier du projet** : `agence-portfolio/`, à côté de tes autres projets.
-- **Versions** (vérifiées sur npm le 08/12/2026) : Astro 7.4, Tailwind CSS 4.3 (plugin Vite `@tailwindcss/vite`), Keystatic core 0.6 / astro 6, React 19 (utilisé uniquement par l'admin Keystatic), TypeScript strict.
-- **`npm run build` lance `astro check` puis `astro build`** : une erreur de type bloque le build.
-- **Node** : version 22 ou plus (`.nvmrc` = 22 pour l'hébergeur).
-- **Tokens Tailwind remis à zéro** : les palettes, ombres et arrondis par défaut sont supprimés dans `@theme`. Les classes `shadow-*`, `rounded-*` ou `bg-blue-*` ne génèrent donc rien : la charte est garantie par le code.
-- **Polices** : `@fontsource/inter-tight` (400/500/700), sous-ensembles latin et latin-ext seulement, servis depuis le site. Aucun appel à Google.
-- **Contraste du gris #888888** : sur fond blanc il fait 3,5:1, ce qui est **insuffisant en AA pour du texte courant** (minimum 4,5:1). Je ne l'utilise que pour des éléments non textuels ou décoratifs. Les textes secondaires utilisent #444444 (9,7:1). L'accent #E4002B fait 4,85:1 sur blanc, il passe en AA.
-- **Menu mobile** : un élément `<details>` natif, qui fonctionne sans JavaScript.
-- **Wrangler** n'est pas installé dans le projet (installation trop lourde et bloquante) : on l'appelle avec `npx wrangler@4` au moment du déploiement.
+
+### Stack (versions vérifiées sur npm le 08/12/2026)
+- Astro 7.4, sortie 100 % statique, **sans adapter**.
+- Tailwind CSS 4.3 via `@tailwindcss/vite`, tokens dans `src/styles/global.css` (`@theme`).
+- Keystatic (core 0.6, intégration Astro 6) en mode `local`. React 19 n’est chargé que pour l’admin.
+- TypeScript strict. `npm run build` lance `astro check` puis `astro build` : une erreur de type bloque le build.
+- Node ≥ 22.12 (exigence d’Astro 7) ; `.nvmrc` = 22.
+
+### Keystatic monté seulement en développement
+Keystatic a besoin de routes serveur, donc d’un adapter. Dans `astro.config.mjs`, l’intégration (et React) n’est chargée que pour `astro dev`. Le site publié reste donc statique : pas de serveur, rien à maintenir, chargement très rapide. Testé : l’admin fonctionne en dev, et la création d’un projet avec upload d’image écrit bien dans `src/content/projets/<slug>/`.
+
+### Keystatic en mode GitHub (plus tard)
+Pour éditer depuis le site en ligne plutôt qu’en local :
+1. Dans `keystatic.config.ts`, remplacer `storage: { kind: 'local' }` par le bloc `github` déjà écrit en commentaire.
+2. `npx astro add cloudflare` (adapter), puis enlever la condition `isDev` dans `astro.config.mjs` pour monter Keystatic aussi en production.
+3. Ouvrir `/keystatic` en local : l’assistant crée une GitHub App et génère `KEYSTATIC_GITHUB_CLIENT_ID`, `KEYSTATIC_GITHUB_CLIENT_SECRET`, `KEYSTATIC_SECRET` et `PUBLIC_KEYSTATIC_GITHUB_APP_SLUG`. Les recopier dans les variables du Worker Cloudflare.
+4. Garder les pages en pré-rendu : seules `/keystatic` et `/api/keystatic` seront rendues à la demande.
+
+### Contenu et images
+- Un projet = un dossier `src/content/projets/<slug>/` (`index.yaml` + images). Keystatic y range lui-même les images (`directory: src/content/projets` + `publicPath: '../'`), ce qui donne dans le YAML des chemins relatifs que `astro:assets` optimise : AVIF + WebP, `srcset` responsive, lazy-load, largeur et hauteur fixées (pas de CLS).
+- Les textes riches (besoin, réalisation, résultat, intro secteur) sont en Markdoc, rendus en HTML échappé (pas de HTML brut possible).
+- Les textes alternatifs sont **obligatoires** pour la couverture et la galerie. Pour les captures, ils sont générés automatiquement (« Capture d’écran du site X, version mobile »), puisqu’elles sont produites par le script.
+- **Brouillons** : en production, seuls les projets « Publié » existent (pas de page, pas de sitemap). `SHOW_DRAFTS=1 npm run build` les inclut, uniquement pour les audits.
+- Un **projet publié sans secteur valide** fait échouer le build avec un message clair, plutôt que de publier une page bancale.
+- **Projets mis en avant** : 3 à 6 sur l’accueil. Si moins de 3 sont cochés, on complète avec les plus récents.
+- **Tri** : champ « Ordre » croissant, puis année décroissante.
+
+### Pages et navigation
+- **Filtres /projets** : sans JavaScript, les filtres secteur mènent aux pages `/secteurs/<slug>/` et les filtres type à des pages `/projets/type/<type>/`. Avec JavaScript, le filtrage est instantané, l’URL est mise à jour (`?secteur=…&type=…`), le nombre de résultats est annoncé aux lecteurs d’écran, et un état vide propose de réinitialiser ou de nous contacter.
+- **Formulaire** : avec JavaScript, envoi en `fetch` et confirmation sur place ; sans JavaScript, envoi classique et redirection vers `/contact/merci/`. Anti-spam : champ caché `botcheck` (honeypot Web3Forms). Le paramètre `?secteur=` pré-sélectionne la liste. Elle ne propose que les secteurs ayant un projet publié, plus « Autre », conformément à la règle « un secteur sans projet n’apparaît nulle part ».
+- **Menu mobile** : élément `<details>` natif, fonctionne sans JavaScript.
+- **Lien « Secteurs »** du menu : ancre vers la section 02 de l’accueil (pas de page index des secteurs, non demandée).
+- **Fil d’Ariane** visible sur les pages internes, doublé en JSON-LD `BreadcrumbList`.
+- **Numérotation des sections de l’accueil** : si aucun secteur n’est actif, la section Secteurs disparaît et la numérotation se décale (02 Services, 03 Process).
+
+### Charte « Swiss minimal »
+- Les palettes, ombres et arrondis par défaut de Tailwind sont **supprimés** dans `@theme` : `shadow-*`, `rounded-*`, `bg-blue-*`… ne génèrent rien. Seule exception codée à la main : le cadre de téléphone (`PhoneFrame.astro`).
+- **Accent #E4002B** utilisé uniquement pour les numéros de section, le point du logo, et les états hover et focus (outline 2px).
+- **Contraste du gris #888888** : 3,5:1 sur fond blanc, ce qui est **insuffisant en AA** pour du texte (minimum 4,5:1). Il est donc défini mais pas utilisé pour du texte. Les textes secondaires sont en #444444 (9,7:1). L’accent fait 4,85:1 et passe en AA.
+- **Placeholders** `[À REMPLIR]`, `[PRIX]`, `[NOM]`… affichés en blanc sur noir, pour être repérés au premier coup d’œil.
+- **Animations** : fondu + translation de 8px au scroll (IntersectionObserver) et zoom de 3 % des captures au survol. Tout est neutralisé avec `prefers-reduced-motion`, et le contenu reste visible sans JavaScript.
+- **Flèche des listes déroulantes** : SVG (pas de dégradé CSS).
+
+### Performance, SEO, vie privée
+- Inter Tight 400/500/700 via `@fontsource`, sous-ensembles latin et latin-ext seulement. Le 700 latin est préchargé (titres = élément LCP).
+- Image Open Graph : couverture du projet recadrée en 1200 × 630 ; sinon `/og.png`, générée au build avec le nom de l’agence.
+- JSON-LD : `ProfessionalService` (accueil), `CreativeWork` (chaque projet), `BreadcrumbList` (pages internes). Les champs encore en placeholder sont omis.
+- `robots.txt` et sitemap générés. `/contact/merci/` et la 404 sont exclus et en `noindex`.
+- **Aucun cookie, aucun traceur, aucune requête tierce**. Emplacement commenté pour Plausible ou Umami dans `src/layouts/BaseLayout.astro`.
+- En-têtes HTTP (`public/_headers`) : `nosniff`, `Referrer-Policy`, `X-Frame-Options`, `Permissions-Policy`, HSTS, cache long pour `/_astro/*`. Pas de CSP stricte pour l’instant : à ajouter si tu actives un outil d’analyse.
+
+### Outillage
+- **Script de capture** (`scripts/capture.ts`, lancé directement par Node 22+, sans compilation) : il essaie d’abord le Chromium de Playwright, puis Google Chrome. Il gère les bandeaux Axeptio, Tarteaucitron, Didomi, OneTrust, Cookiebot, Complianz, CookieYes et Cookie Notice, sinon les boutons « Tout refuser / Tout accepter / OK… », sinon il masque le bandeau. Testé sur un site Axeptio.
+- **Wrangler** n’est pas dans les dépendances (installation lourde, qui a bloqué) : il est appelé via `npx wrangler@4` (`npm run deploy`) ou par Cloudflare Workers Builds. Configuration validée par `wrangler deploy --dry-run`.
+- **Données d’exemple** : `npm run seed:images` régénère les images grises des 3 brouillons.
+
+### Petites limites connues
+- Dans Keystatic, le champ **Année** s’affiche « 2,026 » (format anglais de l’interface). La valeur enregistrée est bien `2026`.
+- L’interface de Keystatic est en anglais (Save, Add…). Les libellés des champs sont en français.
