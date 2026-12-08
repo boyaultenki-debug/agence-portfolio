@@ -1,0 +1,33 @@
+titre: Exemple — restaurant
+statut: brouillon
+client: '[À REMPLIR] Nom du client'
+secteur: restaurant-bar
+type: vitrine
+annee: 2026
+url: null
+resume: '[À REMPLIR] Résumé du projet en 160 caractères maximum, utilisé aussi comme description pour Google.'
+couverture: ../exemple-restaurant/couverture.png
+couvertureAlt: Image grise d’exemple en attendant la vraie couverture
+captureDesktop: ../exemple-restaurant/captureDesktop.png
+captureMobile: ../exemple-restaurant/captureMobile.png
+galerie:
+  - image: ../exemple-restaurant/galerie/0/image.png
+    alt: Image grise d’exemple n° 1
+    legende: ''
+  - image: ../exemple-restaurant/galerie/1/image.png
+    alt: Image grise d’exemple n° 2
+    legende: ''
+besoin: |
+  [À REMPLIR] Le contexte du client et ce qu’il attendait de son site.
+realisation: |
+  [À REMPLIR] Ce que vous avez conçu et développé : structure, fonctionnalités, choix de design.
+resultat: |
+  [À REMPLIR] Ce qui a changé pour le client. Uniquement des faits vérifiables.
+technologies:
+  - '[À REMPLIR]'
+temoignage:
+  texte: ''
+  auteur: ''
+  role: ''
+misEnAvant: true
+ordre: 20

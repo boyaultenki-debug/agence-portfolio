@@ -1,9 +1,15 @@
 ---
+import { Image } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { getProjects, getActiveSectors } from '../lib/content';
+const projects = await getProjects();
+const sectors = await getActiveSectors();
 ---
 
 <BaseLayout title="Accueil" description="Agence web.">
   <section class="wrap pt-16">
     <h1 class="display h1-hero">Des sites web nets, rapides, qui font vendre.</h1>
+    <p>{projects.length} projets, {sectors.length} secteurs</p>
+    {projects.map((p) => <Image src={p.data.couverture} alt={p.data.couvertureAlt} width={400} />)}
   </section>
 </BaseLayout>
