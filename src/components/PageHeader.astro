@@ -1,0 +1,39 @@
+---
+import type { Crumb } from '../lib/seo';
+
+interface Props {
+  title: string;
+  crumbs?: Crumb[];
+  lead?: string;
+}
+const { title, crumbs, lead } = Astro.props;
+---
+
+<section class="wrap pt-8 lg:pt-14">
+  {
+    crumbs && crumbs.length > 1 && (
+      <nav aria-label="Fil d’Ariane" class="mb-8 text-sm text-ink-2">
+        <ol class="flex flex-wrap gap-x-2">
+          {crumbs.map((c, i) => (
+            <li class="flex gap-x-2">
+              {i < crumbs.length - 1 ? (
+                <>
+                  <a href={c.path} class="link-hover underline underline-offset-4">
+                    {c.name}
+                  </a>
+                  <span aria-hidden="true">/</span>
+                </>
+              ) : (
+                <span aria-current="page">{c.name}</span>
+              )}
+            </li>
+          ))}
+        </ol>
+      </nav>
+    )
+  }
+  <slot name="eyebrow" />
+  <h1 class="display h1-page max-w-[18ch]">{title}</h1>
+  {lead && <p class="mt-8 max-w-[52ch] text-xl leading-snug text-ink-2 lg:text-2xl">{lead}</p>}
+  <slot />
+</section>

@@ -1,0 +1,308 @@
+---
+import type { GetStaticPaths } from 'astro';
+import { Picture } from 'astro:assets';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PhoneFrame from '../../components/PhoneFrame.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+import CtaBlock from '../../components/CtaBlock.astro';
+import Txt from '../../components/Txt.astro';
+import { captureAlt, getProjects, getSectorMap, getSettings, isDraft, typeLabel, typeSlug } from '../../lib/content';
+import { renderRichText } from '../../lib/markdoc';
+import { absoluteUrl, filled } from '../../lib/seo';
+
+export const getStaticPaths = (async () => {
+  const projects = await getProjects();
+  return projects.map((project, i) => ({
+    params: { slug: project.id },
+    props: {
+      project,
+      prev: projects[(i - 1 + projects.length) % projects.length]!,
+      next: projects[(i + 1) % projects.length]!,
+    },
+  }));
+}) satisfies GetStaticPaths;
+
+const { project, prev, next } = Astro.props;
+const { data } = project;
+const settings = await getSettings();
+const sectorMap = await getSectorMap();
+const sector = data.secteur ? sectorMap.get(data.secteur) : undefined;
+const all = await getProjects();
+const sameSector = all.filter((p) => p.id !== project.id && p.data.secteur === data.secteur).slice(0, 3);
+const hasNav = all.length > 1;
+
+const sections = [
+  { n: '01', title: 'Le besoin', html: renderRichText(data.besoin) },
+  { n: '02', title: 'Ce qu’on a fait', html: renderRichText(data.realisation) },
+  { n: '03', title: 'Le résultat', html: renderRichText(data.resultat) },
+].filter((s) => s.html);
+
+const testimonial = data.temoignage && data.temoignage.texte ? data.temoignage : null;
+const technologies = data.technologies.filter((t) => t.trim());
+const hostname = data.url ? new URL(data.url).hostname.replace(/^www\./, '') : null;
+
+const crumbs = [
+  { name: 'Accueil', path: '/' },
+  { name: 'Projets', path: '/projets/' },
+  { name: data.titre, path: `/projets/${project.id}/` },
+];
+
+const site = Astro.site;
+const creativeWork = {
+  '@context': 'https://schema.org',
+  '@type': 'CreativeWork',
+  '@id': absoluteUrl(`/projets/${project.id}/#projet`, site),
+  name: data.titre,
+  headline: data.titre,
+  description: data.resume,
+  url: absoluteUrl(`/projets/${project.id}/`, site),
+  dateCreated: String(data.annee),
+  genre: typeLabel(data.type),
+  about: sector ? sector.data.nom : undefined,
+  inLanguage: 'fr-FR',
+  image: absoluteUrl(data.couverture.src, site),
+  creator: { '@type': 'ProfessionalService', '@id': absoluteUrl('/#agence', site), name: settings.nom },
+  sourceOrganization: filled(data.client) ? { '@type': 'Organization', name: data.client } : undefined,
+  sameAs: data.url ?? undefined,
+  keywords: technologies.length ? technologies.join(', ') : undefined,
+};
+
+const title = `${data.titre} : étude de cas ${sector ? `(${sector.data.nom.toLowerCase()})` : ''} | ${settings.nom}`.replace(/\s+/g, ' ');
+const description = data.resume || `${typeLabel(data.type)} réalisé par ${settings.nom} pour ${data.client}.`;
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  image={data.couverture}
+  imageAlt={data.couvertureAlt}
+  type="article"
+  breadcrumbs={crumbs}
+  jsonLd={JSON.parse(JSON.stringify(creativeWork))}
+  noindex={isDraft(project)}
+>
+  {
+    isDraft(project) && (
+      <div class="wrap">
+        <p class="bg-ink px-4 py-3 text-sm text-white">
+          Brouillon : cette page n’est visible qu’en local. Passez le statut à « Publié » dans /keystatic pour la mettre en ligne.
+        </p>
+      </div>
+    )
+  }
+
+  <article>
+    <header class="wrap pt-8 lg:pt-14">
+      <nav aria-label="Fil d’Ariane" class="mb-8 text-sm text-ink-2">
+        <ol class="flex flex-wrap gap-x-2">
+          <li class="flex gap-x-2"><a href="/" class="link-hover underline underline-offset-4">Accueil</a><span aria-hidden="true">/</span></li>
+          <li class="flex gap-x-2"><a href="/projets/" class="link-hover underline underline-offset-4">Projets</a><span aria-hidden="true">/</span></li>
+          <li><span aria-current="page">{data.titre}</span></li>
+        </ol>
+      </nav>
+      <p class="eyebrow text-ink-2">
+        {sector && <a href={`/secteurs/${sector.id}/`} class="link-hover">{sector.data.nom}</a>}
+        {sector && <span aria-hidden="true"> · </span>}
+        <a href={`/projets/type/${typeSlug(data.type)}/`} class="link-hover">{typeLabel(data.type)}</a>
+      </p>
+      <h1 class="display h1-page mt-4 max-w-[18ch]">{data.titre}</h1>
+      {data.resume && <p class="mt-8 max-w-[52ch] text-xl leading-snug text-ink-2 lg:text-2xl"><Txt text={data.resume} /></p>}
+    </header>
+
+    <div class="wrap mt-12">
+      <div class="bg-card">
+        <Picture
+          src={data.couverture}
+          alt={data.couvertureAlt || `Couverture du projet ${data.titre}`}
+          formats={['avif', 'webp']}
+          widths={[640, 960, 1280, 1600, 1920]}
+          sizes="(min-width: 120rem) 1792px, (min-width: 64rem) calc(100vw - 128px), calc(100vw - 40px)"
+          loading="eager"
+          fetchpriority="high"
+          class="h-auto w-full"
+        />
+      </div>
+    </div>
+
+    <!-- Infos clés -->
+    <section class="wrap mt-12" aria-label="Informations clés">
+      <dl class="rule grid grid-cols-2 gap-x-6 gap-y-6 pt-5 md:grid-cols-3 lg:grid-cols-5">
+        <div>
+          <dt class="eyebrow text-ink-2">Client</dt>
+          <dd class="mt-1 font-medium"><Txt text={data.client} /></dd>
+        </div>
+        <div>
+          <dt class="eyebrow text-ink-2">Secteur</dt>
+          <dd class="mt-1 font-medium">
+            {sector ? <a href={`/secteurs/${sector.id}/`} class="link-hover underline underline-offset-4">{sector.data.nom}</a> : <span class="todo">[À REMPLIR]</span>}
+          </dd>
+        </div>
+        <div>
+          <dt class="eyebrow text-ink-2">Type</dt>
+          <dd class="mt-1 font-medium">{typeLabel(data.type)}</dd>
+        </div>
+        <div>
+          <dt class="eyebrow text-ink-2">Année</dt>
+          <dd class="mt-1 font-medium tabular-nums">{data.annee}</dd>
+        </div>
+        {
+          data.url && hostname && (
+            <div>
+              <dt class="eyebrow text-ink-2">Site en ligne</dt>
+              <dd class="mt-1 font-medium">
+                <a href={data.url} class="btn-link" rel="noopener" target="_blank">
+                  {hostname}
+                  <span aria-hidden="true">↗</span>
+                  <span class="sr-only">(nouvel onglet)</span>
+                </a>
+              </dd>
+            </div>
+          )
+        }
+      </dl>
+      {
+        technologies.length > 0 && (
+          <p class="mt-6 text-base text-ink-2">
+            <span class="font-medium text-ink">Technologies : </span>
+            <Txt text={technologies.join(', ')} />
+          </p>
+        )
+      }
+    </section>
+
+    <!-- Récit -->
+    {
+      sections.map((s) => (
+        <section class="wrap mt-24" aria-labelledby={`section-${s.n}`}>
+          <div class="rule grid-12 gap-y-4 pt-5" data-reveal>
+            <span class="col-span-12 text-base font-medium text-accent md:col-span-2" aria-hidden="true">
+              {s.n}
+            </span>
+            <h2 id={`section-${s.n}`} class="display h2 col-span-12 md:col-span-10 lg:col-span-4">
+              {s.title}
+            </h2>
+            <div class="prose-swiss col-span-12 md:col-span-10 md:col-start-3 lg:col-span-6 lg:col-start-7" set:html={s.html} />
+          </div>
+        </section>
+      ))
+    }
+
+    <!-- Captures -->
+    {
+      (data.captureDesktop || data.captureMobile) && (
+        <section class="wrap mt-24" aria-labelledby="captures-titre">
+          <h2 id="captures-titre" class="sr-only">Captures d’écran</h2>
+          <div class="grid-12 items-end gap-y-12">
+            {data.captureDesktop && (
+              <figure class={data.captureMobile ? 'col-span-12 lg:col-span-8' : 'col-span-12'} data-reveal>
+                <div class="zoom-frame border border-ink bg-card">
+                  <Picture
+                    src={data.captureDesktop}
+                    alt={captureAlt(project, 'ordinateur')}
+                    formats={['avif', 'webp']}
+                    widths={[640, 960, 1280, 1600]}
+                    sizes="(min-width: 64rem) 62vw, 100vw"
+                    class="h-auto w-full"
+                  />
+                </div>
+                <figcaption class="mt-3 text-sm text-ink-2">Version ordinateur</figcaption>
+              </figure>
+            )}
+            {data.captureMobile && (
+              <div class={data.captureDesktop ? 'col-span-12 lg:col-span-4' : 'col-span-12'} data-reveal>
+                <PhoneFrame src={data.captureMobile} alt={captureAlt(project, 'mobile')} />
+                <p class="mt-3 text-center text-sm text-ink-2">Version mobile</p>
+              </div>
+            )}
+          </div>
+        </section>
+      )
+    }
+
+    <!-- Galerie -->
+    {
+      data.galerie.length > 0 && (
+        <section class="wrap mt-24" aria-labelledby="galerie-titre">
+          <h2 id="galerie-titre" class="sr-only">Galerie</h2>
+          <div class="grid gap-6 md:grid-cols-2">
+            {data.galerie.map((g, i) => (
+              <figure class={data.galerie.length % 2 === 1 && i === 0 ? 'md:col-span-2' : ''} data-reveal>
+                <div class="zoom-frame bg-card">
+                  <Picture
+                    src={g.image}
+                    alt={g.alt}
+                    formats={['avif', 'webp']}
+                    widths={[640, 960, 1280, 1600]}
+                    sizes={data.galerie.length % 2 === 1 && i === 0 ? '100vw' : '(min-width: 48rem) 50vw, 100vw'}
+                    class="h-auto w-full"
+                  />
+                </div>
+                {g.legende && <figcaption class="mt-3 text-sm text-ink-2">{g.legende}</figcaption>}
+              </figure>
+            ))}
+          </div>
+        </section>
+      )
+    }
+
+    <!-- Témoignage (uniquement s'il est renseigné) -->
+    {
+      testimonial && (
+        <section class="wrap mt-24" aria-label="Témoignage du client">
+          <figure class="rule grid-12 gap-y-6 pt-10" data-reveal>
+            <blockquote class="col-span-12 lg:col-span-9 lg:col-start-3">
+              <p class="text-2xl leading-snug font-medium tracking-[-0.02em] lg:text-4xl">« {testimonial.texte} »</p>
+            </blockquote>
+            <figcaption class="col-span-12 text-base text-ink-2 lg:col-span-9 lg:col-start-3">
+              {testimonial.auteur && <span class="font-medium text-ink">{testimonial.auteur}</span>}
+              {testimonial.auteur && testimonial.role && ', '}
+              {testimonial.role}
+            </figcaption>
+          </figure>
+        </section>
+      )
+    }
+  </article>
+
+  <!-- Navigation entre projets -->
+  {
+    hasNav && (
+      <nav class="wrap mt-24" aria-label="Projets précédent et suivant">
+        <div class="rule grid grid-cols-2 gap-6 pt-5">
+          <a href={`/projets/${prev.id}/`} class="group link-hover" rel="prev">
+            <span class="text-sm text-ink-2">← Projet précédent</span>
+            <span class="mt-1 block text-xl font-bold tracking-[-0.03em] lg:text-2xl">{prev.data.titre}</span>
+          </a>
+          <a href={`/projets/${next.id}/`} class="group link-hover text-right" rel="next">
+            <span class="text-sm text-ink-2">Projet suivant →</span>
+            <span class="mt-1 block text-xl font-bold tracking-[-0.03em] lg:text-2xl">{next.data.titre}</span>
+          </a>
+        </div>
+      </nav>
+    )
+  }
+
+  <!-- Autres projets du secteur -->
+  {
+    sector && sameSector.length > 0 && (
+      <section class="wrap mt-24" aria-labelledby="meme-secteur">
+        <div class="rule flex flex-wrap items-end justify-between gap-4 pt-5">
+          <h2 id="meme-secteur" class="display h2">Autres projets dans ce secteur</h2>
+          <a href={`/secteurs/${sector.id}/`} class="btn-link text-base">
+            Tout le secteur {sector.data.nom}
+          </a>
+        </div>
+        <div class="mt-10 grid gap-x-6 gap-y-14 md:grid-cols-2 lg:grid-cols-3">
+          {sameSector.map((p) => (
+            <ProjectCard project={p} sectorName={sector.data.nom} />
+          ))}
+        </div>
+      </section>
+    )
+  }
+
+  <CtaBlock
+    title={sector ? `Vous êtes dans le secteur ${sector.data.nom.toLowerCase()} ?` : 'Un projet similaire ?'}
+    href={sector ? `/contact/?secteur=${sector.id}` : '/contact/'}
+  />
+</BaseLayout>
