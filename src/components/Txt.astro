@@ -1,0 +1,9 @@
+---
+/** Affiche un texte en mettant en évidence les placeholders ([À REMPLIR], [PRIX], [NOM]…). */
+interface Props {
+  text: string | null | undefined;
+}
+const parts = (Astro.props.text ?? '').split(/(\[(?:À REMPLIR|PRIX|NOM|VILLE|EMAIL|DOMAINE)[^\]]*\])/g);
+---
+
+{parts.map((part, i) => (i % 2 === 1 ? <span class="todo">{part}</span> : part))}

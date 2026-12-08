@@ -1,29 +1,64 @@
 ---
 import Logo from './Logo.astro';
-import type { Settings } from '../lib/content';
+import Txt from './Txt.astro';
+import type { Sector, Settings } from '../lib/content';
 
 interface Props {
   settings: Settings;
+  sectors: Sector[];
 }
-const { settings } = Astro.props;
+const { settings, sectors } = Astro.props;
 const year = new Date().getFullYear();
 ---
 
 <footer class="wrap mt-32 pb-10">
   <div class="rule grid-12 gap-y-10 pt-10">
-    <div class="col-span-12 lg:col-span-5">
-      <a href="/" class="text-3xl"><Logo name={settings.nom} /></a>
-      <p class="mt-5 max-w-sm text-base text-ink-2">{settings.presentation}</p>
+    <div class="col-span-12 lg:col-span-4">
+      <a href="/" class="text-3xl" aria-label={`${settings.nom}, accueil`}><Logo name={settings.nom} /></a>
+      <p class="mt-5 max-w-sm text-base text-ink-2"><Txt text={settings.presentation} /></p>
     </div>
-    <div class="col-span-6 lg:col-span-3">
+    <div class="col-span-12 sm:col-span-4 lg:col-span-3">
       <h2 class="eyebrow text-ink-2">Contact</h2>
       <ul class="mt-4 space-y-2 text-base">
-        <li><a class="link-hover" href={`mailto:${settings.email}`}>{settings.email}</a></li>
-        {settings.telephone && <li>{settings.telephone}</li>}
-        <li>{settings.ville}</li>
+        <li><a class="link-hover" href={`mailto:${settings.email}`}><Txt text={settings.email} /></a></li>
+        {
+          settings.telephone && (
+            <li>
+              <a class="link-hover" href={`tel:${settings.telephone.replace(/[^\d+]/g, '')}`}>
+                {settings.telephone}
+              </a>
+            </li>
+          )
+        }
+        <li><Txt text={settings.ville} /></li>
+        {
+          settings.reseaux.map((r) => (
+            <li>
+              <a class="link-hover" href={r.url} rel="me noopener">
+                {r.nom || r.url}
+              </a>
+            </li>
+          ))
+        }
       </ul>
     </div>
-    <div class="col-span-6 lg:col-span-4">
+    {
+      sectors.length > 0 && (
+        <div class="col-span-6 sm:col-span-4 lg:col-span-3">
+          <h2 class="eyebrow text-ink-2">Secteurs</h2>
+          <ul class="mt-4 space-y-2 text-base">
+            {sectors.map((s) => (
+              <li>
+                <a class="link-hover" href={`/secteurs/${s.id}/`}>
+                  {s.data.nom}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )
+    }
+    <div class="col-span-6 sm:col-span-4 lg:col-span-2">
       <h2 class="eyebrow text-ink-2">Agence</h2>
       <ul class="mt-4 space-y-2 text-base">
         <li><a class="link-hover" href="/projets/">Projets</a></li>
@@ -34,5 +69,5 @@ const year = new Date().getFullYear();
       </ul>
     </div>
   </div>
-  <p class="mt-16 text-sm text-ink-2">© {year} {settings.nom}. Site sans cookie ni traceur.</p>
+  <p class="mt-16 text-sm text-ink-2">© {year} {settings.nom}. Ce site n’utilise ni cookie ni traceur.</p>
 </footer>
