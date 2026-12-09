@@ -1,0 +1,29 @@
+titre: Prospecteur
+statut: brouillon
+client: Projet interne
+secteur: null
+type: sur-mesure
+annee: 2026
+url: https://prospecteur.boyaultenki.workers.dev/
+resume: 'Application de prospection : repère les commerces sans site web dans une ville, les affiche sur une carte et les suit dans un mini-CRM.'
+couverture: ../prospecteur/couverture.png
+couvertureAlt: Écran de connexion de l’application Prospecteur
+captureDesktop: ../prospecteur/captureDesktop.png
+captureMobile: ../prospecteur/captureMobile.png
+galerie: []
+besoin: |
+  [À REMPLIR] Le contexte du client et ce qu’il attendait de son site.
+realisation: |
+  Une application web sur mesure : recherche des commerces sans site web dans une ville, classement par priorité, affichage sur une carte, suivi dans un mini-CRM, et recherches sauvegardées relancées automatiquement chaque mois.
+resultat: |
+  [À REMPLIR] Ce qui a changé pour le client. Uniquement des faits vérifiables.
+technologies:
+  - Next.js
+  - Supabase
+  - Apify
+  - Leaflet
+  - MapLibre
+  - Cloudflare Workers
+temoignage: {}
+misEnAvant: false
+ordre: 50

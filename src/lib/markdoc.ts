@@ -10,5 +10,7 @@ export function renderRichText(source: string | null | undefined): string {
   if (!source || !source.trim()) return '';
   const ast = Markdoc.parse(source);
   const content = Markdoc.transform(ast);
-  return highlightTodos(Markdoc.renderers.html(content));
+  // Markdoc enveloppe le rendu dans <article> : on le retire pour que les paragraphes soient enfants directs.
+  const html = Markdoc.renderers.html(content).replace(/^<article>/, '').replace(/<\/article>$/, '');
+  return highlightTodos(html);
 }

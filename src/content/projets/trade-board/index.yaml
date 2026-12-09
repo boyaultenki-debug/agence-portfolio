@@ -1,0 +1,29 @@
+titre: Trade Board
+statut: brouillon
+client: '[À REMPLIR]'
+secteur: null
+type: sur-mesure
+annee: 2026
+url: https://trade-board.pages.dev/
+resume: Tableau de bord privé de journal de trading et de statistiques de performance, réservé aux membres d’un serveur Discord.
+couverture: ../trade-board/couverture.png
+couvertureAlt: Écran de connexion de l’application Trade Board
+captureDesktop: ../trade-board/captureDesktop.png
+captureMobile: ../trade-board/captureMobile.png
+galerie: []
+besoin: |
+  [À REMPLIR] Le contexte du client et ce qu’il attendait de son site.
+realisation: |
+  Une application web multi-utilisateur : journal de trading, statistiques et graphiques de performance, plusieurs comptes de trading par utilisateur, connexion par Discord et données isolées par utilisateur.
+resultat: |
+  [À REMPLIR] Ce qui a changé pour le client. Uniquement des faits vérifiables.
+technologies:
+  - React
+  - TypeScript
+  - Vite
+  - Supabase
+  - Tailwind CSS
+  - Cloudflare Pages
+temoignage: {}
+misEnAvant: false
+ordre: 60

@@ -6,7 +6,7 @@ import PhoneFrame from '../../components/PhoneFrame.astro';
 import ProjectCard from '../../components/ProjectCard.astro';
 import CtaBlock from '../../components/CtaBlock.astro';
 import Txt from '../../components/Txt.astro';
-import { captureAlt, getProjects, getSectorMap, getSettings, isDraft, typeLabel, typeSlug } from '../../lib/content';
+import { captureAlt, sameImage, getProjects, getSectorMap, getSettings, isDraft, typeLabel, typeSlug } from '../../lib/content';
 import { renderRichText } from '../../lib/markdoc';
 import { absoluteUrl, filled } from '../../lib/seo';
 
@@ -39,6 +39,8 @@ const sections = [
 
 const testimonial = data.temoignage && data.temoignage.texte ? data.temoignage : null;
 const technologies = data.technologies.filter((t) => t.trim());
+// La capture ordinateur n'est pas répétée si la couverture est la même image.
+const showDesktop = data.captureDesktop && !(await sameImage(data.couverture, data.captureDesktop)) ? data.captureDesktop : undefined;
 const hostname = data.url ? new URL(data.url).hostname.replace(/^www\./, '') : null;
 
 const crumbs = [
@@ -189,15 +191,15 @@ const description = data.resume || `${typeLabel(data.type)} réalisé par ${sett
 
     <!-- Captures -->
     {
-      (data.captureDesktop || data.captureMobile) && (
+      (showDesktop || data.captureMobile) && (
         <section class="wrap mt-24" aria-labelledby="captures-titre">
           <h2 id="captures-titre" class="sr-only">Captures d’écran</h2>
           <div class="grid-12 items-end gap-y-12">
-            {data.captureDesktop && (
+            {showDesktop && (
               <figure class={data.captureMobile ? 'col-span-12 lg:col-span-8' : 'col-span-12'} data-reveal>
                 <div class="zoom-frame border border-ink bg-card">
                   <Picture
-                    src={data.captureDesktop}
+                    src={showDesktop}
                     alt={captureAlt(project, 'ordinateur')}
                     formats={['avif', 'webp']}
                     widths={[640, 960, 1280, 1600]}
@@ -209,7 +211,7 @@ const description = data.resume || `${typeLabel(data.type)} réalisé par ${sett
               </figure>
             )}
             {data.captureMobile && (
-              <div class={data.captureDesktop ? 'col-span-12 lg:col-span-4' : 'col-span-12'} data-reveal>
+              <div class={showDesktop ? 'col-span-12 lg:col-span-4' : 'col-span-12'} data-reveal>
                 <PhoneFrame src={data.captureMobile} alt={captureAlt(project, 'mobile')} />
                 <p class="mt-3 text-center text-sm text-ink-2">Version mobile</p>
               </div>

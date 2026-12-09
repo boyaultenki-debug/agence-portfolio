@@ -135,7 +135,18 @@ async function dismissCookies(page: Page): Promise<string> {
 // --- Capture -----------------------------------------------------------------
 
 async function settle(page: Page): Promise<void> {
-  await page.goto(url.href, { waitUntil: 'load', timeout: 60_000 });
+  // Certains sites ne terminent jamais l'événement « load » (widget, carte, police externe…) :
+  // on attend le DOM, puis le chargement complet avec une limite, sans échouer.
+  for (let attempt = 1; ; attempt++) {
+    try {
+      await page.goto(url.href, { waitUntil: 'domcontentloaded', timeout: 120_000 });
+      break;
+    } catch (err) {
+      if (attempt >= 3) throw err;
+      console.log(`  (chargement difficile, nouvelle tentative ${attempt + 1}/3…)`);
+    }
+  }
+  await page.waitForLoadState('load', { timeout: 20_000 }).catch(() => {});
   await page.waitForLoadState('networkidle', { timeout: 15_000 }).catch(() => {});
   await page.evaluate(() => document.fonts?.ready);
   // Fait défiler la page pour déclencher les images en lazy-load, puis revient en haut.
@@ -148,7 +159,21 @@ async function settle(page: Page): Promise<void> {
     window.scrollTo(0, 0);
   });
   await page.waitForLoadState('networkidle', { timeout: 8_000 }).catch(() => {});
-  await page.waitForTimeout(800);
+  // Attend que les images visibles à l'écran soient réellement chargées (connexion lente).
+  await page
+    .waitForFunction(
+      () =>
+        [...document.images]
+          .filter((img) => {
+            const r = img.getBoundingClientRect();
+            return r.bottom > 0 && r.top < window.innerHeight && r.width > 0;
+          })
+          .every((img) => img.complete && img.naturalWidth > 0),
+      undefined,
+      { timeout: 30_000, polling: 250 },
+    )
+    .catch(() => console.log('  (certaines images ne se sont pas chargées à temps)'));
+  await page.waitForTimeout(1200);
 }
 
 async function launch(): Promise<Browser> {

@@ -7,11 +7,12 @@ Ce fichier liste les choix faits sans te consulter (non bloquants) et **tout ce 
 ## À remplir avant la mise en ligne
 
 ### Bloquant (obligations légales ou fonctionnement)
-- [ ] **Réglages › identité** : nom de l’agence (`[NOM]`), ville (`[VILLE]`), email (`[EMAIL]`), texte de présentation.
+- [x] **Réglages › identité** : Studio Web, Grenoble, boyaultenki@gmail.com (09/12/2026).
+- [ ] **Réglages › texte de présentation** (pied de page et Google).
 - [ ] **Réglages › légal** : responsable / directeur de la publication, statut juridique, SIRET, TVA (« TVA non applicable, art. 293 B du CGI » en micro-entreprise), adresse. Obligatoires selon la LCEN : l’entreprise doit être immatriculée avant la mise en ligne.
 - [ ] **Réglages › clé Web3Forms** : sans elle, le bouton d’envoi du formulaire reste désactivé.
 - [ ] **`site.config.mjs`** : le vrai nom de domaine (aujourd’hui `https://example.com`). Il sert aux URLs canoniques, au sitemap, à Open Graph, et à la redirection du formulaire sans JavaScript (Web3Forms n’accepte que des URLs absolues sur le même domaine).
-- [ ] **Au moins un projet publié** : les 3 projets d’exemple sont des brouillons, invisibles en ligne. Tant qu’aucun projet n’est publié, l’accueil affiche « Les premières réalisations arrivent bientôt » et aucun secteur n’apparaît.
+- [x] **Projets publiés** (09/12/2026) : Coup de Tête, Le Prestige Coiffure, Stella Coiffure Cindy (coiffeur & barbier), Maly Nails & Beauty (beauté & bien-être).
 
 ### Contenu
 - [ ] **Prix** des 4 offres : `src/data/offre.ts` (`[PRIX]`).
@@ -19,7 +20,12 @@ Ce fichier liste les choix faits sans te consulter (non bloquants) et **tout ce 
 - [ ] **Intro des 8 secteurs** (`[À REMPLIR]`, 150 à 300 mots chacune, dans Keystatic › Secteurs). Seules les pages des secteurs ayant un projet publié sont visibles.
 - [ ] **Sous-titre du hero** : je n’avais pas la maquette, seulement le titre et les deux boutons. J’ai écrit « Sites vitrines, e-commerce et sur mesure pour les commerces, artisans et indépendants qui veulent être trouvés et contactés. » (`src/pages/index.astro`). À remplacer par celui de la maquette.
 - [ ] **Tranches de budget** du formulaire : `src/pages/contact/index.astro` (constante `BUDGETS`).
-- [ ] **Supprimer les 3 projets d’exemple** (`exemple-*`) quand tu auras tes vrais projets (Keystatic › Projets › la fiche › icône poubelle).
+- [x] **Projets d’exemple supprimés** (remplacés par les vrais projets).
+- [ ] **« Le besoin » et « Le résultat »** des 4 projets publiés : `[À REMPLIR]`. « Ce qu’on a fait » a été rédigé à partir de ce qui est visible sur chaque site (pages, fonctionnalités) : à relire.
+- [ ] **Type de projet** : les 4 sont en « Site vitrine ». Stella et Coup de Tête pointent vers un domaine existant (stellacoiffure-cindy.fr, coup-de-tete.fr) : si ce sont des refontes, passe-les en « Refonte ».
+- [ ] **Liens « Site en ligne »** : ils pointent vers les versions github.io. À remplacer par les vrais domaines quand les sites y seront.
+- [ ] **Témoignages** : aucun. À ajouter seulement s’ils sont réels (Keystatic › projet › Témoignage).
+- [ ] **Prospecteur et Trade Board** : fiches en brouillon (invisibles en ligne). Aucun des 8 secteurs ne leur correspond et les captures ne montrent qu’un écran de connexion. Pour les publier : leur choisir un secteur (ou en créer un, ex. « Applications sur mesure ») et remplacer la couverture par une capture de l’intérieur de l’application, sans données personnelles.
 
 ### À vérifier
 - [ ] **Web3Forms et RGPD** : Web3Forms est édité par Web3Creative (Inde) et ses serveurs sont aux États-Unis ; il indique ne pas stocker les messages. La page Confidentialité le mentionne. Sa politique de confidentialité (web3forms.com/privacy) n’a pas pu être consultée automatiquement (accès refusé) : à lire toi-même. Si tu veux un prestataire hébergé dans l’UE, le formulaire est facile à rebrancher sur un autre service.
@@ -92,6 +98,10 @@ Pour éditer depuis le site en ligne plutôt qu’en local :
 - **Script de capture** (`scripts/capture.ts`, lancé directement par Node 22+, sans compilation) : il essaie d’abord le Chromium de Playwright, puis Google Chrome. Il gère les bandeaux Axeptio, Tarteaucitron, Didomi, OneTrust, Cookiebot, Complianz, CookieYes et Cookie Notice, sinon les boutons « Tout refuser / Tout accepter / OK… », sinon il masque le bandeau. Testé sur un site Axeptio.
 - **Wrangler** n’est pas dans les dépendances (installation lourde, qui a bloqué) : il est appelé via `npx wrangler@4` (`npm run deploy`) ou par Cloudflare Workers Builds. Configuration validée par `wrangler deploy --dry-run`.
 - **Données d’exemple** : `npm run seed:images` régénère les images grises des 3 brouillons.
+
+### Captures et couvertures
+- Pour les fiches créées par le script, la couverture est une copie de la capture ordinateur. L’étude de cas ne répète pas la même image : la capture ordinateur n’est affichée que si elle diffère de la couverture (comparaison de contenu).
+- Le script attend désormais le DOM puis le chargement complet (20 s max), réessaie jusqu’à 3 fois, et attend que les images visibles soient chargées : les sites github.io répondaient en 8 à 34 s au moment des captures.
 
 ### Petites limites connues
 - Dans Keystatic, le champ **Année** s’affiche « 2,026 » (format anglais de l’interface). La valeur enregistrée est bien `2026`.

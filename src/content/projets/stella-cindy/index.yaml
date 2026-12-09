@@ -1,0 +1,26 @@
+titre: Stella Coiffure Cindy
+statut: publie
+client: Stella Coiffure Cindy
+secteur: coiffeur-barbier
+type: vitrine
+annee: 2026
+url: https://boyaultenki-debug.github.io/stella-cindy-site/
+resume: 'Site vitrine de Stella Coiffure Cindy, salon de coiffure et bien-être à Fontanil-Cornillon : prestations, réalisations et réservation sur Planity.'
+couverture: ../stella-cindy/couverture.png
+couvertureAlt: Page d’accueil du site de Stella Coiffure Cindy à Fontanil-Cornillon
+captureDesktop: ../stella-cindy/captureDesktop.png
+captureMobile: ../stella-cindy/captureMobile.png
+galerie: []
+besoin: |
+  [À REMPLIR] Le contexte du client et ce qu’il attendait de son site.
+realisation: |
+  Un site vitrine en cinq rubriques : accueil, prestations et tarifs, réalisations, à propos, contact et accès. Adresse, horaires et téléphone sont visibles dès l’accueil, et la réservation renvoie vers Planity.
+resultat: |
+  [À REMPLIR] Ce qui a changé pour le client. Uniquement des faits vérifiables.
+technologies:
+  - HTML
+  - CSS
+  - JavaScript
+temoignage: {}
+misEnAvant: true
+ordre: 30

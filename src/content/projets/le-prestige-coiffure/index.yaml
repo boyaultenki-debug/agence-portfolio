@@ -1,0 +1,24 @@
+titre: Le Prestige Coiffure
+statut: publie
+client: Le Prestige Coiffure
+secteur: coiffeur-barbier
+type: vitrine
+annee: 2026
+url: https://boyaultenki-debug.github.io/le-prestige-coiffure-true/
+resume: 'Site vitrine du salon Le Prestige à Grenoble : prestations et tarifs, réalisations, présentation du salon et réservation en ligne.'
+couverture: ../le-prestige-coiffure/couverture.png
+couvertureAlt: Page d’accueil du site du salon Le Prestige Coiffure à Grenoble
+captureDesktop: ../le-prestige-coiffure/captureDesktop.png
+captureMobile: ../le-prestige-coiffure/captureMobile.png
+galerie: []
+besoin: |
+  [À REMPLIR] Le contexte du client et ce qu’il attendait de son site.
+realisation: |
+  Un site vitrine en cinq rubriques : accueil, prestations et tarifs, réalisations, le salon, contact et accès. La réservation en ligne est mise en avant sur chaque page, avec des liens vers Facebook et Instagram.
+resultat: |
+  [À REMPLIR] Ce qui a changé pour le client. Uniquement des faits vérifiables.
+technologies:
+  - Astro
+temoignage: {}
+misEnAvant: true
+ordre: 20

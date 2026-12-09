@@ -1,0 +1,29 @@
+titre: Coup de Tête
+statut: publie
+client: Coup de Tête
+secteur: coiffeur-barbier
+type: vitrine
+annee: 2026
+url: https://boyaultenki-debug.github.io/coup-de-tete-site/
+resume: 'Site vitrine du salon Coup de Tête à Grenoble : carte des prix, galerie de 21 réalisations, présentation du salon et itinéraire.'
+couverture: ../coup-de-tete/couverture.png
+couvertureAlt: Page d’accueil du site du salon de coiffure Coup de Tête à Grenoble
+captureDesktop: ../coup-de-tete/captureDesktop.png
+captureMobile: ../coup-de-tete/captureMobile.png
+galerie: []
+besoin: |
+  [À REMPLIR] Le contexte du client et ce qu’il attendait de son site.
+realisation: |
+  Un site vitrine de six pages : accueil, prestations et tarifs (carte des prix du salon), réalisations (galerie de 21 photos avec visionneuse), le salon (présentation de la gérante et photos de l’espace), contact avec horaires et carte, mentions légales.
+
+  Site statique en HTML, CSS et JavaScript natif, sans aucune dépendance, avec des transitions entre les pages. L’appel au salon est accessible en un geste sur mobile.
+resultat: |
+  [À REMPLIR] Ce qui a changé pour le client. Uniquement des faits vérifiables.
+technologies:
+  - HTML
+  - CSS
+  - JavaScript
+  - View Transitions API
+temoignage: {}
+misEnAvant: true
+ordre: 10
