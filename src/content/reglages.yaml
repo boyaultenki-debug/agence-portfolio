@@ -5,9 +5,9 @@ telephone: ''
 presentation: '[À REMPLIR] Deux ou trois phrases sur l’agence : ce que vous faites, pour qui, où.'
 reseaux: []
 responsable: '[À REMPLIR]'
-statutJuridique: '[À REMPLIR] (ex. Entrepreneur individuel (EI))'
-siret: '[À REMPLIR]'
+statutJuridique: Entrepreneur individuel (EI), micro-entreprise
+siret: '[À REMPLIR] (immatriculation en cours)'
 rcs: ''
-tva: '[À REMPLIR]'
+tva: TVA non applicable, art. 293 B du CGI
 adresse: '[À REMPLIR]'
 web3formsKey: ''

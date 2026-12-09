@@ -9,13 +9,13 @@ Ce fichier liste les choix faits sans te consulter (non bloquants) et **tout ce 
 ### Bloquant (obligations légales ou fonctionnement)
 - [x] **Réglages › identité** : Studio Web, Grenoble, boyaultenki@gmail.com (09/12/2026).
 - [ ] **Réglages › texte de présentation** (pied de page et Google).
-- [ ] **Réglages › légal** : responsable / directeur de la publication, statut juridique, SIRET, TVA (« TVA non applicable, art. 293 B du CGI » en micro-entreprise), adresse. Obligatoires selon la LCEN : l’entreprise doit être immatriculée avant la mise en ligne.
+- [ ] **Réglages › légal** (09/12/2026 : statut « EI, micro-entreprise » et mention TVA 293 B renseignés ; immatriculation en cours) : responsable / directeur de la publication, statut juridique, SIRET, TVA (« TVA non applicable, art. 293 B du CGI » en micro-entreprise), adresse. Obligatoires selon la LCEN : l’entreprise doit être immatriculée avant la mise en ligne.
 - [ ] **Réglages › clé Web3Forms** : sans elle, le bouton d’envoi du formulaire reste désactivé.
-- [ ] **`site.config.mjs`** : le vrai nom de domaine (aujourd’hui `https://example.com`). Il sert aux URLs canoniques, au sitemap, à Open Graph, et à la redirection du formulaire sans JavaScript (Web3Forms n’accepte que des URLs absolues sur le même domaine).
+- [ ] **`site.config.mjs`** (domaine pas encore acheté au 09/12/2026) : le vrai nom de domaine (aujourd’hui `https://example.com`). Il sert aux URLs canoniques, au sitemap, à Open Graph, et à la redirection du formulaire sans JavaScript (Web3Forms n’accepte que des URLs absolues sur le même domaine).
 - [x] **Projets publiés** (09/12/2026) : Coup de Tête, Le Prestige Coiffure, Stella Coiffure Cindy (coiffeur & barbier), Maly Nails & Beauty (beauté & bien-être).
 
 ### Contenu
-- [ ] **Prix** des 4 offres : `src/data/offre.ts` (`[PRIX]`).
+- [ ] **Prix** des 4 offres (en cours de définition au 09/12/2026) : `src/data/offre.ts` (`[PRIX]`).
 - [ ] **Textes des services et du process** (`src/data/offre.ts`) : rédigés de façon générique et factuelle, à relire et adapter à ta façon de travailler.
 - [ ] **Intro des 8 secteurs** (`[À REMPLIR]`, 150 à 300 mots chacune, dans Keystatic › Secteurs). Seules les pages des secteurs ayant un projet publié sont visibles.
 - [ ] **Sous-titre du hero** : je n’avais pas la maquette, seulement le titre et les deux boutons. J’ai écrit « Sites vitrines, e-commerce et sur mesure pour les commerces, artisans et indépendants qui veulent être trouvés et contactés. » (`src/pages/index.astro`). À remplacer par celui de la maquette.
