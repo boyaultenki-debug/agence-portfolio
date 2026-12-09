@@ -1,15 +1,13 @@
 titre: Prospecteur
-statut: brouillon
+statut: publie
 client: Projet interne
-secteur: null
+secteur: outils-applications
 type: sur-mesure
 annee: 2026
 url: https://prospecteur.boyaultenki.workers.dev/
 resume: 'Application de prospection : repère les commerces sans site web dans une ville, les affiche sur une carte et les suit dans un mini-CRM.'
 couverture: ../prospecteur/couverture.png
-couvertureAlt: Écran de connexion de l’application Prospecteur
-captureDesktop: ../prospecteur/captureDesktop.png
-captureMobile: ../prospecteur/captureMobile.png
+couvertureAlt: 'Écran principal de l’application Prospecteur : globe interactif et recherche par métier et par ville'
 galerie: []
 besoin: |
   [À REMPLIR] Le contexte du client et ce qu’il attendait de son site.
@@ -25,5 +23,5 @@ technologies:
   - MapLibre
   - Cloudflare Workers
 temoignage: {}
-misEnAvant: false
-ordre: 50
+misEnAvant: true
+ordre: 1

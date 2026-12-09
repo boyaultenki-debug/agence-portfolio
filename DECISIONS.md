@@ -12,18 +12,19 @@ Ce fichier liste les choix faits sans te consulter (non bloquants) et **tout ce 
 - [ ] **Réglages › légal** (09/12/2026 : statut « EI, micro-entreprise » et mention TVA 293 B renseignés ; immatriculation en cours) : responsable / directeur de la publication, statut juridique, SIRET, TVA (« TVA non applicable, art. 293 B du CGI » en micro-entreprise), adresse. Obligatoires selon la LCEN : l’entreprise doit être immatriculée avant la mise en ligne.
 - [ ] **Réglages › clé Web3Forms** : sans elle, le bouton d’envoi du formulaire reste désactivé.
 - [ ] **`site.config.mjs`** (domaine pas encore acheté au 09/12/2026) : le vrai nom de domaine (aujourd’hui `https://example.com`). Il sert aux URLs canoniques, au sitemap, à Open Graph, et à la redirection du formulaire sans JavaScript (Web3Forms n’accepte que des URLs absolues sur le même domaine).
-- [x] **Projets publiés** (09/12/2026) : Coup de Tête, Le Prestige Coiffure, Stella Coiffure Cindy (coiffeur & barbier), Maly Nails & Beauty (beauté & bien-être).
+- [x] **Projets publiés** (09/12/2026) : Coup de Tête, Le Prestige Coiffure (coiffeur & barbier), Prospecteur et Trade Board (outils & applications). Stella Coiffure Cindy et Maly Nails & Beauty retirés à ta demande le 09/12/2026.
 
 ### Contenu
-- [ ] **Prix** des 4 offres (en cours de définition au 09/12/2026) : `src/data/offre.ts` (`[PRIX]`).
+- [x] **Tarifs** (09/12/2026) : formules Essentiel / Pro / Premium sur `/services`, modifiables dans `src/data/tarifs.ts`.
 - [ ] **Textes des services et du process** (`src/data/offre.ts`) : rédigés de façon générique et factuelle, à relire et adapter à ta façon de travailler.
 - [ ] **Intro des 8 secteurs** (`[À REMPLIR]`, 150 à 300 mots chacune, dans Keystatic › Secteurs). Seules les pages des secteurs ayant un projet publié sont visibles.
 - [ ] **Sous-titre du hero** : je n’avais pas la maquette, seulement le titre et les deux boutons. J’ai écrit « Sites vitrines, e-commerce et sur mesure pour les commerces, artisans et indépendants qui veulent être trouvés et contactés. » (`src/pages/index.astro`). À remplacer par celui de la maquette.
 - [ ] **Tranches de budget** du formulaire : `src/pages/contact/index.astro` (constante `BUDGETS`).
 - [x] **Projets d’exemple supprimés** (remplacés par les vrais projets).
-- [ ] **« Le besoin » et « Le résultat »** des 4 projets publiés : `[À REMPLIR]`. « Ce qu’on a fait » a été rédigé à partir de ce qui est visible sur chaque site (pages, fonctionnalités) : à relire.
-- [ ] **Type de projet** : les 4 sont en « Site vitrine ». Stella et Coup de Tête pointent vers un domaine existant (stellacoiffure-cindy.fr, coup-de-tete.fr) : si ce sont des refontes, passe-les en « Refonte ».
+- [ ] **« Le besoin » et « Le résultat »** des projets publiés : `[À REMPLIR]`. « Ce qu’on a fait » a été rédigé à partir de ce qui est visible sur chaque site (pages, fonctionnalités) : à relire.
+- [ ] **Type de projet** : les salons sont en « Site vitrine ». Coup de Tête pointe vers un domaine existant (coup-de-tete.fr) : si c’est une refonte, passe-le en « Refonte ».
 - [ ] **Liens « Site en ligne »** : ils pointent vers les versions github.io. À remplacer par les vrais domaines quand les sites y seront.
+- [ ] **Accueil** : seuls les 3 premiers projets mis en avant apparaissent dans le hero (Prospecteur, Coup de Tête, Le Prestige). Trade Board reste sur `/projets`. Pour changer l’ordre : champ « Ordre » dans Keystatic.
 - [ ] **Témoignages** : aucun. À ajouter seulement s’ils sont réels (Keystatic › projet › Témoignage).
 - [ ] **Prospecteur et Trade Board** : fiches en brouillon (invisibles en ligne). Aucun des 8 secteurs ne leur correspond et les captures ne montrent qu’un écran de connexion. Pour les publier : leur choisir un secteur (ou en créer un, ex. « Applications sur mesure ») et remplacer la couverture par une capture de l’intérieur de l’application, sans données personnelles.
 
@@ -76,18 +77,28 @@ Pour éditer depuis le site en ligne plutôt qu’en local :
 - **Menu mobile** : élément `<details>` natif, fonctionne sans JavaScript.
 - **Lien « Secteurs »** du menu : ancre vers la section 02 de l’accueil (pas de page index des secteurs, non demandée).
 - **Fil d’Ariane** visible sur les pages internes, doublé en JSON-LD `BreadcrumbList`.
-- **Numérotation des sections de l’accueil** : si aucun secteur n’est actif, la section Secteurs disparaît et la numérotation se décale (02 Services, 03 Process).
+- **Numérotation des sections de l’accueil** (01 Secteurs, 02 Services, 03 Process) : si aucun secteur n’est actif, la section Secteurs disparaît et la numérotation se décale.
 
-### Charte « Swiss minimal »
-- Les palettes, ombres et arrondis par défaut de Tailwind sont **supprimés** dans `@theme` : `shadow-*`, `rounded-*`, `bg-blue-*`… ne génèrent rien. Seule exception codée à la main : le cadre de téléphone (`PhoneFrame.astro`).
-- **Accent #E4002B** utilisé uniquement pour les numéros de section, le point du logo, et les états hover et focus (outline 2px).
-- **Contraste du gris #888888** : 3,5:1 sur fond blanc, ce qui est **insuffisant en AA** pour du texte (minimum 4,5:1). Il est donc défini mais pas utilisé pour du texte. Les textes secondaires sont en #444444 (9,7:1). L’accent fait 4,85:1 et passe en AA.
-- **Placeholders** `[À REMPLIR]`, `[PRIX]`, `[NOM]`… affichés en blanc sur noir, pour être repérés au premier coup d’œil.
-- **Animations** : fondu + translation de 8px au scroll (IntersectionObserver) et zoom de 3 % des captures au survol. Tout est neutralisé avec `prefers-reduced-motion`, et le contenu reste visible sans JavaScript.
+### Charte « Swiss minimal, version douce » (refonte du 09/12/2026)
+- **Tokens** (`src/styles/global.css`) : texte #111, secondaire #555, navigation #444, fonds de cartes et boutons secondaires #F2F2F0, bordures #D9D9D9 / #ECECEC. Les palettes et ombres par défaut de Tailwind sont supprimées dans `@theme`.
+- **Gris discret** : le brief demande #888, mais il n’atteint que 3,5:1 sur fond blanc, sous le minimum AA (4,5:1) que le brief exige aussi. Il est assombri au minimum : **#767676** (4,5:1).
+- **Accent #E4002B** : uniquement le point du logo, les numéros de section et le focus clavier. Aucun survol n’est rouge.
+- **Typo** : Inter Tight 400/500/600, jamais 700. Titres en 500 à -0,03em, `text-wrap: balance`. H1 de l’accueil 36 → 60 px (interligne 1,08), H2 36 → 44 px, corps 18 px / 1,6. Contenu limité à 1280 px.
+- **Arrondis** : 6 px (boutons, pastilles, champs), 8 px (cartes, captures). Le cadre de téléphone garde ses propres arrondis.
+- **Boutons** : principal noir, secondaire #F2F2F0, tous deux en 14×24 px, 15 px, graisse 500. Les liens de section restent des liens soulignés discrets.
+- **Navigation** : logo à gauche, Projets / Services / Process au centre, « Me contacter » à droite. Sur mobile, menu burger plein écran sans JavaScript (`<details>`).
+- **Hero** : centré, ~90 px sous la nav. Sur les écrans desktop de 820 px de haut ou moins, cet espace passe à 56 px pour que le hero et les 3 projets tiennent sans scroller en 1280×800 (bas des cartes à 759 px).
+- **Placeholders** `[À REMPLIR]` affichés en blanc sur noir.
 - **Flèche des listes déroulantes** : SVG (pas de dégradé CSS).
 
+### Animations
+- **Toujours** : fondu + translation de 8 px au scroll, zoom de 2 % des captures au survol.
+- **À ta demande** : soulignés qui se dessinent (menu, pied de page), flèches qui avancent, cartes projet / services / tarifs qui montent de 4 px, lignes de secteurs qui glissent, point du logo qui saute.
+- **« Portefeuille » du hero** : au repos, les 3 projets sont empilés en éventail, le premier dessus. Au survol (ou au focus clavier), ils se déplient un par un, puis les légendes apparaissent.
+- Tout est réservé aux écrans avec souris. Sans souris, sur mobile ou avec `prefers-reduced-motion`, les cartes restent simplement côte à côte et rien ne bouge.
+
 ### Performance, SEO, vie privée
-- Inter Tight 400/500/700 via `@fontsource`, sous-ensembles latin et latin-ext seulement. Le 700 latin est préchargé (titres = élément LCP).
+- Inter Tight 400/500/600 via `@fontsource`, sous-ensembles latin et latin-ext seulement. Le 500 latin est préchargé (titres = élément LCP).
 - Image Open Graph : couverture du projet recadrée en 1200 × 630 ; sinon `/og.png`, générée au build avec le nom de l’agence.
 - JSON-LD : `ProfessionalService` (accueil), `CreativeWork` (chaque projet), `BreadcrumbList` (pages internes). Les champs encore en placeholder sont omis.
 - `robots.txt` et sitemap générés. `/contact/merci/` et la 404 sont exclus et en `noindex`.

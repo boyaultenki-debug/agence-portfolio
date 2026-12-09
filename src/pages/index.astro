@@ -8,72 +8,69 @@ import { getFeaturedProjects, getActiveSectors, getSectorMap, getSettings } from
 import { SERVICES, PROCESS } from '../data/offre';
 
 const settings = await getSettings();
-const featured = await getFeaturedProjects();
+// Le hero montre les 3 premiers projets mis en avant (champ « Ordre » dans Keystatic).
+const featured = (await getFeaturedProjects()).slice(0, 3);
 const sectors = await getActiveSectors();
 const sectorMap = await getSectorMap();
 
+// Numérotation des sections : « Secteurs » n'existe que si au moins un secteur a un projet publié.
+const num = (n: number) => String(sectors.length > 0 ? n : n - 1).padStart(2, '0');
+
 const title = `${settings.nom} — Agence web à ${settings.ville}`;
-const description = `Création de sites web nets et rapides pour les PME, commerçants et artisans à ${settings.ville} : sites vitrines, e-commerce, sur mesure et maintenance.`;
+const description = `Des sites web simples et soignés pour les commerces et les PME à ${settings.ville} : sites vitrines, e-commerce et projets sur mesure.`;
 ---
 
 <BaseLayout title={title} description={description} jsonLd="home">
-  <!-- Hero -->
-  <section class="wrap pt-10 lg:pt-20" aria-labelledby="hero-title">
-    <h1 id="hero-title" class="display h1-hero max-w-[13ch]">Des sites web nets, rapides, qui font vendre.</h1>
-    <div class="rule grid-12 mt-12 gap-y-8 pt-6 lg:mt-20">
-      <p class="eyebrow col-span-12 text-ink-2 lg:col-span-4">
-        Agence web — <Txt text={settings.ville} />
-      </p>
-      <div class="col-span-12 lg:col-span-8">
-        <p class="max-w-[40ch] text-xl leading-snug lg:text-2xl">
-          Sites vitrines, e-commerce et sur mesure pour les commerces, artisans et indépendants qui veulent être
-          trouvés et contactés.
-        </p>
-        <div class="mt-8 flex flex-wrap items-center gap-x-8 gap-y-4">
-          <a href="/contact/" class="btn-primary">Démarrer un projet <span aria-hidden="true">→</span></a>
-          <a href="/projets/" class="btn-link">Voir les projets</a>
-        </div>
-      </div>
+  <!-- Hero centré -->
+  <section class="wrap hero text-center" aria-labelledby="hero-title">
+    <p class="text-sm text-muted">Agence web — <Txt text={settings.ville} /></p>
+    <h1 id="hero-title" class="display h1-hero mx-auto mt-5 max-w-[820px]">
+      Des sites web simples et soignés, pensés pour votre activité.
+    </h1>
+    <p class="mx-auto mt-5 max-w-[560px] text-ink-2">
+      Sites vitrines, e-commerce et projets sur mesure pour les commerces et les PME.
+    </p>
+    <div class="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
+      <a href="/projets/" class="btn-primary">Voir les projets</a>
+      <a href="/contact/" class="btn-secondary">Parler de mon projet</a>
     </div>
-  </section>
 
-  <!-- 01 Projets mis en avant -->
-  <section class="wrap mt-32" aria-labelledby="projets-titre">
-    <SectionTitle number="01" title="Projets" id="projets-titre">
-      <a href="/projets/" class="btn-link text-base">Tous les projets</a>
-    </SectionTitle>
     {
-      featured.length > 0 ? (
-        <div class="mt-10 grid gap-x-6 gap-y-14 md:grid-cols-2 lg:grid-cols-3">
-          {featured.map((p) => (
-            <ProjectCard project={p} sectorName={p.data.secteur ? sectorMap.get(p.data.secteur)?.data.nom : undefined} />
+      featured.length > 0 && (
+        <div class="hero-projects wallet mt-14 grid gap-5 md:grid-cols-3" data-reveal>
+          {featured.map((p, i) => (
+            <ProjectCard
+              project={p}
+              compact
+              eager={i < 3}
+              sizes="(min-width: 48rem) 30vw, 100vw"
+              headingLevel="h2"
+              sectorName={p.data.secteur ? sectorMap.get(p.data.secteur)?.data.nom : undefined}
+            />
           ))}
         </div>
-      ) : (
-        <p class="mt-10 text-ink-2">Les premières réalisations arrivent bientôt.</p>
       )
     }
   </section>
 
-  <!-- 02 Secteurs -->
+  <!-- 01 Secteurs -->
   {
     sectors.length > 0 && (
-      <section class="wrap mt-32" aria-labelledby="secteurs" id="secteurs-section">
-        <SectionTitle number="02" title="Secteurs" id="secteurs" />
+      <section class="wrap mt-28 scroll-mt-8" aria-labelledby="secteurs" id="secteurs-section">
+        <SectionTitle number={num(1)} title="Secteurs" id="secteurs">
+          <a href="/projets/" class="btn-link text-base">Tous les projets</a>
+        </SectionTitle>
         <ul class="mt-10">
           {sectors.map(({ sector, count }) => (
-            <li class="border-b border-ink first:border-t" data-reveal>
-              <a
-                href={`/secteurs/${sector.id}/`}
-                class="group grid-12 items-baseline gap-y-1 py-6 transition-colors hover:text-accent"
-              >
-                <span class="col-span-12 text-2xl font-bold tracking-[-0.03em] md:col-span-5 lg:text-3xl">
+            <li class="border-b border-line first:border-t" data-reveal>
+              <a href={`/secteurs/${sector.id}/`} class="group row-slide grid-12 items-baseline gap-y-1 py-6">
+                <span class="col-span-12 text-2xl font-medium tracking-[-0.03em] md:col-span-5 lg:text-[1.75rem]">
                   {sector.data.nom}
                 </span>
                 <span class="col-span-10 text-base text-ink-2 md:col-span-5">{sector.data.accroche}</span>
-                <span class="col-span-2 text-right text-base tabular-nums">
+                <span class="col-span-2 text-right text-base text-ink-2 tabular-nums">
                   {count} <span class="sr-only">{count > 1 ? 'projets' : 'projet'}</span>
-                  <span aria-hidden="true">→</span>
+                  <span class="arrow" aria-hidden="true">→</span>
                 </span>
               </a>
             </li>
@@ -83,17 +80,17 @@ const description = `Création de sites web nets et rapides pour les PME, commer
     )
   }
 
-  <!-- 03 Services -->
-  <section class="wrap mt-32" aria-labelledby="services-titre">
-    <SectionTitle number={sectors.length > 0 ? '03' : '02'} title="Services" id="services-titre">
-      <a href="/services/" class="btn-link text-base">Détail des offres</a>
+  <!-- 02 Services -->
+  <section class="wrap mt-28" aria-labelledby="services-titre">
+    <SectionTitle number={num(2)} title="Services" id="services-titre">
+      <a href="/services/" class="btn-link text-base">Détail des offres et tarifs</a>
     </SectionTitle>
-    <ul class="mt-10 grid gap-x-6 gap-y-10 md:grid-cols-2 lg:grid-cols-4">
+    <ul class="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
       {
         SERVICES.map((s) => (
-          <li class="border-t border-ink pt-4" data-reveal>
+          <li class="card-lift relative rounded-[8px] bg-card p-6" data-reveal>
             <h3 class="h3">
-              <a href={`/services/#${s.id}`} class="link-hover">
+              <a href={`/services/#${s.id}`} class="after:absolute after:inset-0 after:rounded-[8px]">
                 {s.nom}
               </a>
             </h3>
@@ -104,18 +101,18 @@ const description = `Création de sites web nets et rapides pour les PME, commer
     </ul>
   </section>
 
-  <!-- 04 Process -->
-  <section class="wrap mt-32" aria-labelledby="process-titre">
-    <SectionTitle number={sectors.length > 0 ? '04' : '03'} title="Process" id="process-titre" />
+  <!-- 03 Process -->
+  <section class="wrap mt-28 scroll-mt-8" id="process" aria-labelledby="process-titre">
+    <SectionTitle number={num(3)} title="Process" id="process-titre" />
     <ol class="mt-10 grid gap-x-6 gap-y-10 md:grid-cols-2 lg:grid-cols-4">
       {
         PROCESS.map((step, i) => (
-          <li class="border-t border-ink pt-4" data-reveal>
-            <span class="text-sm font-medium tabular-nums text-ink-2">Étape {i + 1}</span>
+          <li class="border-t border-line pt-5" data-reveal>
+            <span class="text-sm text-muted tabular-nums">Étape {i + 1}</span>
             <h3 class="h3 mt-2">
               {step.nom}
               {i < PROCESS.length - 1 && (
-                <span class="hidden text-ink-2 lg:inline" aria-hidden="true">
+                <span class="hidden text-muted lg:inline" aria-hidden="true">
                   {' '}
                   →
                 </span>
@@ -130,3 +127,23 @@ const description = `Création de sites web nets et rapides pour les PME, commer
 
   <CtaBlock />
 </BaseLayout>
+
+<style>
+  /* ~90px sous la nav sur desktop ; réduit sur les écrans peu hauts pour garder les 3 projets visibles. */
+  .hero {
+    padding-top: 48px;
+  }
+  @media (min-width: 64rem) {
+    .hero {
+      padding-top: 90px;
+    }
+  }
+  @media (min-width: 64rem) and (max-height: 820px) {
+    .hero {
+      padding-top: 56px;
+    }
+    .hero-projects {
+      margin-top: 2.5rem;
+    }
+  }
+</style>

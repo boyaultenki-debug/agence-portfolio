@@ -39,7 +39,7 @@ const crumbs = [
       <div class="col-span-12 lg:col-span-8 lg:col-start-5">
         {
           !hasKey && (
-            <p class="mb-10 border border-ink p-4 text-base" role="note">
+            <p class="mb-10 rounded-[8px] bg-card p-5 text-base" role="note">
               <span class="todo">[À REMPLIR]</span> Le formulaire n’est pas encore relié à Web3Forms : renseignez la clé dans
               /keystatic › Réglages. En attendant, écrivez-nous à l’adresse ci-contre.
             </p>
@@ -117,7 +117,7 @@ const crumbs = [
           </div>
         </form>
 
-        <div class="hidden border-t border-ink pt-8" data-success tabindex="-1">
+        <div class="hidden rounded-[8px] bg-card p-8" data-success tabindex="-1">
           <p class="display h2">Merci, c’est bien reçu.</p>
           <p class="mt-4 text-ink-2">On revient vers vous rapidement, par email ou par téléphone.</p>
           <a href="/projets/" class="btn-link mt-8">Voir les projets en attendant</a>
@@ -141,25 +141,29 @@ const crumbs = [
   .field select,
   .field textarea {
     width: 100%;
-    border: 0;
-    border-bottom: 1px solid var(--color-ink);
-    border-radius: 0;
-    background: transparent;
-    padding: 0.6rem 0;
+    border: 1px solid var(--color-line);
+    border-radius: 6px;
+    background: var(--color-white);
+    padding: 0.7rem 0.9rem;
     font: inherit;
+    font-size: 1rem;
     color: var(--color-ink);
     appearance: none;
+    transition: border-color 150ms ease;
+  }
+  .field input:hover,
+  .field select:hover,
+  .field textarea:hover {
+    border-color: var(--color-muted);
   }
   .field select {
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23111111' stroke-width='1.5'/%3E%3C/svg%3E");
-    background-position: right 4px center;
+    background-position: right 14px center;
     background-size: 12px 8px;
     background-repeat: no-repeat;
-    padding-right: 2rem;
+    padding-right: 2.5rem;
   }
   .field textarea {
-    border: 1px solid var(--color-ink);
-    padding: 0.75rem;
     resize: vertical;
   }
   .field input:focus-visible,
@@ -169,10 +173,7 @@ const crumbs = [
     outline-offset: 2px;
   }
   .field [aria-invalid='true'] {
-    border-bottom-width: 2px;
-  }
-  .field textarea[aria-invalid='true'] {
-    border-width: 2px;
+    border-color: var(--color-ink);
   }
   button[disabled] {
     opacity: 0.4;

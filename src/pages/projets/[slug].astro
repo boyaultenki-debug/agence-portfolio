@@ -112,7 +112,7 @@ const description = data.resume || `${typeLabel(data.type)} réalisé par ${sett
     </header>
 
     <div class="wrap mt-12">
-      <div class="bg-card">
+      <div class="overflow-hidden rounded-[8px] bg-card">
         <Picture
           src={data.couverture}
           alt={data.couvertureAlt || `Couverture du projet ${data.titre}`}
@@ -197,7 +197,7 @@ const description = data.resume || `${typeLabel(data.type)} réalisé par ${sett
           <div class="grid-12 items-end gap-y-12">
             {showDesktop && (
               <figure class={data.captureMobile ? 'col-span-12 lg:col-span-8' : 'col-span-12'} data-reveal>
-                <div class="zoom-frame border border-ink bg-card">
+                <div class="zoom-frame bg-card">
                   <Picture
                     src={showDesktop}
                     alt={captureAlt(project, 'ordinateur')}
@@ -273,11 +273,11 @@ const description = data.resume || `${typeLabel(data.type)} réalisé par ${sett
         <div class="rule grid grid-cols-2 gap-6 pt-5">
           <a href={`/projets/${prev.id}/`} class="group link-hover" rel="prev">
             <span class="text-sm text-ink-2">← Projet précédent</span>
-            <span class="mt-1 block text-xl font-bold tracking-[-0.03em] lg:text-2xl">{prev.data.titre}</span>
+            <span class="mt-1 block text-xl font-medium tracking-[-0.03em] lg:text-2xl">{prev.data.titre}</span>
           </a>
           <a href={`/projets/${next.id}/`} class="group link-hover text-right" rel="next">
             <span class="text-sm text-ink-2">Projet suivant →</span>
-            <span class="mt-1 block text-xl font-bold tracking-[-0.03em] lg:text-2xl">{next.data.titre}</span>
+            <span class="mt-1 block text-xl font-medium tracking-[-0.03em] lg:text-2xl">{next.data.titre}</span>
           </a>
         </div>
       </nav>

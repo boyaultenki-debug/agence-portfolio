@@ -112,7 +112,8 @@ Dans **/keystatic › Projets › Add**, envoyez vos propres images (couverture 
 | Responsable, statut juridique, SIRET, TVA, adresse (mentions légales) | **/keystatic › Réglages de l’agence** |
 | Clé du formulaire de contact (Web3Forms) | **/keystatic › Réglages de l’agence** |
 | Adresse du site (nom de domaine) | fichier `site.config.mjs` (une seule ligne) |
-| Textes et **prix** des services, étapes du process | fichier `src/data/offre.ts` (remplacez `[PRIX]`) |
+| Textes des services, étapes du process | fichier `src/data/offre.ts` |
+| **Tarifs** (formules, prix, inclus, formule recommandée) | fichier `src/data/tarifs.ts` |
 
 Tout ce qui reste à remplir apparaît sur le site en **blanc sur fond noir**, par exemple `[À REMPLIR]`.
 

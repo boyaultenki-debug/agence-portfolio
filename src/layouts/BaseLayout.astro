@@ -1,6 +1,6 @@
 ---
 import '../styles/global.css';
-import interTight700 from '@fontsource/inter-tight/files/inter-tight-latin-700-normal.woff2?url';
+import interTight500 from '@fontsource/inter-tight/files/inter-tight-latin-500-normal.woff2?url';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import Seo, { type SeoProps } from '../components/Seo.astro';
@@ -18,7 +18,7 @@ const activeSectors = await getActiveSectors();
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <Seo {...Astro.props} />
-    <link rel="preload" href={interTight700} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={interTight500} as="font" type="font/woff2" crossorigin />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="sitemap" href="/sitemap-index.xml" />
     <meta name="theme-color" content="#ffffff" />

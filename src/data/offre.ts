@@ -1,6 +1,6 @@
 /**
  * Offre de l'agence : services et process.
- * Textes génériques à relire et adapter. Les prix restent en [PRIX] tant que vous ne les avez pas fixés.
+ * Textes génériques à relire et adapter. Les prix sont dans src/data/tarifs.ts.
  */
 
 export interface Service {
@@ -9,7 +9,6 @@ export interface Service {
   accroche: string;
   description: string;
   inclus: string[];
-  prix: string;
 }
 
 export const SERVICES: Service[] = [
@@ -26,7 +25,6 @@ export const SERVICES: Service[] = [
       'Référencement local de base (Google)',
       'Mise en ligne et nom de domaine',
     ],
-    prix: '[PRIX]',
   },
   {
     id: 'ecommerce',
@@ -41,7 +39,6 @@ export const SERVICES: Service[] = [
       'Pages légales (CGV, livraison, retours)',
       'Prise en main accompagnée',
     ],
-    prix: '[PRIX]',
   },
   {
     id: 'sur-mesure',
@@ -55,7 +52,6 @@ export const SERVICES: Service[] = [
       'Développement et tests',
       'Documentation et passation',
     ],
-    prix: '[PRIX]',
   },
   {
     id: 'maintenance',
@@ -69,13 +65,12 @@ export const SERVICES: Service[] = [
       'Petites modifications de contenu',
       'Support par email',
     ],
-    prix: '[PRIX]',
   },
 ];
 
 export const PROCESS = [
   {
-    nom: 'Brief',
+    nom: 'Échange',
     description: 'On échange sur votre activité, vos clients et vos objectifs. Vous recevez une proposition claire.',
   },
   {

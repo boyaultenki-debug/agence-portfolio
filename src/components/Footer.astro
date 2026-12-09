@@ -20,11 +20,11 @@ const year = new Date().getFullYear();
     <div class="col-span-12 sm:col-span-4 lg:col-span-3">
       <h2 class="eyebrow text-ink-2">Contact</h2>
       <ul class="mt-4 space-y-2 text-base">
-        <li><a class="link-hover" href={`mailto:${settings.email}`}><Txt text={settings.email} /></a></li>
+        <li><a class="link-hover u-anim" href={`mailto:${settings.email}`}><Txt text={settings.email} /></a></li>
         {
           settings.telephone && (
             <li>
-              <a class="link-hover" href={`tel:${settings.telephone.replace(/[^\d+]/g, '')}`}>
+              <a class="link-hover u-anim" href={`tel:${settings.telephone.replace(/[^\d+]/g, '')}`}>
                 {settings.telephone}
               </a>
             </li>
@@ -34,7 +34,7 @@ const year = new Date().getFullYear();
         {
           settings.reseaux.map((r) => (
             <li>
-              <a class="link-hover" href={r.url} rel="me noopener">
+              <a class="link-hover u-anim" href={r.url} rel="me noopener">
                 {r.nom || r.url}
               </a>
             </li>
@@ -49,7 +49,7 @@ const year = new Date().getFullYear();
           <ul class="mt-4 space-y-2 text-base">
             {sectors.map((s) => (
               <li>
-                <a class="link-hover" href={`/secteurs/${s.id}/`}>
+                <a class="link-hover u-anim" href={`/secteurs/${s.id}/`}>
                   {s.data.nom}
                 </a>
               </li>
@@ -61,11 +61,11 @@ const year = new Date().getFullYear();
     <div class="col-span-6 sm:col-span-4 lg:col-span-2">
       <h2 class="eyebrow text-ink-2">Agence</h2>
       <ul class="mt-4 space-y-2 text-base">
-        <li><a class="link-hover" href="/projets/">Projets</a></li>
-        <li><a class="link-hover" href="/services/">Services</a></li>
-        <li><a class="link-hover" href="/contact/">Contact</a></li>
-        <li><a class="link-hover" href="/mentions-legales/">Mentions légales</a></li>
-        <li><a class="link-hover" href="/confidentialite/">Confidentialité</a></li>
+        <li><a class="link-hover u-anim" href="/projets/">Projets</a></li>
+        <li><a class="link-hover u-anim" href="/services/">Services</a></li>
+        <li><a class="link-hover u-anim" href="/contact/">Contact</a></li>
+        <li><a class="link-hover u-anim" href="/mentions-legales/">Mentions légales</a></li>
+        <li><a class="link-hover u-anim" href="/confidentialite/">Confidentialité</a></li>
       </ul>
     </div>
   </div>

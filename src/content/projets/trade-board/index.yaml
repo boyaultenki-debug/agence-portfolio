@@ -1,15 +1,13 @@
 titre: Trade Board
-statut: brouillon
+statut: publie
 client: '[À REMPLIR]'
-secteur: null
+secteur: outils-applications
 type: sur-mesure
 annee: 2026
 url: https://trade-board.pages.dev/
 resume: Tableau de bord privé de journal de trading et de statistiques de performance, réservé aux membres d’un serveur Discord.
 couverture: ../trade-board/couverture.png
-couvertureAlt: Écran de connexion de l’application Trade Board
-captureDesktop: ../trade-board/captureDesktop.png
-captureMobile: ../trade-board/captureMobile.png
+couvertureAlt: 'Tableau de bord de Trade Board : solde du compte, courbe de profit net et statistiques de performance'
 galerie: []
 besoin: |
   [À REMPLIR] Le contexte du client et ce qu’il attendait de son site.
@@ -25,5 +23,5 @@ technologies:
   - Tailwind CSS
   - Cloudflare Pages
 temoignage: {}
-misEnAvant: false
+misEnAvant: true
 ordre: 60

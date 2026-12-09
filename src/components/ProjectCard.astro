@@ -9,6 +9,8 @@ interface Props {
   eager?: boolean;
   headingLevel?: 'h2' | 'h3';
   sizes?: string;
+  /** Variante courte du hero de l'accueil : capture de 190px de haut, sans année. */
+  compact?: boolean;
 }
 
 const {
@@ -17,18 +19,19 @@ const {
   eager = false,
   headingLevel: Heading = 'h3',
   sizes = '(min-width: 64rem) 30vw, (min-width: 48rem) 45vw, 100vw',
+  compact = false,
 } = Astro.props;
 const { data } = project;
 ---
 
 <article
-  class="group relative"
+  class:list={['group relative', compact ? 'text-center md:text-left' : 'card-lift']}
   data-project
   data-secteur={data.secteur ?? ''}
   data-type={data.type}
-  data-reveal
+  data-reveal={compact ? undefined : true}
 >
-  <div class="zoom-frame relative aspect-[16/10] bg-card">
+  <div class:list={['zoom-frame relative bg-card', compact ? 'h-[190px] border border-line' : 'aspect-[16/10]']}>
     <Picture
       src={data.couverture}
       alt=""
@@ -37,23 +40,23 @@ const { data } = project;
       sizes={sizes}
       loading={eager ? 'eager' : 'lazy'}
       fetchpriority={eager ? 'high' : 'auto'}
-      class="h-full w-full object-cover"
+      class="h-full w-full object-cover object-top"
     />
     {
       isDraft(project) && (
-        <span class="absolute top-3 left-3 bg-ink px-2 py-1 text-xs font-medium tracking-wide text-white uppercase">
+        <span class="absolute top-3 left-3 rounded-[6px] bg-ink px-2 py-1 text-xs font-medium text-white">
           Brouillon
         </span>
       )
     }
   </div>
-  <div class="mt-4 flex items-baseline justify-between gap-4 border-t border-ink pt-3">
-    <Heading class="text-xl leading-tight font-bold tracking-[-0.03em]">
-      <a href={`/projets/${project.id}/`} class="link-hover after:absolute after:inset-0">
+  <div class:list={['flex items-baseline gap-4', compact ? 'mt-3 justify-center md:justify-between' : 'mt-4 justify-between']}>
+    <Heading class:list={['leading-tight font-medium tracking-[-0.02em]', compact ? 'text-base' : 'text-xl']}>
+      <a href={`/projets/${project.id}/`} class="after:absolute after:inset-0 after:rounded-[8px]">
         {data.titre}
       </a>
     </Heading>
-    <span class="shrink-0 text-sm text-ink-2 tabular-nums">{data.annee}</span>
+    {!compact && <span class="shrink-0 text-sm text-muted tabular-nums">{data.annee}</span>}
   </div>
   <p class="mt-1 text-sm text-ink-2">
     {sectorName && <span>{sectorName}</span>}

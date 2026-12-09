@@ -6,19 +6,17 @@ interface Props {
   label?: string;
 }
 const {
-  title = 'Un projet en tête ?',
-  text = 'Parlez-nous de votre activité. Réponse personnalisée, sans engagement.',
+  title = 'Un projet en tête ? Parlons‑en simplement.',
+  text = 'Racontez-moi votre activité et ce dont vous avez besoin. Réponse personnalisée, sans engagement.',
   href = '/contact/',
-  label = 'Démarrer un projet',
+  label = 'Parler de mon projet',
 } = Astro.props;
 ---
 
-<section class="wrap mt-32" aria-labelledby="cta-title">
-  <div class="rule grid-12 gap-y-8 pt-10" data-reveal>
-    <h2 id="cta-title" class="display h1-page col-span-12 lg:col-span-8">{title}</h2>
-    <div class="col-span-12 flex flex-col items-start gap-6 lg:col-span-4 lg:justify-end">
-      <p class="text-ink-2">{text}</p>
-      <a href={href} class="btn-primary">{label} <span aria-hidden="true">→</span></a>
-    </div>
+<section class="wrap mt-28" aria-labelledby="cta-title">
+  <div class="rounded-[8px] bg-card px-6 py-16 text-center md:px-12 lg:py-20" data-reveal>
+    <h2 id="cta-title" class="display h2 mx-auto max-w-[24ch]">{title}</h2>
+    <p class="mx-auto mt-4 max-w-[52ch] text-ink-2">{text}</p>
+    <a href={href} class="btn-primary mt-8 w-full sm:w-auto">{label}</a>
   </div>
 </section>

@@ -3,13 +3,13 @@
 /* Inter Tight auto-hébergée (aucun appel à Google Fonts). Sous-ensembles latin + latin-ext. */
 @import '@fontsource/inter-tight/latin-400.css';
 @import '@fontsource/inter-tight/latin-500.css';
-@import '@fontsource/inter-tight/latin-700.css';
+@import '@fontsource/inter-tight/latin-600.css';
 @import '@fontsource/inter-tight/latin-ext-400.css';
 @import '@fontsource/inter-tight/latin-ext-500.css';
-@import '@fontsource/inter-tight/latin-ext-700.css';
+@import '@fontsource/inter-tight/latin-ext-600.css';
 
 /*
- * Design tokens « Swiss minimal ».
+ * Design tokens « Swiss minimal, version douce ».
  * On remet à zéro les palettes, ombres et arrondis de Tailwind pour qu'aucune
  * classe hors charte (shadow-*, rounded-*, bg-blue-*…) ne puisse être utilisée.
  */
@@ -17,9 +17,12 @@
   --color-*: initial;
   --color-white: #ffffff;
   --color-ink: #111111;
-  --color-ink-2: #444444;
-  --color-muted: #888888;
-  --color-card: #f2f2f2;
+  --color-ink-2: #555555;
+  --color-nav: #444444;
+  --color-muted: #767676; /* #888 demandé, assombri au minimum pour le contraste AA (4,5:1) */
+  --color-card: #f2f2f0;
+  --color-line: #d9d9d9;
+  --color-line-soft: #ececec;
   --color-accent: #e4002b;
   --color-transparent: transparent;
   --color-current: currentColor;
@@ -33,7 +36,7 @@
   --font-sans: 'Inter Tight', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
 
   --text-body: 1.125rem;
-  --text-body--line-height: 1.5;
+  --text-body--line-height: 1.6;
 
   --breakpoint-sm: 40rem;
   --breakpoint-md: 48rem;
@@ -56,7 +59,7 @@
     color: var(--color-ink);
     font-family: var(--font-sans);
     font-size: var(--text-body);
-    line-height: 1.5;
+    line-height: 1.6;
     font-weight: 400;
   }
 
@@ -87,13 +90,14 @@
   /* Conteneur : marges latérales 20px (mobile) → 64px (desktop). */
   .wrap {
     width: 100%;
-    max-width: 1920px;
+    max-width: calc(1280px + 40px);
     margin-inline: auto;
     padding-inline: 20px;
   }
   @media (min-width: 64rem) {
     .wrap {
       padding-inline: 64px;
+      max-width: calc(1280px + 128px);
     }
   }
 
@@ -105,76 +109,99 @@
   }
 
   /* Grands titres. */
+  /* Titres : graisse 500, jamais 700. */
   .display {
-    font-weight: 700;
-    letter-spacing: -0.045em;
-    line-height: 0.95;
+    font-weight: 500;
+    letter-spacing: -0.03em;
+    line-height: 1.08;
+    text-wrap: balance;
   }
+  /* H1 accueil : ~36px (mobile) → ~60px (desktop). */
   .h1-hero {
-    font-size: clamp(2.75rem, 1.25rem + 5.2vw, 5.75rem);
+    font-size: clamp(2.25rem, 1.6rem + 2.6vw, 3.75rem);
   }
   .h1-page {
-    font-size: clamp(2.5rem, 1.4rem + 3.6vw, 4.5rem);
+    font-size: clamp(2.25rem, 1.7rem + 2.2vw, 3.5rem);
   }
+  /* H2 : 36 → 44px. */
   .h2 {
-    font-size: clamp(2rem, 1.4rem + 2vw, 3rem);
+    font-size: clamp(2.25rem, 2rem + 1vw, 2.75rem);
   }
   .h3 {
-    font-size: 1.5rem;
-    font-weight: 700;
+    font-size: 1.375rem;
+    font-weight: 500;
     letter-spacing: -0.03em;
-    line-height: 1.1;
+    line-height: 1.2;
   }
 
   .rule {
-    border-top: 1px solid var(--color-ink);
+    border-top: 1px solid var(--color-line);
   }
 
   .eyebrow {
     font-size: 0.875rem;
-    font-weight: 500;
-    letter-spacing: 0.02em;
-    text-transform: uppercase;
+    font-weight: 400;
+    color: var(--color-muted);
   }
 
-  /* Boutons. */
-  .btn-primary {
+  /* Boutons : 14×24, 15px, graisse 500, arrondi 6px. Un seul bouton principal par écran. */
+  .btn-primary,
+  .btn-secondary {
     display: inline-flex;
     align-items: center;
-    gap: 0.75rem;
-    padding: 16px 28px;
-    background: var(--color-ink);
-    color: var(--color-white);
+    justify-content: center;
+    gap: 0.6rem;
+    padding: 14px 24px;
+    font-size: 0.9375rem;
     font-weight: 500;
     line-height: 1.2;
     border: 0;
-    border-radius: 0;
+    border-radius: 6px;
     cursor: pointer;
-    transition: background-color 150ms ease;
+    transition: background-color 200ms ease;
+  }
+  .btn-primary {
+    background: var(--color-ink);
+    color: var(--color-white);
   }
   .btn-primary:hover {
-    background: var(--color-accent);
+    background: #2a2a2a;
+  }
+  .btn-secondary {
+    background: var(--color-card);
+    color: var(--color-ink);
+  }
+  .btn-secondary:hover {
+    background: var(--color-line-soft);
   }
 
+  /* Lien texte souligné (liens de section, retours…). */
   .btn-link {
     display: inline-flex;
     align-items: center;
     gap: 0.5rem;
     font-weight: 500;
     text-decoration: underline;
-    text-decoration-thickness: 2px;
-    text-underline-offset: 6px;
-    transition: color 150ms ease;
+    text-decoration-color: var(--color-line);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 5px;
+    transition: text-decoration-color 200ms ease;
   }
   .btn-link:hover {
-    color: var(--color-accent);
+    text-decoration-color: currentColor;
   }
 
   .link-hover {
     transition: color 150ms ease;
   }
   .link-hover:hover {
-    color: var(--color-accent);
+    color: var(--color-ink-2);
+  }
+
+  /* Carte : fond doux, arrondi 8px. */
+  .card {
+    border: 1px solid var(--color-line);
+    border-radius: 8px;
   }
 
   /* Placeholder à remplir : bien visible, sans sortir de la charte. */
@@ -195,7 +222,7 @@
   }
   .prose-swiss strong {
     color: var(--color-ink);
-    font-weight: 700;
+    font-weight: 600;
   }
   .prose-swiss a {
     color: var(--color-ink);
@@ -204,7 +231,7 @@
     text-underline-offset: 3px;
   }
   .prose-swiss a:hover {
-    color: var(--color-accent);
+    color: var(--color-ink-2);
   }
   .prose-swiss ul {
     list-style: none;
@@ -221,7 +248,7 @@
     top: 0.72em;
     width: 0.5em;
     height: 1px;
-    background: var(--color-ink);
+    background: var(--color-muted);
   }
   .prose-swiss ol {
     list-style: decimal;
@@ -230,7 +257,7 @@
   .prose-swiss h2,
   .prose-swiss h3 {
     color: var(--color-ink);
-    font-weight: 700;
+    font-weight: 500;
     letter-spacing: -0.03em;
     line-height: 1.15;
     margin-top: 1.6em;
@@ -245,6 +272,7 @@
   /* Zoom léger des captures au survol. */
   .zoom-frame {
     overflow: hidden;
+    border-radius: 8px;
   }
   .zoom-frame img {
     transition: transform 600ms var(--ease-out-soft);
@@ -252,8 +280,138 @@
   @media (hover: hover) {
     .group:hover .zoom-frame img,
     .zoom-frame:hover img {
-      transform: scale(1.03);
+      transform: scale(1.02);
     }
+  }
+}
+
+/* Survols : petites animations, seulement avec une souris et si le mouvement est autorisé. */
+@layer components {
+  .u-anim {
+    position: relative;
+  }
+  .u-anim::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -4px;
+    height: 1px;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: left;
+  }
+  .u-anim[aria-current='page']::after {
+    transform: scaleX(1);
+  }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .u-anim::after {
+    transition: transform 250ms var(--ease-out-soft);
+  }
+  .u-anim:hover::after {
+    transform: scaleX(1);
+  }
+  /* Flèches qui avancent. */
+  .btn-primary > [aria-hidden='true'],
+  .arrow {
+    display: inline-block;
+    transition: transform 250ms var(--ease-out-soft);
+  }
+  .btn-primary:hover > [aria-hidden='true'],
+  .group:hover .arrow {
+    transform: translateX(4px);
+  }
+  /* Cartes qui se soulèvent. */
+  .card-lift {
+    transition: transform 300ms var(--ease-out-soft);
+  }
+  .card-lift:hover,
+  .js .card-lift[data-reveal].is-visible:hover {
+    transform: translateY(-4px);
+    transition-duration: 300ms;
+  }
+  /* Lignes de secteurs qui glissent. */
+  .row-slide > * {
+    transition: transform 300ms var(--ease-out-soft);
+  }
+  .row-slide:hover > * {
+    transform: translateX(6px);
+  }
+  /* Point du logo. */
+  .logo-dot {
+    display: inline-block;
+    transition: transform 300ms var(--ease-out-soft);
+  }
+  a:hover .logo-dot {
+    transform: translateY(-4px);
+  }
+}
+
+/*
+ * « Portefeuille » des projets du hero : au repos, les 3 cartes sont empilées en éventail au centre ;
+ * au survol (ou au focus clavier), elles se déplient une par une. Sans souris, sur mobile ou si le
+ * mouvement est réduit, elles restent simplement côte à côte.
+ */
+@media (hover: hover) and (min-width: 48rem) and (prefers-reduced-motion: no-preference) {
+  .wallet > article {
+    transition: transform 650ms var(--ease-out-soft);
+  }
+  .wallet > article > :not(.zoom-frame) {
+    transition: opacity 300ms ease;
+  }
+  /* Au repos : le 1er projet bien droit au-dessus, les deux autres en éventail derrière. */
+  .wallet > article:nth-child(1) {
+    z-index: 3;
+    transform: translateX(calc(100% + 20px));
+  }
+  .wallet > article:nth-child(2) {
+    z-index: 2;
+    transform: translateX(-28px) translateY(8px) rotate(-3deg);
+  }
+  .wallet > article:nth-child(3) {
+    z-index: 1;
+    transform: translateX(calc(-100% - 20px + 28px)) translateY(8px) rotate(3deg);
+  }
+  .wallet > article:nth-child(2) > :not(.zoom-frame),
+  .wallet > article:nth-child(3) > :not(.zoom-frame) {
+    opacity: 0;
+  }
+  /* Repli : dans l'ordre inverse du dépliage. */
+  .wallet > article:nth-child(1) {
+    transition-delay: 300ms;
+  }
+  .wallet > article:nth-child(2) {
+    transition-delay: 150ms;
+  }
+  /* Dépliage une carte après l'autre : Prospecteur part à gauche, puis la 2e se redresse, puis la 3e part à droite. */
+  .wallet:hover > article,
+  .wallet:focus-within > article {
+    transform: none;
+  }
+  .wallet:hover > article:nth-child(1),
+  .wallet:focus-within > article:nth-child(1) {
+    transition-delay: 0ms;
+  }
+  .wallet:hover > article:nth-child(2),
+  .wallet:focus-within > article:nth-child(2) {
+    transition-delay: 150ms;
+  }
+  .wallet:hover > article:nth-child(3),
+  .wallet:focus-within > article:nth-child(3) {
+    transition-delay: 300ms;
+  }
+  .wallet:hover > article > :not(.zoom-frame),
+  .wallet:focus-within > article > :not(.zoom-frame) {
+    opacity: 1;
+  }
+  .wallet:hover > article:nth-child(2) > :not(.zoom-frame),
+  .wallet:focus-within > article:nth-child(2) > :not(.zoom-frame) {
+    transition-delay: 500ms;
+  }
+  .wallet:hover > article:nth-child(3) > :not(.zoom-frame),
+  .wallet:focus-within > article:nth-child(3) > :not(.zoom-frame) {
+    transition-delay: 650ms;
   }
 }
 
