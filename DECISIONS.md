@@ -104,6 +104,7 @@ Pour éditer depuis le site en ligne plutôt qu’en local :
 - **Nuées** : un seul calque `aria-hidden` dans `BaseLayout` (prop `ambiance` : fort sur l’accueil, doux sur projets / secteurs / études de cas, aucune ailleurs). `radial-gradient(closest-side, …)` sans `filter: blur()`. 4 nuées en desktop, 2 en mobile.
 - **Images** : toutes via `<Picture>` (AVIF/WebP, srcset calculé sur la taille réellement affichée) ; dimensions réservées en CSS (CLS 0). Seul le premier panneau de la page est en `fetchpriority="high"`, les autres en lazy.
 - **/services** (à ta demande) : nuées discrètes, chaque offre dans un panneau en dégradé (bleu, ciel, violet, menthe) qui réagit au survol, formule Pro en panneau violet granuleux. Le style des panneaux est commun (classe `.grad-panel` + `data-couleur`, lueur au pointeur avec `data-glow`, script unique dans `BaseLayout`). Dans un panneau, le texte secondaire passe en #262626 / #1a1a1a pour rester AA.
+- **Rééquilibrage (à ta demande, « pas un mandala »)** : couleurs des panneaux adoucies à 55 % (mélangées à leur teinte de fond, réglage `--panel-intensity`), offres de /services très pâles (22 %), nuées à 0,3 / 0,18 et grain à 0,22. La palette elle-même n’a pas changé.
 - **Supprimés** : `ProjectCard`, `PhoneFrame`, la section « Captures » de l’étude de cas (le panneau d’en-tête montre déjà ordinateur + mobile) et la fonction `sameImage`.
 
 ### Animations

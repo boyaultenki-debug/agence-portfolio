@@ -104,10 +104,12 @@ Le panneau s’adapte aux images disponibles : capture ordinateur + téléphone 
 Le grain est une petite texture (`public/textures/grain.webp`, 9 Ko) posée sur les panneaux et les nuées. Son intensité est une seule ligne, en haut de `src/styles/global.css` :
 
 ```css
---grain-opacity: 0.35; /* 0 = aucun grain, 0.2 = léger, 0.5 = marqué */
+--grain-opacity: 0.22; /* 0 = aucun grain, 0.22 = par défaut, 0.5 = marqué */
 ```
 
-Les nuées en arrière-plan se règlent juste en dessous : `--nuee-opacity` (accueil, 0.5) et `--nuee-opacity-doux` (projets, secteurs, études de cas, 0.3). Mettre 0 les fait disparaître.
+Les nuées en arrière-plan se règlent juste en dessous : `--nuee-opacity` (accueil, 0.3) et `--nuee-opacity-doux` (services, projets, secteurs, études de cas, 0.18). Mettre 0 les fait disparaître.
+
+La force des couleurs des panneaux se règle avec `--panel-intensity` (55 % par défaut : couleurs adoucies ; 100 % = couleurs pures). Les offres de la page Services utilisent une version encore plus pâle (22 %).
 
 La texture n’a pas besoin d’être régénérée. Si un jour vous voulez la refaire : `npm run grain`.
 

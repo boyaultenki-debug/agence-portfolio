@@ -63,14 +63,17 @@
 
 /*
  * Réglages de la refonte « panneaux en dégradé granuleux ».
- * — --grain-opacity : intensité du grain (0 = aucun grain, 0.35 = par défaut, 0.6 = très marqué).
+ * — --grain-opacity : intensité du grain (0 = aucun grain, 0.22 = par défaut, 0.5 = très marqué).
+ * — --panel-intensity : force des couleurs des panneaux (55% par défaut).
  * — --panel-* : les 5 couleurs de panneaux (a = 1re tache, b = 2e tache, bg = teinte de fond).
  * — --nuee-opacity : intensité des nuées en arrière-plan (accueil ; les autres pages utilisent --nuee-opacity-doux).
  */
 :root {
-  --grain-opacity: 0.35;
-  --nuee-opacity: 0.5;
-  --nuee-opacity-doux: 0.3;
+  --grain-opacity: 0.22;
+  --nuee-opacity: 0.3;
+  --nuee-opacity-doux: 0.18;
+  /* Force des couleurs dans les panneaux : 100% = couleurs pures, 55% = adoucies (mélangées à la teinte de fond). */
+  --panel-intensity: 55%;
 
   --panel-bleu-a: #6b8cff;
   --panel-bleu-b: #b38cff;
@@ -137,11 +140,31 @@
 }
 
 /* Chaque panneau reçoit sa couleur via data-couleur ; les composants lisent --pa, --pb, --pbg. */
-[data-couleur='bleu'] { --pa: var(--panel-bleu-a); --pb: var(--panel-bleu-b); --pbg: var(--panel-bleu-bg); }
-[data-couleur='ciel'] { --pa: var(--panel-ciel-a); --pb: var(--panel-ciel-b); --pbg: var(--panel-ciel-bg); }
-[data-couleur='violet'] { --pa: var(--panel-violet-a); --pb: var(--panel-violet-b); --pbg: var(--panel-violet-bg); }
-[data-couleur='peche'] { --pa: var(--panel-peche-a); --pb: var(--panel-peche-b); --pbg: var(--panel-peche-bg); }
-[data-couleur='menthe'] { --pa: var(--panel-menthe-a); --pb: var(--panel-menthe-b); --pbg: var(--panel-menthe-bg); }
+[data-couleur='bleu'] {
+  --pbg: var(--panel-bleu-bg);
+  --pa: color-mix(in oklab, var(--panel-bleu-a) var(--panel-intensity), var(--panel-bleu-bg));
+  --pb: color-mix(in oklab, var(--panel-bleu-b) var(--panel-intensity), var(--panel-bleu-bg));
+}
+[data-couleur='ciel'] {
+  --pbg: var(--panel-ciel-bg);
+  --pa: color-mix(in oklab, var(--panel-ciel-a) var(--panel-intensity), var(--panel-ciel-bg));
+  --pb: color-mix(in oklab, var(--panel-ciel-b) var(--panel-intensity), var(--panel-ciel-bg));
+}
+[data-couleur='violet'] {
+  --pbg: var(--panel-violet-bg);
+  --pa: color-mix(in oklab, var(--panel-violet-a) var(--panel-intensity), var(--panel-violet-bg));
+  --pb: color-mix(in oklab, var(--panel-violet-b) var(--panel-intensity), var(--panel-violet-bg));
+}
+[data-couleur='peche'] {
+  --pbg: var(--panel-peche-bg);
+  --pa: color-mix(in oklab, var(--panel-peche-a) var(--panel-intensity), var(--panel-peche-bg));
+  --pb: color-mix(in oklab, var(--panel-peche-b) var(--panel-intensity), var(--panel-peche-bg));
+}
+[data-couleur='menthe'] {
+  --pbg: var(--panel-menthe-bg);
+  --pa: color-mix(in oklab, var(--panel-menthe-a) var(--panel-intensity), var(--panel-menthe-bg));
+  --pb: color-mix(in oklab, var(--panel-menthe-b) var(--panel-intensity), var(--panel-menthe-bg));
+}
 
 @layer base {
   html {
@@ -305,6 +328,10 @@
    * couleur choisie par data-couleur. Avec data-glow, les taches glissent au survol et une lueur suit le pointeur.
    * Le texte secondaire y est foncé pour rester AA sur les taches de couleur.
    */
+  /* Variante très pâle (offres de /services) : la couleur reste un murmure. */
+  .grad-panel--doux {
+    --panel-intensity: 22%;
+  }
   .grad-panel {
     --color-ink-2: #262626;
     --color-muted: #1a1a1a;
