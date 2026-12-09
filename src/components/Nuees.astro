@@ -1,0 +1,165 @@
+---
+/**
+ * Calque décoratif : 4 nuées de dégradés granuleux qui serpentent en zigzag (gauche / droite) sur toute la page.
+ * - Aucun filter: blur() : un radial-gradient(closest-side, …) suffit et ne coûte presque rien.
+ * - Grain : la même texture que les panneaux (public/textures/grain.webp), en overlay, limitée à chaque nuée.
+ * - Intensité : --nuee-opacity (accueil) ou --nuee-opacity-doux (autres pages), dans global.css.
+ * - Mobile : 2 nuées plus petites.
+ * - Animation : dérive lente + léger décalage au scroll (si le navigateur le permet), coupées si le mouvement est réduit.
+ */
+interface Props {
+  intensite?: 'fort' | 'doux';
+}
+const { intensite = 'fort' } = Astro.props;
+---
+
+<div class:list={['nuees', `nuees--${intensite}`]} aria-hidden="true">
+  <span class="nuee nuee-1"></span>
+  <span class="nuee nuee-2"></span>
+  <span class="nuee nuee-3"></span>
+  <span class="nuee nuee-4"></span>
+</div>
+
+<style>
+  .nuees {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    overflow: clip;
+    pointer-events: none;
+    opacity: var(--nuee-opacity);
+  }
+  .nuees--doux {
+    opacity: var(--nuee-opacity-doux);
+  }
+  .nuee {
+    position: absolute;
+    width: var(--s);
+    height: var(--s);
+    isolation: isolate;
+  }
+  /* Grain dans chaque nuée seulement (masqué en forme de nuée), en overlay sur ses propres couleurs. */
+  .nuee::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: url('/textures/grain.webp') repeat;
+    background-size: 200px 200px;
+    mix-blend-mode: overlay;
+    opacity: var(--grain-opacity);
+    mask-image: radial-gradient(closest-side, #000 30%, transparent);
+  }
+  /* Chaque nuée mêle deux teintes pour un contour moins parfait qu'un simple disque. */
+  .nuee-1 {
+    --s: 760px;
+    top: -200px;
+    left: -260px;
+    background:
+      radial-gradient(closest-side, #6b8cff, transparent),
+      radial-gradient(closest-side at 70% 65%, #b38cff, transparent);
+  }
+  .nuee-2 {
+    --s: 760px;
+    top: 28%;
+    right: -260px;
+    background:
+      radial-gradient(closest-side, #b38cff, transparent),
+      radial-gradient(closest-side at 30% 70%, #8ce0ff, transparent);
+  }
+  .nuee-3 {
+    --s: 760px;
+    top: 52%;
+    left: -260px;
+    background:
+      radial-gradient(closest-side, #8ce0ff, transparent),
+      radial-gradient(closest-side at 75% 35%, #6b8cff, transparent);
+  }
+  .nuee-4 {
+    --s: 760px;
+    top: 74%;
+    right: -260px;
+    background:
+      radial-gradient(closest-side, #6b8cff, transparent),
+      radial-gradient(closest-side at 25% 30%, #b38cff, transparent);
+  }
+
+  /* Mobile : 2 nuées, plus petites. */
+  @media (max-width: 47.999rem) {
+    .nuee-3,
+    .nuee-4 {
+      display: none;
+    }
+    .nuee-1 {
+      --s: 420px;
+      top: -190px;
+      left: -200px;
+    }
+    .nuee-2 {
+      --s: 420px;
+      top: 38%;
+      right: -170px;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    /* Dérive lente : chaque nuée a sa propre durée pour ne jamais se synchroniser. */
+    .nuee {
+      animation: derive var(--d) ease-in-out infinite alternate;
+    }
+    .nuee-1 {
+      --d: 22s;
+      --dx: 60px;
+      --dy: 40px;
+    }
+    .nuee-2 {
+      --d: 27s;
+      --dx: -70px;
+      --dy: 50px;
+    }
+    .nuee-3 {
+      --d: 31s;
+      --dx: 80px;
+      --dy: -40px;
+    }
+    .nuee-4 {
+      --d: 25s;
+      --dx: -60px;
+      --dy: -50px;
+    }
+    @keyframes derive {
+      from {
+        translate: 0 0;
+        scale: 1;
+      }
+      to {
+        translate: var(--dx) var(--dy);
+        scale: 1.08;
+      }
+    }
+
+    /* Au scroll, les nuées « serpentent » : elles glissent vers le centre puis repartent (navigateurs compatibles). */
+    @supports (animation-timeline: scroll()) {
+      .nuee {
+        animation:
+          derive var(--d) ease-in-out infinite alternate,
+          serpente linear both;
+        animation-timeline: auto, scroll(root);
+      }
+      .nuee-2,
+      .nuee-4 {
+        --side: -1;
+      }
+      @keyframes serpente {
+        0% {
+          transform: translateX(0);
+        }
+        50% {
+          transform: translateX(calc(var(--side, 1) * 90px));
+        }
+        100% {
+          transform: translateX(0);
+        }
+      }
+    }
+  }
+</style>

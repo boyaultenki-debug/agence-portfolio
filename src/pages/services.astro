@@ -7,6 +7,8 @@ import { getSettings } from '../lib/content';
 import { SERVICES, PROCESS } from '../data/offre';
 
 const settings = await getSettings();
+// Une couleur de panneau par offre (variables --panel-* de global.css).
+const COULEURS = ['bleu', 'ciel', 'violet', 'menthe'] as const;
 const crumbs = [
   { name: 'Accueil', path: '/' },
   { name: 'Services', path: '/services/' },
@@ -14,6 +16,7 @@ const crumbs = [
 ---
 
 <BaseLayout
+  ambiance="doux"
   title={`Services et tarifs : site vitrine, e-commerce, sur mesure | ${settings.nom}`}
   description={`Les offres et tarifs de ${settings.nom}, agence web à ${settings.ville} : formules Essentiel, Pro et Premium avec abonnement tout inclus.`}
   breadcrumbs={crumbs}
@@ -37,15 +40,19 @@ const crumbs = [
             </h2>
             <p class="mt-4 text-xl leading-snug text-ink-2">{s.accroche}</p>
           </div>
-          <div class="col-span-12 md:col-span-10 md:col-start-3 lg:col-span-6 lg:col-start-7">
-            <p class="text-ink-2">{s.description}</p>
-            <h3 class="eyebrow mt-8">Inclus</h3>
-            <ul class="mt-3 border-t border-line">
+          <div
+            class="offre grad-panel grain card-lift col-span-12 p-6 md:col-span-10 md:col-start-3 md:p-8 lg:col-span-6 lg:col-start-7"
+            data-couleur={COULEURS[i % COULEURS.length]}
+            data-glow
+          >
+            <p class="relative z-[2] text-ink-2">{s.description}</p>
+            <h3 class="eyebrow relative z-[2] mt-8">Inclus</h3>
+            <ul class="relative z-[2] mt-3 border-t border-[rgb(17_17_17/0.14)]">
               {s.inclus.map((item) => (
-                <li class="border-b border-line py-3">{item}</li>
+                <li class="border-b border-[rgb(17_17_17/0.14)] py-3">{item}</li>
               ))}
             </ul>
-            <div class="mt-8 flex flex-wrap gap-x-8 gap-y-3">
+            <div class="relative z-[2] mt-8 flex flex-wrap gap-x-8 gap-y-3">
               <a href="#tarifs" class="btn-link">Voir les formules</a>
               <a href="/contact/" class="btn-link">Demander un devis</a>
             </div>

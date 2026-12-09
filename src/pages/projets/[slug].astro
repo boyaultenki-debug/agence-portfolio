@@ -2,11 +2,10 @@
 import type { GetStaticPaths } from 'astro';
 import { Picture } from 'astro:assets';
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import PhoneFrame from '../../components/PhoneFrame.astro';
-import ProjectCard from '../../components/ProjectCard.astro';
+import ProjectPanel from '../../components/ProjectPanel.astro';
 import CtaBlock from '../../components/CtaBlock.astro';
 import Txt from '../../components/Txt.astro';
-import { captureAlt, sameImage, getProjects, getSectorMap, getSettings, isDraft, typeLabel, typeSlug } from '../../lib/content';
+import { getProjects, getSectorMap, getSettings, getPanelColors, isDraft, typeLabel, typeSlug } from '../../lib/content';
 import { renderRichText } from '../../lib/markdoc';
 import { absoluteUrl, filled } from '../../lib/seo';
 
@@ -39,8 +38,7 @@ const sections = [
 
 const testimonial = data.temoignage && data.temoignage.texte ? data.temoignage : null;
 const technologies = data.technologies.filter((t) => t.trim());
-// La capture ordinateur n'est pas répétée si la couverture est la même image.
-const showDesktop = data.captureDesktop && !(await sameImage(data.couverture, data.captureDesktop)) ? data.captureDesktop : undefined;
+const colors = await getPanelColors();
 const hostname = data.url ? new URL(data.url).hostname.replace(/^www\./, '') : null;
 
 const crumbs = [
@@ -73,7 +71,7 @@ const title = `${data.titre} : étude de cas ${sector ? `(${sector.data.nom.toLo
 const description = data.resume || `${typeLabel(data.type)} réalisé par ${settings.nom} pour ${data.client}.`;
 ---
 
-<BaseLayout
+<BaseLayout ambiance="doux"
   title={title}
   description={description}
   image={data.couverture}
@@ -112,18 +110,7 @@ const description = data.resume || `${typeLabel(data.type)} réalisé par ${sett
     </header>
 
     <div class="wrap mt-12">
-      <div class="overflow-hidden rounded-[8px] bg-card">
-        <Picture
-          src={data.couverture}
-          alt={data.couvertureAlt || `Couverture du projet ${data.titre}`}
-          formats={['avif', 'webp']}
-          widths={[640, 960, 1280, 1600, 1920]}
-          sizes="(min-width: 120rem) 1792px, (min-width: 64rem) calc(100vw - 128px), calc(100vw - 40px)"
-          loading="eager"
-          fetchpriority="high"
-          class="h-auto w-full"
-        />
-      </div>
+      <ProjectPanel project={project} color={colors.get(project.id)!} size="hero" eager />
     </div>
 
     <!-- Infos clés -->
@@ -189,44 +176,12 @@ const description = data.resume || `${typeLabel(data.type)} réalisé par ${sett
       ))
     }
 
-    <!-- Captures -->
-    {
-      (showDesktop || data.captureMobile) && (
-        <section class="wrap mt-24" aria-labelledby="captures-titre">
-          <h2 id="captures-titre" class="sr-only">Captures d’écran</h2>
-          <div class="grid-12 items-end gap-y-12">
-            {showDesktop && (
-              <figure class={data.captureMobile ? 'col-span-12 lg:col-span-8' : 'col-span-12'} data-reveal>
-                <div class="zoom-frame bg-card">
-                  <Picture
-                    src={showDesktop}
-                    alt={captureAlt(project, 'ordinateur')}
-                    formats={['avif', 'webp']}
-                    widths={[640, 960, 1280, 1600]}
-                    sizes="(min-width: 64rem) 62vw, 100vw"
-                    class="h-auto w-full"
-                  />
-                </div>
-                <figcaption class="mt-3 text-sm text-ink-2">Version ordinateur</figcaption>
-              </figure>
-            )}
-            {data.captureMobile && (
-              <div class={showDesktop ? 'col-span-12 lg:col-span-4' : 'col-span-12'} data-reveal>
-                <PhoneFrame src={data.captureMobile} alt={captureAlt(project, 'mobile')} />
-                <p class="mt-3 text-center text-sm text-ink-2">Version mobile</p>
-              </div>
-            )}
-          </div>
-        </section>
-      )
-    }
-
     <!-- Galerie -->
     {
       data.galerie.length > 0 && (
         <section class="wrap mt-24" aria-labelledby="galerie-titre">
           <h2 id="galerie-titre" class="sr-only">Galerie</h2>
-          <div class="grid gap-6 md:grid-cols-2">
+          <div class="grid gap-6 lg:grid-cols-2">
             {data.galerie.map((g, i) => (
               <figure class={data.galerie.length % 2 === 1 && i === 0 ? 'md:col-span-2' : ''} data-reveal>
                 <div class="zoom-frame bg-card">
@@ -294,9 +249,9 @@ const description = data.resume || `${typeLabel(data.type)} réalisé par ${sett
             Tout le secteur {sector.data.nom}
           </a>
         </div>
-        <div class="mt-10 grid gap-x-6 gap-y-14 md:grid-cols-2 lg:grid-cols-3">
+        <div class="mt-10 grid gap-6 lg:grid-cols-2">
           {sameSector.map((p) => (
-            <ProjectCard project={p} sectorName={sector.data.nom} />
+            <ProjectPanel project={p} color={colors.get(p.id)!} size="compact" sectorName={sector.data.nom} />
           ))}
         </div>
       </section>

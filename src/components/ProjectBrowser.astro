@@ -4,8 +4,8 @@
  * Sans JS : les filtres sont des liens (pages secteur et pages type), et les cartes hors filtre sont masquées côté serveur.
  * Avec JS : filtrage instantané, URL mise à jour (?secteur=…&type=…), état vide.
  */
-import ProjectCard from './ProjectCard.astro';
-import { getProjects, getActiveSectors, getActiveTypes, getSectorMap, type ProjectType } from '../lib/content';
+import ProjectPanel from './ProjectPanel.astro';
+import { getProjects, getActiveSectors, getActiveTypes, getSectorMap, getPanelColors, type ProjectType } from '../lib/content';
 
 interface Props {
   activeType?: ProjectType;
@@ -16,6 +16,7 @@ const projects = await getProjects();
 const sectors = await getActiveSectors();
 const types = await getActiveTypes();
 const sectorMap = await getSectorMap();
+const colors = await getPanelColors();
 
 const visibleCount = projects.filter((p) => !activeType || p.data.type === activeType).length;
 const plural = (n: number) => `${n} projet${n > 1 ? 's' : ''}`;
@@ -76,12 +77,14 @@ const plural = (n: number) => `${n} projet${n > 1 ? 's' : ''}`;
 
   <p class="mt-10 text-sm text-ink-2" aria-live="polite" data-count>{plural(visibleCount)}</p>
 
-  <div class="mt-6 grid gap-x-6 gap-y-14 md:grid-cols-2 lg:grid-cols-3" data-grid>
+  <div class="mt-6 grid gap-6 lg:grid-cols-2" data-grid>
     {
       projects.map((p, i) => (
         <div hidden={activeType ? p.data.type !== activeType : undefined} data-cell>
-          <ProjectCard
+          <ProjectPanel
             project={p}
+            color={colors.get(p.id)!}
+            size="compact"
             eager={i < 2}
             headingLevel="h2"
             sectorName={p.data.secteur ? sectorMap.get(p.data.secteur)?.data.nom : undefined}

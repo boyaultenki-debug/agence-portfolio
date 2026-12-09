@@ -13,7 +13,9 @@
     "astro": "astro",
     "capture": "node scripts/capture.ts",
     "seed:images": "node scripts/seed-images.ts",
-    "deploy": "npm run build && npx wrangler@4 deploy"
+    "deploy": "npm run build && npx wrangler@4 deploy",
+    "screenshots": "node scripts/screenshots.ts",
+    "grain": "node scripts/generate-grain.ts"
   },
   "dependencies": {
     "@astrojs/react": "^7.1.9",

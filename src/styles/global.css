@@ -1,12 +1,26 @@
 @import 'tailwindcss';
 
-/* Inter Tight auto-hébergée (aucun appel à Google Fonts). Sous-ensembles latin + latin-ext. */
-@import '@fontsource/inter-tight/latin-400.css';
-@import '@fontsource/inter-tight/latin-500.css';
-@import '@fontsource/inter-tight/latin-600.css';
-@import '@fontsource/inter-tight/latin-ext-400.css';
-@import '@fontsource/inter-tight/latin-ext-500.css';
-@import '@fontsource/inter-tight/latin-ext-600.css';
+/*
+ * Inter Tight auto-hébergée (aucun appel à Google Fonts). Fichiers « 400.css »… : chaque sous-ensemble
+ * (latin, latin-ext…) a son unicode-range, donc seul celui dont la page a besoin est téléchargé.
+ */
+@import '@fontsource/inter-tight/400.css';
+@import '@fontsource/inter-tight/500.css';
+@import '@fontsource/inter-tight/600.css';
+
+/*
+ * Police de secours aux proportions d'Inter Tight (Arial ajustée), affichée le temps que la vraie police arrive :
+ * le texte garde la même largeur et la même hauteur de ligne, donc rien ne bouge au chargement (CLS 0).
+ * Valeurs calculées avec @capsizecss/unpack à partir des fichiers Inter Tight 400 et Arial.
+ */
+@font-face {
+  font-family: 'Inter Tight Fallback';
+  src: local('Arial'), local('ArialMT'), local('Liberation Sans'), local('Helvetica');
+  size-adjust: 96.39%;
+  ascent-override: 100.51%;
+  descent-override: 25.03%;
+  line-gap-override: 0%;
+}
 
 /*
  * Design tokens « Swiss minimal, version douce ».
@@ -33,7 +47,7 @@
   --text-shadow-*: initial;
   --radius-*: initial;
 
-  --font-sans: 'Inter Tight', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-sans: 'Inter Tight', 'Inter Tight Fallback', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
 
   --text-body: 1.125rem;
   --text-body--line-height: 1.6;
@@ -46,6 +60,88 @@
 
   --ease-out-soft: cubic-bezier(0.2, 0.7, 0.2, 1);
 }
+
+/*
+ * Réglages de la refonte « panneaux en dégradé granuleux ».
+ * — --grain-opacity : intensité du grain (0 = aucun grain, 0.35 = par défaut, 0.6 = très marqué).
+ * — --panel-* : les 5 couleurs de panneaux (a = 1re tache, b = 2e tache, bg = teinte de fond).
+ * — --nuee-opacity : intensité des nuées en arrière-plan (accueil ; les autres pages utilisent --nuee-opacity-doux).
+ */
+:root {
+  --grain-opacity: 0.35;
+  --nuee-opacity: 0.5;
+  --nuee-opacity-doux: 0.3;
+
+  --panel-bleu-a: #6b8cff;
+  --panel-bleu-b: #b38cff;
+  --panel-bleu-bg: #e9ecf8;
+
+  --panel-ciel-a: #8ce0ff;
+  --panel-ciel-b: #6b8cff;
+  --panel-ciel-bg: #eaf2f8;
+
+  --panel-violet-a: #b38cff;
+  --panel-violet-b: #ff8ad8;
+  --panel-violet-bg: #f1ecf8;
+
+  --panel-peche-a: #ff9a6b;
+  --panel-peche-b: #ffd36e;
+  --panel-peche-bg: #f8eee8;
+
+  --panel-menthe-a: #5ec8b0;
+  --panel-menthe-b: #8ce0ff;
+  --panel-menthe-bg: #e8f5f1;
+}
+
+/* Positions des taches de couleur des panneaux et de la lueur au survol : déclarées pour pouvoir être animées. */
+@property --g1x {
+  syntax: '<percentage>';
+  inherits: false;
+  initial-value: 10%;
+}
+@property --g1y {
+  syntax: '<percentage>';
+  inherits: false;
+  initial-value: 20%;
+}
+@property --g2x {
+  syntax: '<percentage>';
+  inherits: false;
+  initial-value: 90%;
+}
+@property --g2y {
+  syntax: '<percentage>';
+  inherits: false;
+  initial-value: 90%;
+}
+@property --mx {
+  syntax: '<percentage>';
+  inherits: false;
+  initial-value: 50%;
+}
+@property --my {
+  syntax: '<percentage>';
+  inherits: false;
+  initial-value: 50%;
+}
+@property --glow {
+  syntax: '<number>';
+  inherits: false;
+  initial-value: 0;
+}
+
+/* Pages avec nuées : le gris discret est foncé pour rester AA (≥ 4,5:1) sur les zones colorées. */
+[data-ambiance='fort'],
+[data-ambiance='doux'] {
+  --color-muted: #5c5c5c;
+}
+
+/* Chaque panneau reçoit sa couleur via data-couleur ; les composants lisent --pa, --pb, --pbg. */
+[data-couleur='bleu'] { --pa: var(--panel-bleu-a); --pb: var(--panel-bleu-b); --pbg: var(--panel-bleu-bg); }
+[data-couleur='ciel'] { --pa: var(--panel-ciel-a); --pb: var(--panel-ciel-b); --pbg: var(--panel-ciel-bg); }
+[data-couleur='violet'] { --pa: var(--panel-violet-a); --pb: var(--panel-violet-b); --pbg: var(--panel-violet-bg); }
+[data-couleur='peche'] { --pa: var(--panel-peche-a); --pb: var(--panel-peche-b); --pbg: var(--panel-peche-bg); }
+[data-couleur='menthe'] { --pa: var(--panel-menthe-a); --pb: var(--panel-menthe-b); --pbg: var(--panel-menthe-bg); }
 
 @layer base {
   html {
@@ -204,6 +300,46 @@
     border-radius: 8px;
   }
 
+  /*
+   * Panneau en dégradé (projets, offres, formule recommandée) : deux taches de couleur sur une teinte de fond,
+   * couleur choisie par data-couleur. Avec data-glow, les taches glissent au survol et une lueur suit le pointeur.
+   * Le texte secondaire y est foncé pour rester AA sur les taches de couleur.
+   */
+  .grad-panel {
+    --color-ink-2: #262626;
+    --color-muted: #1a1a1a;
+    border-radius: 20px;
+    background:
+      radial-gradient(circle at var(--mx) var(--my), rgb(255 255 255 / var(--glow)), transparent 38%),
+      radial-gradient(circle at var(--g1x) var(--g1y), var(--pa), transparent 55%),
+      radial-gradient(circle at var(--g2x) var(--g2y), var(--pb), transparent 55%),
+      var(--pbg);
+    transition:
+      --g1x 900ms var(--ease-out-soft),
+      --g1y 900ms var(--ease-out-soft),
+      --g2x 900ms var(--ease-out-soft),
+      --g2y 900ms var(--ease-out-soft),
+      --glow 400ms ease;
+  }
+
+  /* Grain : texture pré-générée (public/textures/grain.webp), répétée, en overlay. */
+  .grain {
+    position: relative;
+    isolation: isolate;
+  }
+  .grain::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background: url('/textures/grain.webp') repeat;
+    background-size: 200px 200px;
+    mix-blend-mode: overlay;
+    opacity: var(--grain-opacity);
+    border-radius: inherit;
+  }
+
   /* Placeholder à remplir : bien visible, sans sortir de la charte. */
   .todo {
     background: var(--color-ink);
@@ -348,70 +484,15 @@
   }
 }
 
-/*
- * « Portefeuille » des projets du hero : au repos, les 3 cartes sont empilées en éventail au centre ;
- * au survol (ou au focus clavier), elles se déplient une par une. Sans souris, sur mobile ou si le
- * mouvement est réduit, elles restent simplement côte à côte.
- */
-@media (hover: hover) and (min-width: 48rem) and (prefers-reduced-motion: no-preference) {
-  .wallet > article {
-    transition: transform 650ms var(--ease-out-soft);
-  }
-  .wallet > article > :not(.zoom-frame) {
-    transition: opacity 300ms ease;
-  }
-  /* Au repos : le 1er projet bien droit au-dessus, les deux autres en éventail derrière. */
-  .wallet > article:nth-child(1) {
-    z-index: 3;
-    transform: translateX(calc(100% + 20px));
-  }
-  .wallet > article:nth-child(2) {
-    z-index: 2;
-    transform: translateX(-28px) translateY(8px) rotate(-3deg);
-  }
-  .wallet > article:nth-child(3) {
-    z-index: 1;
-    transform: translateX(calc(-100% - 20px + 28px)) translateY(8px) rotate(3deg);
-  }
-  .wallet > article:nth-child(2) > :not(.zoom-frame),
-  .wallet > article:nth-child(3) > :not(.zoom-frame) {
-    opacity: 0;
-  }
-  /* Repli : dans l'ordre inverse du dépliage. */
-  .wallet > article:nth-child(1) {
-    transition-delay: 300ms;
-  }
-  .wallet > article:nth-child(2) {
-    transition-delay: 150ms;
-  }
-  /* Dépliage une carte après l'autre : Prospecteur part à gauche, puis la 2e se redresse, puis la 3e part à droite. */
-  .wallet:hover > article,
-  .wallet:focus-within > article {
-    transform: none;
-  }
-  .wallet:hover > article:nth-child(1),
-  .wallet:focus-within > article:nth-child(1) {
-    transition-delay: 0ms;
-  }
-  .wallet:hover > article:nth-child(2),
-  .wallet:focus-within > article:nth-child(2) {
-    transition-delay: 150ms;
-  }
-  .wallet:hover > article:nth-child(3),
-  .wallet:focus-within > article:nth-child(3) {
-    transition-delay: 300ms;
-  }
-  .wallet:hover > article > :not(.zoom-frame),
-  .wallet:focus-within > article > :not(.zoom-frame) {
-    opacity: 1;
-  }
-  .wallet:hover > article:nth-child(2) > :not(.zoom-frame),
-  .wallet:focus-within > article:nth-child(2) > :not(.zoom-frame) {
-    transition-delay: 500ms;
-  }
-  .wallet:hover > article:nth-child(3) > :not(.zoom-frame),
-  .wallet:focus-within > article:nth-child(3) > :not(.zoom-frame) {
-    transition-delay: 650ms;
+/* Panneaux en dégradé : les taches glissent au survol (souris uniquement, mouvement autorisé). */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  [data-glow]:hover,
+  [data-glow]:focus-within {
+    --g1x: 18%;
+    --g1y: 32%;
+    --g2x: 80%;
+    --g2y: 76%;
+    --glow: 0.45;
   }
 }
 

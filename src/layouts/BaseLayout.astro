@@ -1,12 +1,19 @@
 ---
 import '../styles/global.css';
+import interTight400 from '@fontsource/inter-tight/files/inter-tight-latin-400-normal.woff2?url';
 import interTight500 from '@fontsource/inter-tight/files/inter-tight-latin-500-normal.woff2?url';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import Seo, { type SeoProps } from '../components/Seo.astro';
+import Nuees from '../components/Nuees.astro';
 import { getSettings, getActiveSectors } from '../lib/content';
 
-type Props = SeoProps;
+type Props = SeoProps & {
+  /** Nuées décoratives : « fort » (accueil), « doux » (projets, secteurs, études de cas) ou aucune. */
+  ambiance?: 'fort' | 'doux' | 'aucune';
+};
+
+const { ambiance = 'aucune', ...seo } = Astro.props;
 
 const settings = await getSettings();
 const activeSectors = await getActiveSectors();
@@ -17,7 +24,8 @@ const activeSectors = await getActiveSectors();
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <Seo {...Astro.props} />
+    <Seo {...seo} />
+    <link rel="preload" href={interTight400} as="font" type="font/woff2" crossorigin />
     <link rel="preload" href={interTight500} as="font" type="font/woff2" crossorigin />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="sitemap" href="/sitemap-index.xml" />
@@ -38,7 +46,8 @@ const activeSectors = await getActiveSectors();
       <script is:inline defer src="https://cloud.umami.is/script.js" data-website-id="VOTRE-ID"></script>
     -->
   </head>
-  <body class="flex min-h-dvh flex-col">
+  <body class="relative isolate flex min-h-dvh flex-col" data-ambiance={ambiance}>
+    {ambiance !== 'aucune' && <Nuees intensite={ambiance} />}
     <a
       href="#contenu"
       class="sr-only z-50 bg-ink px-5 py-3 text-white focus:not-sr-only focus:fixed focus:top-4 focus:left-4"
@@ -68,6 +77,27 @@ const activeSectors = await getActiveSectors();
         items.forEach((el) => io.observe(el));
       } else {
         items.forEach((el) => el.classList.add('is-visible'));
+      }
+    </script>
+    <script>
+      // Lueur qui suit le pointeur sur les panneaux en dégradé ([data-glow]).
+      // Souris uniquement, mouvement autorisé ; une seule écoute pour toute la page, une mise à jour par image.
+      if (matchMedia('(hover: hover) and (prefers-reduced-motion: no-preference)').matches) {
+        let frame = 0;
+        document.addEventListener(
+          'pointermove',
+          (e) => {
+            const el = (e.target as Element | null)?.closest?.<HTMLElement>('[data-glow]');
+            if (!el || frame) return;
+            frame = requestAnimationFrame(() => {
+              frame = 0;
+              const r = el.getBoundingClientRect();
+              el.style.setProperty('--mx', `${((e.clientX - r.left) / r.width) * 100}%`);
+              el.style.setProperty('--my', `${((e.clientY - r.top) / r.height) * 100}%`);
+            });
+          },
+          { passive: true },
+        );
       }
     </script>
   </body>

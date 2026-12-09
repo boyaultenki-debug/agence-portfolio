@@ -40,6 +40,7 @@ const projets = defineCollection({
         .nullish()
         .transform((v) => v || null),
       type: z.enum(['vitrine', 'ecommerce', 'sur-mesure', 'refonte']).default('vitrine'),
+      couleurPanneau: z.enum(['auto', 'bleu', 'ciel', 'violet', 'peche', 'menthe']).default('auto'),
       annee: z.number().int(),
       url: z
         .string()

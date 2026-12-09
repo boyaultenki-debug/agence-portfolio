@@ -24,7 +24,8 @@ Ce fichier liste les choix faits sans te consulter (non bloquants) et **tout ce 
 - [ ] **« Le besoin » et « Le résultat »** des projets publiés : `[À REMPLIR]`. « Ce qu’on a fait » a été rédigé à partir de ce qui est visible sur chaque site (pages, fonctionnalités) : à relire.
 - [ ] **Type de projet** : les salons sont en « Site vitrine ». Coup de Tête pointe vers un domaine existant (coup-de-tete.fr) : si c’est une refonte, passe-le en « Refonte ».
 - [ ] **Liens « Site en ligne »** : ils pointent vers les versions github.io. À remplacer par les vrais domaines quand les sites y seront.
-- [ ] **Accueil** : seuls les 3 premiers projets mis en avant apparaissent dans le hero (Prospecteur, Coup de Tête, Le Prestige). Trade Board reste sur `/projets`. Pour changer l’ordre : champ « Ordre » dans Keystatic.
+- [ ] **Captures mobiles de Prospecteur et Trade Board** : sans elles, leur panneau n’a pas de téléphone. Une capture de l’intérieur de chaque appli sur téléphone (sans données personnelles), à déposer dans Keystatic › Capture mobile.
+- [ ] **Accueil** : seuls les 3 premiers projets mis en avant apparaissent dans « Projets récents » (Prospecteur, Coup de Tête, Le Prestige). Trade Board reste sur `/projets`. Pour changer l’ordre : champ « Ordre » dans Keystatic.
 - [ ] **Témoignages** : aucun. À ajouter seulement s’ils sont réels (Keystatic › projet › Témoignage).
 - [ ] **Prospecteur et Trade Board** : fiches en brouillon (invisibles en ligne). Aucun des 8 secteurs ne leur correspond et les captures ne montrent qu’un écran de connexion. Pour les publier : leur choisir un secteur (ou en créer un, ex. « Applications sur mesure ») et remplacer la couverture par une capture de l’intérieur de l’application, sans données personnelles.
 
@@ -91,11 +92,26 @@ Pour éditer depuis le site en ligne plutôt qu’en local :
 - **Placeholders** `[À REMPLIR]` affichés en blanc sur noir.
 - **Flèche des listes déroulantes** : SVG (pas de dégradé CSS).
 
+### Refonte « panneaux en dégradé granuleux » (branche `refonte-projets`, 09/12/2026)
+- **`ProjectPanel`** remplace les cartes projet partout : accueil (« 01 Projets récents », 3 panneaux de 380 px), `/projets` et `/secteurs/[slug]` (compacts, 300 px, 2 colonnes à partir de 1024 px, 1 colonne en dessous pour garder des captures lisibles sur tablette), « Autres projets » et en-tête de l’étude de cas (480 px, sans lien ni titre puisque la page les affiche déjà). La pile en éventail du hero est supprimée.
+- **Exceptions à la charte**, limitées à ces zones : dégradés radiaux (panneaux, nuées) et ombre `0 24px 60px rgba(20,30,80,.18)` sur les captures dans les panneaux. Arrondis : 20 px panneaux, 10 px captures, 26 px téléphone (20 px en petit format).
+- **Méta des panneaux** (« Secteur · Type ») en **#262626 au lieu de #666** : elle est posée sur la tache de couleur la plus dense (#6B8CFF) où #666 n’atteint que ~2:1. #262626 garde ≥ 5:1 sur les 5 couleurs.
+- **Gris discret sur les pages à nuées** : #5c5c5c au lieu de #767676 (mesure pixel par pixel : 2,8:1 pour « Agence web — Grenoble » sur mobile avant correction). La nuée du haut est aussi un peu décalée sur mobile.
+- **Contrastes vérifiés au rendu** (script qui masque le texte, capture la page puis compare chaque texte au fond réel, grain et nuées compris) sur 7 pages × 4 largeurs : aucun texte sous AA.
+- **Couleurs** : champ Keystatic `couleurPanneau` (Automatique / 5 couleurs). En automatique, la couleur dépend de la position du projet dans la liste complète triée : un projet garde la même couleur sur toutes les pages. Les teintes sont des variables CSS (`--panel-*`).
+- **Cas sans capture** : Prospecteur et Trade Board n’ont qu’une couverture (applications derrière une connexion) : leur panneau affiche la couverture seule, en grand.
+- **Grain** : texture 200×200 générée une fois par `scripts/generate-grain.ts` (bruit déterministe, WebP, 8,8 Ko), en `mix-blend-mode: overlay`, intensité `--grain-opacity`. Aucun `feTurbulence`. Sur les panneaux, il ne couvre que le fond (les captures passent au-dessus). Sur les nuées, il est masqué en forme de nuée : appliqué au calque entier, l’overlay grisait toute la page (le calque est un groupe isolé à cause de son opacité).
+- **Nuées** : un seul calque `aria-hidden` dans `BaseLayout` (prop `ambiance` : fort sur l’accueil, doux sur projets / secteurs / études de cas, aucune ailleurs). `radial-gradient(closest-side, …)` sans `filter: blur()`. 4 nuées en desktop, 2 en mobile.
+- **Images** : toutes via `<Picture>` (AVIF/WebP, srcset calculé sur la taille réellement affichée) ; dimensions réservées en CSS (CLS 0). Seul le premier panneau de la page est en `fetchpriority="high"`, les autres en lazy.
+- **/services** (à ta demande) : nuées discrètes, chaque offre dans un panneau en dégradé (bleu, ciel, violet, menthe) qui réagit au survol, formule Pro en panneau violet granuleux. Le style des panneaux est commun (classe `.grad-panel` + `data-couleur`, lueur au pointeur avec `data-glow`, script unique dans `BaseLayout`). Dans un panneau, le texte secondaire passe en #262626 / #1a1a1a pour rester AA.
+- **Supprimés** : `ProjectCard`, `PhoneFrame`, la section « Captures » de l’étude de cas (le panneau d’en-tête montre déjà ordinateur + mobile) et la fonction `sameImage`.
+
 ### Animations
-- **Toujours** : fondu + translation de 8 px au scroll, zoom de 2 % des captures au survol.
-- **À ta demande** : soulignés qui se dessinent (menu, pied de page), flèches qui avancent, cartes projet / services / tarifs qui montent de 4 px, lignes de secteurs qui glissent, point du logo qui saute.
-- **« Portefeuille » du hero** : au repos, les 3 projets sont empilés en éventail, le premier dessus. Au survol (ou au focus clavier), ils se déplient un par un, puis les légendes apparaissent.
-- Tout est réservé aux écrans avec souris. Sans souris, sur mobile ou avec `prefers-reduced-motion`, les cartes restent simplement côte à côte et rien ne bouge.
+- **Toujours** : fondu + translation de 8 px au scroll.
+- **Panneaux** : à l’apparition, la capture ordinateur puis le téléphone montent en décalé. Au survol : captures +4 px (téléphone +6 px avec une légère rotation), taches de couleur qui glissent (positions animées grâce à `@property`), lueur douce qui suit le pointeur (une seule écoute `pointermove` pour toute la page, limitée à une mise à jour par image).
+- **Nuées** : dérive lente (22 à 31 s, durées différentes pour ne jamais se synchroniser) et, dans les navigateurs qui gèrent les animations liées au scroll, un léger va-et-vient horizontal en descendant la page. Seuls `transform`, `translate` et `scale` sont animés (aucun repeint).
+- **À ta demande, conservés** : soulignés qui se dessinent, flèches qui avancent, cartes services / tarifs qui montent, lignes de secteurs qui glissent, point du logo qui saute.
+- Tout est coupé avec `prefers-reduced-motion`. Les effets de survol sont réservés aux écrans avec souris.
 
 ### Performance, SEO, vie privée
 - Inter Tight 400/500/600 via `@fontsource`, sous-ensembles latin et latin-ext seulement. Le 500 latin est préchargé (titres = élément LCP).
@@ -111,7 +127,7 @@ Pour éditer depuis le site en ligne plutôt qu’en local :
 - **Données d’exemple** : `npm run seed:images` régénère les images grises des 3 brouillons.
 
 ### Captures et couvertures
-- Pour les fiches créées par le script, la couverture est une copie de la capture ordinateur. L’étude de cas ne répète pas la même image : la capture ordinateur n’est affichée que si elle diffère de la couverture (comparaison de contenu).
+- Pour les fiches créées par le script, la couverture est une copie de la capture ordinateur (elle sert à l’image de partage Open Graph). Le script a été revérifié le 09/12/2026 : 1440×900 et 390×844 (enregistrée en ×2), champs `captureDesktop` et `captureMobile` remplis, sur une fiche neuve comme sur une fiche existante.
 - Le script attend désormais le DOM puis le chargement complet (20 s max), réessaie jusqu’à 3 fois, et attend que les images visibles soient chargées : les sites github.io répondaient en 8 à 34 s au moment des captures.
 
 ### Petites limites connues

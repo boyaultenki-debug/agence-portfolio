@@ -1,0 +1,356 @@
+---
+/**
+ * Panneau de projet : captures ordinateur + mobile posées sur un dégradé granuleux.
+ *
+ * Tailles :
+ *  - large   : accueil (~380px de haut)
+ *  - compact : grilles /projets et /secteurs (~300px)
+ *  - hero    : en-tête de l'étude de cas (~480px), sans titre et sans lien
+ *
+ * Cas particuliers : sans capture mobile, la capture ordinateur est seule et plus grande ;
+ * sans capture ordinateur, la couverture du projet la remplace.
+ * La couleur vient de getPanelColors() (champ « Couleur du panneau » dans Keystatic).
+ */
+import { Picture } from 'astro:assets';
+import { isDraft, typeLabel, captureAlt, type Project, type PanelColor } from '../lib/content';
+
+interface Props {
+  project: Project;
+  color: PanelColor;
+  size?: 'large' | 'compact' | 'hero';
+  sectorName?: string;
+  /** Captures chargées en priorité (premier panneau visible de la page). */
+  eager?: boolean;
+  headingLevel?: 'h2' | 'h3';
+}
+
+const { project, color, size = 'large', sectorName, eager = false, headingLevel: Heading = 'h3' } = Astro.props;
+const { data } = project;
+
+const desktop = data.captureDesktop ?? data.couverture;
+const desktopAlt = data.captureDesktop
+  ? captureAlt(project, 'ordinateur')
+  : data.couvertureAlt || captureAlt(project, 'ordinateur');
+const mobile = data.captureMobile;
+const layout = mobile ? 'duo' : 'solo';
+
+// Largeurs affichées maximales (desktop), pour des srcset au plus juste.
+const maxW = { large: layout === 'duo' ? 640 : 760, compact: layout === 'duo' ? 380 : 460, hero: layout === 'duo' ? 760 : 900 }[size];
+const phoneW = { large: 130, compact: 90, hero: 165 }[size];
+const desktopSizes = `(min-width: 1024px) ${maxW}px, calc(100vw - 80px)`;
+const loading = eager ? 'eager' : 'lazy';
+const fetchpriority = eager ? 'high' : 'auto';
+
+const isLink = size !== 'hero';
+const Tag = isLink ? 'a' : 'div';
+const meta = [sectorName, typeLabel(data.type)].filter(Boolean).join(' · ');
+---
+
+<article
+  class:list={['panel-item', `panel-item--${size}`]}
+  data-project
+  data-secteur={data.secteur ?? ''}
+  data-type={data.type}
+  data-reveal
+>
+  <Tag
+    class:list={['panel grad-panel grain', `panel--${size}`, `panel--${layout}`]}
+    data-couleur={color}
+    data-panel
+    data-glow={isLink ? true : undefined}
+    {...isLink ? { href: `/projets/${project.id}/` } : {}}
+  >
+    {
+      isLink && (
+        <div class="panel-head">
+          <Heading class="panel-title">
+            {data.titre}
+            {isDraft(project) && <span class="panel-draft">Brouillon</span>}
+          </Heading>
+          <p class="panel-meta">{meta}</p>
+        </div>
+      )
+    }
+
+    <div class="panel-stage">
+      <div class="shot shot--desktop">
+        <div class="lift">
+          <Picture
+            src={desktop}
+            alt={desktopAlt}
+            formats={['avif', 'webp']}
+            widths={[360, Math.min(maxW, 720), Math.min(maxW * 2, 1440)].filter((w, i, a) => a.indexOf(w) === i)}
+            sizes={desktopSizes}
+            loading={loading}
+            fetchpriority={fetchpriority}
+            class="shot-img"
+          />
+        </div>
+      </div>
+      {
+        mobile && (
+          <div class="shot shot--phone">
+            <div class="lift">
+              <div class="phone">
+                <Picture
+                  src={mobile}
+                  alt={captureAlt(project, 'mobile')}
+                  formats={['avif', 'webp']}
+                  widths={[phoneW, phoneW * 2, phoneW * 3]}
+                  sizes={`(min-width: 1024px) ${phoneW}px, 90px`}
+                  loading={loading}
+                  fetchpriority={fetchpriority}
+                  class="shot-img"
+                />
+              </div>
+            </div>
+          </div>
+        )
+      }
+    </div>
+  </Tag>
+</article>
+
+<style>
+  /* ---------- Panneau ---------- */
+  .panel {
+    container-type: inline-size;
+    display: block;
+    border-radius: 20px;
+    overflow: hidden;
+    color: var(--color-ink);
+  }
+  .panel:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 4px;
+  }
+
+  .panel-head {
+    position: relative;
+    z-index: 2;
+  }
+  .panel-title {
+    font-size: 17px;
+    font-weight: 500;
+    line-height: 1.3;
+    letter-spacing: -0.01em;
+  }
+  /* #262626 plutôt que #666 : le texte est posé sur la tache de couleur la plus dense (contraste AA ≥ 5:1). */
+  .panel-meta {
+    margin-top: 2px;
+    font-size: 14px;
+    line-height: 1.4;
+    color: #262626;
+  }
+  .panel-draft {
+    margin-left: 8px;
+    padding: 2px 8px;
+    border-radius: 6px;
+    background: var(--color-ink);
+    color: var(--color-white);
+    font-size: 12px;
+    vertical-align: 2px;
+  }
+
+  /* ---------- Captures ---------- */
+  .shot-desktop,
+  .shot--desktop .lift {
+    border-radius: 10px;
+  }
+  .shot--desktop .lift {
+    overflow: hidden;
+    background: var(--color-white);
+    box-shadow: 0 24px 60px rgba(20, 30, 80, 0.18);
+  }
+  .phone {
+    overflow: hidden;
+    border: 6px solid #111;
+    border-radius: 26px;
+    background: #111;
+    box-shadow: 0 24px 60px rgba(20, 30, 80, 0.18);
+  }
+  .shot :global(picture),
+  .shot :global(.shot-img) {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+  .shot :global(.shot-img) {
+    object-fit: cover;
+    object-position: top;
+  }
+  .lift {
+    height: 100%;
+  }
+
+  /* ---------- Mobile (< 768px) : hauteur auto, téléphone qui chevauche le coin bas-droit ---------- */
+  .panel {
+    padding: 20px;
+  }
+  /* Les captures passent au-dessus du grain (z-index 1) : seul le fond est granuleux. */
+  .panel-stage {
+    position: relative;
+    z-index: 2;
+    margin-top: 20px;
+  }
+  .panel--duo .panel-stage {
+    padding-bottom: 56px;
+  }
+  .shot--desktop {
+    aspect-ratio: 16 / 10;
+  }
+  .panel--duo .shot--desktop {
+    width: calc(100% - 36px);
+  }
+  .shot--phone {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: 90px;
+    height: 180px;
+  }
+  .shot--phone .phone {
+    height: 100%;
+    border-width: 5px;
+    border-radius: 20px;
+  }
+  .panel--hero .panel-stage {
+    margin-top: 0;
+  }
+
+  /* ---------- Tablette et desktop (≥ 768px) : captures centrées, posées en bas ---------- */
+  @media (min-width: 48rem) {
+    .panel {
+      position: relative;
+      padding: 0;
+      height: var(--panel-h);
+    }
+    .panel-head {
+      position: absolute;
+      top: 28px;
+      left: 32px;
+      right: 32px;
+    }
+    .panel-stage {
+      position: absolute;
+      left: 50%;
+      bottom: calc(-1 * var(--drop));
+      margin: 0;
+      padding: 0;
+      display: flex;
+      align-items: flex-end;
+      gap: var(--gap);
+      transform: translateX(-50%);
+    }
+    .panel--duo .panel-stage {
+      padding: 0;
+    }
+    .shot--desktop,
+    .panel--duo .shot--desktop {
+      width: var(--dw);
+      height: var(--dh);
+      aspect-ratio: auto;
+      flex: none;
+    }
+    .panel--solo .shot--desktop {
+      width: var(--sw);
+      height: var(--sh);
+    }
+    .shot--phone {
+      position: static;
+      flex: none;
+      width: var(--pw);
+      height: var(--dh);
+    }
+    .shot--phone .phone {
+      border-width: var(--pb-w);
+      border-radius: var(--pr);
+    }
+
+    /* Tailles : la largeur suit le panneau (unités de conteneur), avec un maximum. */
+    .panel--large {
+      --panel-h: 340px;
+      --drop: 24px;
+      --gap: 24px;
+      --dw: min(640px, 60cqi);
+      --dh: calc(var(--dw) * 0.406);
+      --pw: calc(var(--dh) * 0.5);
+      --sw: min(760px, 76cqi);
+      --sh: calc(var(--sw) * 0.395);
+      --pb-w: 6px;
+      --pr: 26px;
+    }
+    .panel--compact {
+      --panel-h: 300px;
+      --drop: 20px;
+      --gap: 18px;
+      --dw: min(380px, 62cqi);
+      --dh: calc(var(--dw) * 0.474);
+      --pw: calc(var(--dh) * 0.5);
+      --sw: min(460px, 78cqi);
+      --sh: calc(var(--sw) * 0.435);
+      --pb-w: 5px;
+      --pr: 20px;
+    }
+    .panel--hero {
+      --panel-h: 400px;
+      --drop: 28px;
+      --gap: 32px;
+      --dw: min(760px, 64cqi);
+      --dh: calc(var(--dw) * 0.434);
+      --pw: calc(var(--dh) * 0.5);
+      --sw: min(900px, 80cqi);
+      --sh: calc(var(--sw) * 0.41);
+      --pb-w: 6px;
+      --pr: 26px;
+    }
+  }
+  @media (min-width: 64rem) {
+    .panel--large {
+      --panel-h: 380px;
+      --drop: 28px;
+      --gap: 28px;
+    }
+    .panel--hero {
+      --panel-h: 480px;
+    }
+  }
+
+  /* ---------- Animations ---------- */
+  @media (prefers-reduced-motion: no-preference) {
+    /* Apparition : les captures montent l'une après l'autre quand le panneau entre à l'écran. */
+    :global(.js) .panel-item[data-reveal] .shot {
+      opacity: 0;
+      translate: 0 32px;
+      transition:
+        opacity 700ms var(--ease-out-soft),
+        translate 900ms var(--ease-out-soft);
+    }
+    :global(.js) .panel-item[data-reveal] .shot--phone {
+      translate: 0 56px;
+      transition-delay: 160ms;
+    }
+    :global(.js) .panel-item[data-reveal]:global(.is-visible) .shot {
+      opacity: 1;
+      translate: none;
+    }
+
+    @media (hover: hover) {
+      .lift {
+        transition: transform 300ms var(--ease-out-soft);
+      }
+      .shot--phone .lift {
+        transition-delay: 50ms;
+      }
+      a.panel:hover .shot--desktop .lift,
+      a.panel:focus-visible .shot--desktop .lift {
+        transform: translateY(-4px);
+      }
+      a.panel:hover .shot--phone .lift,
+      a.panel:focus-visible .shot--phone .lift {
+        transform: translateY(-6px) rotate(-1.5deg);
+      }
+    }
+  }
+</style>
+

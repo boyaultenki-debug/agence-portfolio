@@ -257,6 +257,7 @@ async function main(): Promise<void> {
       client: pageTitle || '[À REMPLIR] Nom du client',
       secteur: null,
       type: 'vitrine',
+      couleurPanneau: 'auto',
       annee: new Date().getFullYear(),
       url: url.href,
       resume: '[À REMPLIR] Résumé du projet en 160 caractères maximum.',

@@ -113,28 +113,28 @@ export async function getActiveTypes(): Promise<{ value: ProjectType; label: str
   );
 }
 
+/** Couleurs de panneau, dans l'ordre d'alternance automatique (variables CSS --panel-<couleur>-*). */
+export const PANEL_COLORS = ['bleu', 'ciel', 'violet', 'peche', 'menthe'] as const;
+export type PanelColor = (typeof PANEL_COLORS)[number];
+
+/**
+ * Couleur de panneau de chaque projet : celle choisie dans Keystatic,
+ * sinon une couleur qui alterne selon la position du projet dans la liste triée.
+ * Calculée sur la liste complète, pour qu'un projet garde la même couleur sur toutes les pages.
+ */
+export async function getPanelColors(): Promise<Map<string, PanelColor>> {
+  const projects = await getProjects();
+  return new Map(
+    projects.map((p, i) => [
+      p.id,
+      p.data.couleurPanneau === 'auto' ? PANEL_COLORS[i % PANEL_COLORS.length]! : p.data.couleurPanneau,
+    ]),
+  );
+}
+
 /** Texte alternatif d'une capture générée automatiquement. */
 export function captureAlt(p: Project, device: 'ordinateur' | 'mobile'): string {
   const who = p.data.client || p.data.titre;
   return `Capture d'écran du site ${who}, version ${device}`;
 }
 
-/**
- * Vrai si deux images ont le même contenu (ex. couverture copiée depuis la capture ordinateur).
- * En build, Astro place une empreinte du contenu dans le nom du fichier ; en dev, on compare les fichiers.
- */
-export async function sameImage(a: { src: string } | undefined, b: { src: string } | undefined): Promise<boolean> {
-  if (!a || !b) return false;
-  const hash = (src: string) => /\.([\w-]{6,})\.(?:png|jpe?g|webp|avif|gif)$/i.exec(new URL(src, 'http://x').pathname)?.[1];
-  const ha = hash(a.src);
-  const hb = hash(b.src);
-  if (ha && hb) return ha === hb;
-  const file = (src: string) => decodeURIComponent(new URL(src, 'http://x').pathname.replace(/^\/@fs/, ''));
-  try {
-    const { readFile } = await import('node:fs/promises');
-    const [ba, bb] = await Promise.all([readFile(file(a.src)), readFile(file(b.src))]);
-    return ba.equals(bb);
-  } catch {
-    return false;
-  }
-}
