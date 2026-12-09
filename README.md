@@ -124,7 +124,7 @@ La texture n’a pas besoin d’être régénérée. Si un jour vous voulez la r
    - **Ordre** : sa position dans les listes.
 3. **Save**, puis `git add -A`, `git commit -m "Nouveau secteur"`, `git push`.
 
-> Un secteur **sans projet publié n’apparaît nulle part** (ni accueil, ni filtres, ni formulaire). Sa page se crée toute seule dès que vous publiez un projet dans ce secteur.
+> Tous les secteurs apparaissent sur l’accueil (« ce qu’on peut traiter »), dans le pied de page et dans le formulaire de contact. Tant qu’un secteur n’a pas de projet publié, sa tuile mène au formulaire avec le secteur présélectionné ; sa page `/secteurs/…` se crée toute seule dès que vous publiez un projet dans ce secteur.
 
 **Renommer** un secteur : changez son nom dans Keystatic. Évitez de changer son « slug » (l’adresse de la page) une fois le site en ligne.
 **Supprimer** un secteur : rattachez d’abord ses projets à un autre secteur, sinon le site refusera de se construire et vous dira quel projet corriger.
