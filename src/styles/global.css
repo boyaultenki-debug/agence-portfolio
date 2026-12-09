@@ -47,6 +47,45 @@
   --ease-out-soft: cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
+/*
+ * Réglages de la refonte « panneaux en dégradé granuleux ».
+ * — --grain-opacity : intensité du grain (0 = aucun grain, 0.35 = par défaut, 0.6 = très marqué).
+ * — --panel-* : les 5 couleurs de panneaux (a = 1re tache, b = 2e tache, bg = teinte de fond).
+ * — --nuee-opacity : intensité des nuées en arrière-plan (accueil ; les autres pages utilisent --nuee-opacity-doux).
+ */
+:root {
+  --grain-opacity: 0.35;
+  --nuee-opacity: 0.5;
+  --nuee-opacity-doux: 0.3;
+
+  --panel-bleu-a: #6b8cff;
+  --panel-bleu-b: #b38cff;
+  --panel-bleu-bg: #e9ecf8;
+
+  --panel-ciel-a: #8ce0ff;
+  --panel-ciel-b: #6b8cff;
+  --panel-ciel-bg: #eaf2f8;
+
+  --panel-violet-a: #b38cff;
+  --panel-violet-b: #ff8ad8;
+  --panel-violet-bg: #f1ecf8;
+
+  --panel-peche-a: #ff9a6b;
+  --panel-peche-b: #ffd36e;
+  --panel-peche-bg: #f8eee8;
+
+  --panel-menthe-a: #5ec8b0;
+  --panel-menthe-b: #8ce0ff;
+  --panel-menthe-bg: #e8f5f1;
+}
+
+/* Chaque panneau reçoit sa couleur via data-couleur ; les composants lisent --pa, --pb, --pbg. */
+[data-couleur='bleu'] { --pa: var(--panel-bleu-a); --pb: var(--panel-bleu-b); --pbg: var(--panel-bleu-bg); }
+[data-couleur='ciel'] { --pa: var(--panel-ciel-a); --pb: var(--panel-ciel-b); --pbg: var(--panel-ciel-bg); }
+[data-couleur='violet'] { --pa: var(--panel-violet-a); --pb: var(--panel-violet-b); --pbg: var(--panel-violet-bg); }
+[data-couleur='peche'] { --pa: var(--panel-peche-a); --pb: var(--panel-peche-b); --pbg: var(--panel-peche-bg); }
+[data-couleur='menthe'] { --pa: var(--panel-menthe-a); --pb: var(--panel-menthe-b); --pbg: var(--panel-menthe-bg); }
+
 @layer base {
   html {
     -webkit-text-size-adjust: 100%;
@@ -202,6 +241,24 @@
   .card {
     border: 1px solid var(--color-line);
     border-radius: 8px;
+  }
+
+  /* Grain : texture pré-générée (public/textures/grain.webp), répétée, en overlay. */
+  .grain {
+    position: relative;
+    isolation: isolate;
+  }
+  .grain::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background: url('/textures/grain.webp') repeat;
+    background-size: 200px 200px;
+    mix-blend-mode: overlay;
+    opacity: var(--grain-opacity);
+    border-radius: inherit;
   }
 
   /* Placeholder à remplir : bien visible, sans sortir de la charte. */
