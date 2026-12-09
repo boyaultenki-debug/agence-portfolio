@@ -1,7 +1,6 @@
 ---
 /**
- * Pied de page : une phrase qui dit ce qu'on fait et pour qui, un appel à échanger,
- * puis les colonnes Ce qu'on fait / Secteurs / Agence / Contact.
+ * Pied de page : présentation de l'agence (Keystatic › Réglages), puis les colonnes Ce qu'on fait / Secteurs / Agence / Contact.
  */
 import Logo from './Logo.astro';
 import Txt from './Txt.astro';
@@ -18,21 +17,7 @@ const year = new Date().getFullYear();
 ---
 
 <footer class="wrap mt-32 pb-10">
-  <div class="footer-hero rule pt-12 lg:pt-16">
-    <p class="display max-w-[900px] text-[2rem] leading-[1.08] md:text-[2.75rem] lg:text-[3.25rem]">
-      Des sites web et des applications pour les entreprises et les particuliers.
-    </p>
-    <p class="mt-5 max-w-[620px] text-ink-2">
-      Vitrine pour un commerce, boutique en ligne, outil métier ou site personnel : on conçoit, on met en ligne et on
-      s’occupe de la suite, à <Txt text={settings.ville} /> et à distance.
-    </p>
-    <div class="mt-8 flex flex-col gap-3 sm:flex-row">
-      <a href="/contact/" class="btn-primary">Parler de mon projet <span aria-hidden="true">→</span></a>
-      <a href={`mailto:${settings.email}`} class="btn-secondary"><Txt text={settings.email} /></a>
-    </div>
-  </div>
-
-  <div class="mt-20 grid-12 gap-y-10 border-t border-line pt-10">
+  <div class="rule grid-12 gap-y-10 pt-10">
     <div class="col-span-12 lg:col-span-4">
       <a href="/" class="text-3xl" aria-label={`${settings.nom}, accueil`}><Logo name={settings.nom} /></a>
       <p class="mt-5 max-w-sm text-base text-ink-2"><Txt text={settings.presentation} /></p>

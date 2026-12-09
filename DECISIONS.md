@@ -8,7 +8,7 @@ Ce fichier liste les choix faits sans te consulter (non bloquants) et **tout ce 
 
 ### Bloquant (obligations légales ou fonctionnement)
 - [x] **Réglages › identité** : Studio Web, Grenoble, boyaultenki@gmail.com (09/12/2026).
-- [ ] **Réglages › texte de présentation** (pied de page et Google).
+- [x] **Réglages › texte de présentation** (pied de page et Google) : rempli, modifiable dans Keystatic › Réglages.
 - [ ] **Réglages › légal** (09/12/2026 : statut « EI, micro-entreprise » et mention TVA 293 B renseignés ; immatriculation en cours) : responsable / directeur de la publication, statut juridique, SIRET, TVA (« TVA non applicable, art. 293 B du CGI » en micro-entreprise), adresse. Obligatoires selon la LCEN : l’entreprise doit être immatriculée avant la mise en ligne.
 - [ ] **Réglages › clé Web3Forms** : sans elle, le bouton d’envoi du formulaire reste désactivé.
 - [ ] **`site.config.mjs`** (domaine pas encore acheté au 09/12/2026) : le vrai nom de domaine (aujourd’hui `https://example.com`). Il sert aux URLs canoniques, au sitemap, à Open Graph, et à la redirection du formulaire sans JavaScript (Web3Forms n’accepte que des URLs absolues sur le même domaine).
@@ -76,6 +76,7 @@ Pour éditer depuis le site en ligne plutôt qu’en local :
 - **/projets sans tri** (à ta demande, décembre 2026) : tous les projets en une grille, dans l’ordre de Keystatic ; les filtres secteur/type et les pages `/projets/type/<type>/` sont supprimés. Les pages `/secteurs/<slug>/` restent (référencement local).
 - **Accueil, décembre 2026** : « Secteurs » liste tous les secteurs qu’on peut traiter (Keystatic › Secteurs), même sans projet ; une tuile sans projet mène au formulaire avec le secteur présélectionné. « Services » est remplacé par « Tarifs et offres » (les 3 formules + les 4 façons de travailler), et le Process devient une frise aux cartes alternées gauche/droite. « Restaurant & bar » devient « Restaurant, café & bar », « Commerce & boutique » devient « Magasin & boutique ».
 - **Menu en pilules** : icône maison pour l’accueil, onglet Process retiré (le Process reste sur l’accueil et dans le pied de page). La pilule noire de l’onglet courant glisse vers le nouvel onglet au changement de page grâce aux View Transitions entre documents (CSS seul, sans JavaScript ; Chrome, Edge et Safari récents ; Firefox : navigation normale). Tous les boutons passent en pilule.
+- **Présentation de l’agence** (pied de page et description du JSON-LD) : « Des sites web et des applications pour les entreprises et les particuliers… », modifiable dans Keystatic › Réglages.
 - **/services** : les tarifs en haut, puis les 4 façons de travailler en cartes légères avec « Ce qui est inclus » dépliable.
 - **Formulaire** : avec JavaScript, envoi en `fetch` et confirmation sur place ; sans JavaScript, envoi classique et redirection vers `/contact/merci/`. Anti-spam : champ caché `botcheck` (honeypot Web3Forms). Le paramètre `?secteur=` pré-sélectionne la liste. Elle ne propose que les secteurs ayant un projet publié, plus « Autre », conformément à la règle « un secteur sans projet n’apparaît nulle part ».
 - **Menu mobile** : élément `<details>` natif, fonctionne sans JavaScript.
