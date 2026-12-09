@@ -71,7 +71,7 @@ const title = `${data.titre} : étude de cas ${sector ? `(${sector.data.nom.toLo
 const description = data.resume || `${typeLabel(data.type)} réalisé par ${settings.nom} pour ${data.client}.`;
 ---
 
-<BaseLayout
+<BaseLayout ambiance="doux"
   title={title}
   description={description}
   image={data.couverture}

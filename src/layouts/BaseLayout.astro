@@ -4,9 +4,15 @@ import interTight500 from '@fontsource/inter-tight/files/inter-tight-latin-500-n
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import Seo, { type SeoProps } from '../components/Seo.astro';
+import Nuees from '../components/Nuees.astro';
 import { getSettings, getActiveSectors } from '../lib/content';
 
-type Props = SeoProps;
+type Props = SeoProps & {
+  /** Nuées décoratives : « fort » (accueil), « doux » (projets, secteurs, études de cas) ou aucune. */
+  ambiance?: 'fort' | 'doux' | 'aucune';
+};
+
+const { ambiance = 'aucune', ...seo } = Astro.props;
 
 const settings = await getSettings();
 const activeSectors = await getActiveSectors();
@@ -17,7 +23,7 @@ const activeSectors = await getActiveSectors();
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <Seo {...Astro.props} />
+    <Seo {...seo} />
     <link rel="preload" href={interTight500} as="font" type="font/woff2" crossorigin />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="sitemap" href="/sitemap-index.xml" />
@@ -38,7 +44,8 @@ const activeSectors = await getActiveSectors();
       <script is:inline defer src="https://cloud.umami.is/script.js" data-website-id="VOTRE-ID"></script>
     -->
   </head>
-  <body class="flex min-h-dvh flex-col">
+  <body class="relative isolate flex min-h-dvh flex-col" data-ambiance={ambiance}>
+    {ambiance !== 'aucune' && <Nuees intensite={ambiance} />}
     <a
       href="#contenu"
       class="sr-only z-50 bg-ink px-5 py-3 text-white focus:not-sr-only focus:fixed focus:top-4 focus:left-4"

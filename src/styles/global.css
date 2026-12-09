@@ -116,6 +116,12 @@
   initial-value: 0;
 }
 
+/* Pages avec nuées : le gris discret est foncé pour rester AA (≥ 4,5:1) sur les zones colorées. */
+[data-ambiance='fort'],
+[data-ambiance='doux'] {
+  --color-muted: #5c5c5c;
+}
+
 /* Chaque panneau reçoit sa couleur via data-couleur ; les composants lisent --pa, --pb, --pbg. */
 [data-couleur='bleu'] { --pa: var(--panel-bleu-a); --pb: var(--panel-bleu-b); --pbg: var(--panel-bleu-bg); }
 [data-couleur='ciel'] { --pa: var(--panel-ciel-a); --pb: var(--panel-ciel-b); --pbg: var(--panel-ciel-bg); }
