@@ -63,8 +63,9 @@ npm run capture -- https://www.site-du-client.fr nom-du-projet
    - **Résumé court** (160 caractères maximum, il sert aussi pour Google) ;
    - **Le besoin / Ce qu’on a fait / Le résultat** : uniquement des faits vrais ;
    - **Texte alternatif de la couverture** : une phrase qui décrit l’image ;
+   - **Couleur du panneau** : laissez « Automatique » ou choisissez une couleur (voir plus bas) ;
    - facultatif : galerie (jusqu’à 8 images, chacune avec son texte alternatif), technologies, témoignage (**seulement un vrai témoignage du client** ; laissé vide, rien ne s’affiche).
-4. Cochez **Mis en avant** si le projet doit apparaître sur l’accueil (6 maximum).
+4. Cochez **Mis en avant** si le projet doit apparaître sur l’accueil (les 3 premiers, selon le champ **Ordre**, s’affichent dans « Projets récents »).
 5. Passez **Statut** sur **Publié**.
 6. Cliquez sur **Save** (Enregistrer), en haut à droite.
 
@@ -85,6 +86,30 @@ Cloudflare reconstruit le site automatiquement, en ligne en une à deux minutes.
 Dans **/keystatic › Projets › Add**, envoyez vos propres images (couverture obligatoire, captures et galerie facultatives). Elles sont rangées automatiquement dans `src/content/projets/<nom-du-projet>/`.
 
 ---
+
+### Choisir la couleur d’un projet
+
+Chaque projet s’affiche dans un panneau en dégradé, avec la capture ordinateur et la capture mobile posées dessus.
+
+1. Dans `/keystatic` › **Projets** › votre projet, trouvez **Couleur du panneau**.
+2. Choisissez **Bleu**, **Ciel**, **Violet**, **Pêche** ou **Menthe**, ou laissez **Automatique** : les couleurs alternent alors toutes seules selon l’ordre des projets.
+3. **Save**. La couleur est la même partout : accueil, /projets, page secteur et étude de cas.
+
+Pour changer les teintes elles-mêmes, tout est au même endroit : en haut de `src/styles/global.css`, les variables `--panel-bleu-a`, `--panel-bleu-b`, `--panel-bleu-bg`, etc. (a = 1re tache de couleur, b = 2e tache, bg = fond).
+
+Le panneau s’adapte aux images disponibles : capture ordinateur + téléphone si les deux captures existent, capture ordinateur seule et plus grande sans capture mobile, couverture à la place de la capture ordinateur s’il n’y a aucune capture. Le script `npm run capture` remplit les deux captures d’un coup.
+
+### Régler l’intensité du grain
+
+Le grain est une petite texture (`public/textures/grain.webp`, 9 Ko) posée sur les panneaux et les nuées. Son intensité est une seule ligne, en haut de `src/styles/global.css` :
+
+```css
+--grain-opacity: 0.35; /* 0 = aucun grain, 0.2 = léger, 0.5 = marqué */
+```
+
+Les nuées en arrière-plan se règlent juste en dessous : `--nuee-opacity` (accueil, 0.5) et `--nuee-opacity-doux` (projets, secteurs, études de cas, 0.3). Mettre 0 les fait disparaître.
+
+La texture n’a pas besoin d’être régénérée. Si un jour vous voulez la refaire : `npm run grain`.
 
 ## Ajouter un secteur
 
@@ -172,6 +197,8 @@ La première fois, Cloudflare vous demande de vous connecter dans le navigateur.
 | `npm run build` | Vérifie et construit le site (comme en ligne) |
 | `npm run preview` | Affiche le site construit |
 | `npm run deploy` | Construit et publie sur Cloudflare |
+| `npm run screenshots -- <dossier>` | Captures de comparaison (accueil, /projets, étude de cas) dans `screenshots/<dossier>/`, site lancé avec `npm run preview -- --port 4330` |
+| `npm run grain` | Régénère la texture de grain (rarement utile) |
 
 ## En cas de problème
 

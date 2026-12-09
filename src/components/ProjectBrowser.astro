@@ -77,7 +77,7 @@ const plural = (n: number) => `${n} projet${n > 1 ? 's' : ''}`;
 
   <p class="mt-10 text-sm text-ink-2" aria-live="polite" data-count>{plural(visibleCount)}</p>
 
-  <div class="mt-6 grid gap-6 md:grid-cols-2" data-grid>
+  <div class="mt-6 grid gap-6 lg:grid-cols-2" data-grid>
     {
       projects.map((p, i) => (
         <div hidden={activeType ? p.data.type !== activeType : undefined} data-cell>

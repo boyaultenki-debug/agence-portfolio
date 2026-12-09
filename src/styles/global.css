@@ -1,12 +1,26 @@
 @import 'tailwindcss';
 
-/* Inter Tight auto-hébergée (aucun appel à Google Fonts). Sous-ensembles latin + latin-ext. */
-@import '@fontsource/inter-tight/latin-400.css';
-@import '@fontsource/inter-tight/latin-500.css';
-@import '@fontsource/inter-tight/latin-600.css';
-@import '@fontsource/inter-tight/latin-ext-400.css';
-@import '@fontsource/inter-tight/latin-ext-500.css';
-@import '@fontsource/inter-tight/latin-ext-600.css';
+/*
+ * Inter Tight auto-hébergée (aucun appel à Google Fonts). Fichiers « 400.css »… : chaque sous-ensemble
+ * (latin, latin-ext…) a son unicode-range, donc seul celui dont la page a besoin est téléchargé.
+ */
+@import '@fontsource/inter-tight/400.css';
+@import '@fontsource/inter-tight/500.css';
+@import '@fontsource/inter-tight/600.css';
+
+/*
+ * Police de secours aux proportions d'Inter Tight (Arial ajustée), affichée le temps que la vraie police arrive :
+ * le texte garde la même largeur et la même hauteur de ligne, donc rien ne bouge au chargement (CLS 0).
+ * Valeurs calculées avec @capsizecss/unpack à partir des fichiers Inter Tight 400 et Arial.
+ */
+@font-face {
+  font-family: 'Inter Tight Fallback';
+  src: local('Arial'), local('ArialMT'), local('Liberation Sans'), local('Helvetica');
+  size-adjust: 96.39%;
+  ascent-override: 100.51%;
+  descent-override: 25.03%;
+  line-gap-override: 0%;
+}
 
 /*
  * Design tokens « Swiss minimal, version douce ».
@@ -33,7 +47,7 @@
   --text-shadow-*: initial;
   --radius-*: initial;
 
-  --font-sans: 'Inter Tight', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-sans: 'Inter Tight', 'Inter Tight Fallback', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
 
   --text-body: 1.125rem;
   --text-body--line-height: 1.6;

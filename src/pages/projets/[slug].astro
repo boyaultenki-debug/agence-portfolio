@@ -181,7 +181,7 @@ const description = data.resume || `${typeLabel(data.type)} réalisé par ${sett
       data.galerie.length > 0 && (
         <section class="wrap mt-24" aria-labelledby="galerie-titre">
           <h2 id="galerie-titre" class="sr-only">Galerie</h2>
-          <div class="grid gap-6 md:grid-cols-2">
+          <div class="grid gap-6 lg:grid-cols-2">
             {data.galerie.map((g, i) => (
               <figure class={data.galerie.length % 2 === 1 && i === 0 ? 'md:col-span-2' : ''} data-reveal>
                 <div class="zoom-frame bg-card">
@@ -249,7 +249,7 @@ const description = data.resume || `${typeLabel(data.type)} réalisé par ${sett
             Tout le secteur {sector.data.nom}
           </a>
         </div>
-        <div class="mt-10 grid gap-6 md:grid-cols-2">
+        <div class="mt-10 grid gap-6 lg:grid-cols-2">
           {sameSector.map((p) => (
             <ProjectPanel project={p} color={colors.get(p.id)!} size="compact" sectorName={sector.data.nom} />
           ))}
