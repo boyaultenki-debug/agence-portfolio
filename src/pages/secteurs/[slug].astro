@@ -2,10 +2,10 @@
 import type { GetStaticPaths } from 'astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHeader from '../../components/PageHeader.astro';
-import ProjectCard from '../../components/ProjectCard.astro';
+import ProjectPanel from '../../components/ProjectPanel.astro';
 import SectionTitle from '../../components/SectionTitle.astro';
 import CtaBlock from '../../components/CtaBlock.astro';
-import { getActiveSectors, getProjects, getSettings } from '../../lib/content';
+import { getActiveSectors, getProjects, getSettings, getPanelColors } from '../../lib/content';
 import { renderRichText } from '../../lib/markdoc';
 import { filled } from '../../lib/seo';
 
@@ -19,6 +19,7 @@ const { sector, count } = Astro.props;
 const settings = await getSettings();
 const projects = (await getProjects()).filter((p) => p.data.secteur === sector.id);
 const intro = renderRichText(sector.data.intro);
+const colors = await getPanelColors();
 const ville = settings.ville;
 
 const h1 = `Création de site web pour ${sector.data.pluriel} à ${ville}`;
@@ -57,8 +58,10 @@ const description = (
     <SectionTitle number="01" title={`Nos réalisations : ${sector.data.nom.toLowerCase()}`} id="realisations">
       <a href="/projets/" class="btn-link text-base">Tous les projets</a>
     </SectionTitle>
-    <div class="mt-10 grid gap-x-6 gap-y-14 md:grid-cols-2 lg:grid-cols-3">
-      {projects.map((p, i) => <ProjectCard project={p} sectorName={sector.data.nom} eager={i < 2} headingLevel="h3" />)}
+    <div class="mt-10 grid gap-6 md:grid-cols-2">
+      {projects.map((p, i) => (
+        <ProjectPanel project={p} color={colors.get(p.id)!} size="compact" sectorName={sector.data.nom} eager={i < 2} />
+      ))}
     </div>
   </section>
 
