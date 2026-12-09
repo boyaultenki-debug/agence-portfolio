@@ -198,8 +198,10 @@ const meta = [sectorName, typeLabel(data.type)].filter(Boolean).join(' · ');
   .panel {
     padding: 20px;
   }
+  /* Les captures passent au-dessus du grain (z-index 1) : seul le fond est granuleux. */
   .panel-stage {
     position: relative;
+    z-index: 2;
     margin-top: 20px;
   }
   .panel--duo .panel-stage {

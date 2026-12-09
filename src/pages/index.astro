@@ -1,20 +1,23 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import SectionTitle from '../components/SectionTitle.astro';
-import ProjectCard from '../components/ProjectCard.astro';
+import ProjectPanel from '../components/ProjectPanel.astro';
 import CtaBlock from '../components/CtaBlock.astro';
 import Txt from '../components/Txt.astro';
-import { getFeaturedProjects, getActiveSectors, getSectorMap, getSettings } from '../lib/content';
+import { getFeaturedProjects, getActiveSectors, getSectorMap, getSettings, getPanelColors } from '../lib/content';
 import { SERVICES, PROCESS } from '../data/offre';
 
 const settings = await getSettings();
-// Le hero montre les 3 premiers projets mis en avant (champ « Ordre » dans Keystatic).
+// « Projets récents » : les 3 premiers projets mis en avant (champ « Ordre » dans Keystatic).
 const featured = (await getFeaturedProjects()).slice(0, 3);
+const colors = await getPanelColors();
 const sectors = await getActiveSectors();
 const sectorMap = await getSectorMap();
 
-// Numérotation des sections : « Secteurs » n'existe que si au moins un secteur a un projet publié.
-const num = (n: number) => String(sectors.length > 0 ? n : n - 1).padStart(2, '0');
+// Numérotation des sections : 01 Projets récents, 02 Secteurs, 03 Services, 04 Process.
+// Une section absente (aucun projet, aucun secteur actif) décale les numéros suivants.
+const order = [featured.length > 0 && 'projets', sectors.length > 0 && 'secteurs', 'services', 'process'].filter(Boolean);
+const num = (key: string) => String(order.indexOf(key) + 1).padStart(2, '0');
 
 const title = `${settings.nom} — Agence web à ${settings.ville}`;
 const description = `Des sites web simples et soignés pour les commerces et les PME à ${settings.ville} : sites vitrines, e-commerce et projets sur mesure.`;
@@ -35,31 +38,37 @@ const description = `Des sites web simples et soignés pour les commerces et les
       <a href="/contact/" class="btn-secondary">Parler de mon projet</a>
     </div>
 
-    {
-      featured.length > 0 && (
-        <div class="hero-projects wallet mt-14 grid gap-5 md:grid-cols-3" data-reveal>
+  </section>
+
+  <!-- 01 Projets récents -->
+  {
+    featured.length > 0 && (
+      <section class="wrap mt-24 lg:mt-28" aria-labelledby="projets-titre">
+        <SectionTitle number={num('projets')} title="Projets récents" id="projets-titre">
+          <a href="/projets/" class="btn-link group text-base">
+            Tous les projets <span class="arrow" aria-hidden="true">→</span>
+          </a>
+        </SectionTitle>
+        <div class="mt-10 flex flex-col gap-8">
           {featured.map((p, i) => (
-            <ProjectCard
+            <ProjectPanel
               project={p}
-              compact
-              eager={i < 3}
-              sizes="(min-width: 48rem) 30vw, 100vw"
-              headingLevel="h2"
+              color={colors.get(p.id)!}
+              size="large"
+              eager={i === 0}
               sectorName={p.data.secteur ? sectorMap.get(p.data.secteur)?.data.nom : undefined}
             />
           ))}
         </div>
-      )
-    }
-  </section>
+      </section>
+    )
+  }
 
-  <!-- 01 Secteurs -->
+  <!-- 02 Secteurs -->
   {
     sectors.length > 0 && (
       <section class="wrap mt-28 scroll-mt-8" aria-labelledby="secteurs" id="secteurs-section">
-        <SectionTitle number={num(1)} title="Secteurs" id="secteurs">
-          <a href="/projets/" class="btn-link text-base">Tous les projets</a>
-        </SectionTitle>
+        <SectionTitle number={num('secteurs')} title="Secteurs" id="secteurs" />
         <ul class="mt-10">
           {sectors.map(({ sector, count }) => (
             <li class="border-b border-line first:border-t" data-reveal>
@@ -80,9 +89,9 @@ const description = `Des sites web simples et soignés pour les commerces et les
     )
   }
 
-  <!-- 02 Services -->
+  <!-- 03 Services -->
   <section class="wrap mt-28" aria-labelledby="services-titre">
-    <SectionTitle number={num(2)} title="Services" id="services-titre">
+    <SectionTitle number={num('services')} title="Services" id="services-titre">
       <a href="/services/" class="btn-link text-base">Détail des offres et tarifs</a>
     </SectionTitle>
     <ul class="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
@@ -101,9 +110,9 @@ const description = `Des sites web simples et soignés pour les commerces et les
     </ul>
   </section>
 
-  <!-- 03 Process -->
+  <!-- 04 Process -->
   <section class="wrap mt-28 scroll-mt-8" id="process" aria-labelledby="process-titre">
-    <SectionTitle number={num(3)} title="Process" id="process-titre" />
+    <SectionTitle number={num('process')} title="Process" id="process-titre" />
     <ol class="mt-10 grid gap-x-6 gap-y-10 md:grid-cols-2 lg:grid-cols-4">
       {
         PROCESS.map((step, i) => (
@@ -129,21 +138,12 @@ const description = `Des sites web simples et soignés pour les commerces et les
 </BaseLayout>
 
 <style>
-  /* ~90px sous la nav sur desktop ; réduit sur les écrans peu hauts pour garder les 3 projets visibles. */
   .hero {
     padding-top: 48px;
   }
   @media (min-width: 64rem) {
     .hero {
       padding-top: 90px;
-    }
-  }
-  @media (min-width: 64rem) and (max-height: 820px) {
-    .hero {
-      padding-top: 56px;
-    }
-    .hero-projects {
-      margin-top: 2.5rem;
     }
   }
 </style>
