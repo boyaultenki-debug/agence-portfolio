@@ -54,9 +54,10 @@ const meta = [sectorName, typeLabel(data.type)].filter(Boolean).join(' · ');
   data-reveal
 >
   <Tag
-    class:list={['panel grain', `panel--${size}`, `panel--${layout}`]}
+    class:list={['panel grad-panel grain', `panel--${size}`, `panel--${layout}`]}
     data-couleur={color}
     data-panel
+    data-glow={isLink ? true : undefined}
     {...isLink ? { href: `/projets/${project.id}/` } : {}}
   >
     {
@@ -118,18 +119,6 @@ const meta = [sectorName, typeLabel(data.type)].filter(Boolean).join(' · ');
     border-radius: 20px;
     overflow: hidden;
     color: var(--color-ink);
-    /* Taches de couleur : positions animables (déclarées avec @property dans global.css). */
-    background:
-      radial-gradient(circle at var(--mx) var(--my), rgb(255 255 255 / var(--glow)), transparent 38%),
-      radial-gradient(circle at var(--g1x) var(--g1y), var(--pa), transparent 55%),
-      radial-gradient(circle at var(--g2x) var(--g2y), var(--pb), transparent 55%),
-      var(--pbg);
-    transition:
-      --g1x 900ms var(--ease-out-soft),
-      --g1y 900ms var(--ease-out-soft),
-      --g2x 900ms var(--ease-out-soft),
-      --g2y 900ms var(--ease-out-soft),
-      --glow 400ms ease;
   }
   .panel:focus-visible {
     outline: 2px solid var(--color-accent);
@@ -361,36 +350,7 @@ const meta = [sectorName, typeLabel(data.type)].filter(Boolean).join(' · ');
       a.panel:focus-visible .shot--phone .lift {
         transform: translateY(-6px) rotate(-1.5deg);
       }
-      /* Les taches de couleur glissent et une lueur suit le pointeur. */
-      a.panel:hover {
-        --g1x: 18%;
-        --g1y: 32%;
-        --g2x: 80%;
-        --g2y: 76%;
-        --glow: 0.45;
-      }
     }
   }
 </style>
 
-<script>
-  // Lueur qui suit le pointeur (souris uniquement, mouvement autorisé). Une seule écoute pour toute la page.
-  const fine = matchMedia('(hover: hover) and (prefers-reduced-motion: no-preference)');
-  if (fine.matches) {
-    let frame = 0;
-    document.addEventListener(
-      'pointermove',
-      (e) => {
-        const panel = (e.target as Element | null)?.closest?.<HTMLElement>('a[data-panel]');
-        if (!panel || frame) return;
-        frame = requestAnimationFrame(() => {
-          frame = 0;
-          const r = panel.getBoundingClientRect();
-          panel.style.setProperty('--mx', `${((e.clientX - r.left) / r.width) * 100}%`);
-          panel.style.setProperty('--my', `${((e.clientY - r.top) / r.height) * 100}%`);
-        });
-      },
-      { passive: true },
-    );
-  }
-</script>

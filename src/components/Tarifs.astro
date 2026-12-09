@@ -23,8 +23,10 @@ const euros = (n: number) => `${new Intl.NumberFormat('fr-FR').format(n)} €`;
         <li
           class:list={[
             'tarif card-lift flex flex-col p-6 lg:p-8',
-            f.recommande ? 'tarif--reco order-first lg:order-none' : '',
+            f.recommande ? 'tarif--reco grad-panel grain order-first lg:order-none' : '',
           ]}
+          data-couleur={f.recommande ? 'violet' : undefined}
+          data-glow={f.recommande ? true : undefined}
           data-reveal
         >
           <div class="flex min-h-7 items-start justify-between gap-4">
@@ -71,10 +73,20 @@ const euros = (n: number) => `${new Intl.NumberFormat('fr-FR').format(n)} €`;
 <style>
   .tarif {
     border: 1px solid var(--color-line);
-    border-radius: 8px;
+    border-radius: 20px;
+    background: var(--color-white);
   }
-  /* Formule recommandée : bordure plus contrastée, même épaisseur (le contenu reste aligné). */
+  /* Formule recommandée : panneau en dégradé granuleux (même épaisseur de bordure, le contenu reste aligné). */
   .tarif--reco {
-    border-color: var(--color-ink);
+    border-color: transparent;
+    background: revert-layer;
+  }
+  /* Le contenu passe au-dessus du grain. */
+  .tarif--reco > * {
+    position: relative;
+    z-index: 2;
+  }
+  .tarif--reco :global(.border-line-soft) {
+    border-color: rgb(17 17 17 / 0.14);
   }
 </style>

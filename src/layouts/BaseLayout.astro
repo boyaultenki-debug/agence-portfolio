@@ -79,5 +79,26 @@ const activeSectors = await getActiveSectors();
         items.forEach((el) => el.classList.add('is-visible'));
       }
     </script>
+    <script>
+      // Lueur qui suit le pointeur sur les panneaux en dégradé ([data-glow]).
+      // Souris uniquement, mouvement autorisé ; une seule écoute pour toute la page, une mise à jour par image.
+      if (matchMedia('(hover: hover) and (prefers-reduced-motion: no-preference)').matches) {
+        let frame = 0;
+        document.addEventListener(
+          'pointermove',
+          (e) => {
+            const el = (e.target as Element | null)?.closest?.<HTMLElement>('[data-glow]');
+            if (!el || frame) return;
+            frame = requestAnimationFrame(() => {
+              frame = 0;
+              const r = el.getBoundingClientRect();
+              el.style.setProperty('--mx', `${((e.clientX - r.left) / r.width) * 100}%`);
+              el.style.setProperty('--my', `${((e.clientY - r.top) / r.height) * 100}%`);
+            });
+          },
+          { passive: true },
+        );
+      }
+    </script>
   </body>
 </html>

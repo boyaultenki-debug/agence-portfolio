@@ -300,6 +300,28 @@
     border-radius: 8px;
   }
 
+  /*
+   * Panneau en dégradé (projets, offres, formule recommandée) : deux taches de couleur sur une teinte de fond,
+   * couleur choisie par data-couleur. Avec data-glow, les taches glissent au survol et une lueur suit le pointeur.
+   * Le texte secondaire y est foncé pour rester AA sur les taches de couleur.
+   */
+  .grad-panel {
+    --color-ink-2: #262626;
+    --color-muted: #1a1a1a;
+    border-radius: 20px;
+    background:
+      radial-gradient(circle at var(--mx) var(--my), rgb(255 255 255 / var(--glow)), transparent 38%),
+      radial-gradient(circle at var(--g1x) var(--g1y), var(--pa), transparent 55%),
+      radial-gradient(circle at var(--g2x) var(--g2y), var(--pb), transparent 55%),
+      var(--pbg);
+    transition:
+      --g1x 900ms var(--ease-out-soft),
+      --g1y 900ms var(--ease-out-soft),
+      --g2x 900ms var(--ease-out-soft),
+      --g2y 900ms var(--ease-out-soft),
+      --glow 400ms ease;
+  }
+
   /* Grain : texture pré-générée (public/textures/grain.webp), répétée, en overlay. */
   .grain {
     position: relative;
@@ -459,6 +481,18 @@
   }
   a:hover .logo-dot {
     transform: translateY(-4px);
+  }
+}
+
+/* Panneaux en dégradé : les taches glissent au survol (souris uniquement, mouvement autorisé). */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  [data-glow]:hover,
+  [data-glow]:focus-within {
+    --g1x: 18%;
+    --g1y: 32%;
+    --g2x: 80%;
+    --g2y: 76%;
+    --glow: 0.45;
   }
 }
 
