@@ -79,6 +79,43 @@
   --panel-menthe-bg: #e8f5f1;
 }
 
+/* Positions des taches de couleur des panneaux et de la lueur au survol : déclarées pour pouvoir être animées. */
+@property --g1x {
+  syntax: '<percentage>';
+  inherits: false;
+  initial-value: 10%;
+}
+@property --g1y {
+  syntax: '<percentage>';
+  inherits: false;
+  initial-value: 20%;
+}
+@property --g2x {
+  syntax: '<percentage>';
+  inherits: false;
+  initial-value: 90%;
+}
+@property --g2y {
+  syntax: '<percentage>';
+  inherits: false;
+  initial-value: 90%;
+}
+@property --mx {
+  syntax: '<percentage>';
+  inherits: false;
+  initial-value: 50%;
+}
+@property --my {
+  syntax: '<percentage>';
+  inherits: false;
+  initial-value: 50%;
+}
+@property --glow {
+  syntax: '<number>';
+  inherits: false;
+  initial-value: 0;
+}
+
 /* Chaque panneau reçoit sa couleur via data-couleur ; les composants lisent --pa, --pb, --pbg. */
 [data-couleur='bleu'] { --pa: var(--panel-bleu-a); --pb: var(--panel-bleu-b); --pbg: var(--panel-bleu-bg); }
 [data-couleur='ciel'] { --pa: var(--panel-ciel-a); --pb: var(--panel-ciel-b); --pbg: var(--panel-ciel-bg); }

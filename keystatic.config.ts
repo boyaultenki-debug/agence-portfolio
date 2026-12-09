@@ -119,6 +119,20 @@ export default config({
           options: TYPES,
           defaultValue: 'vitrine',
         }),
+        couleurPanneau: fields.select({
+          label: 'Couleur du panneau',
+          description:
+            'Couleur du dégradé derrière les captures. « Automatique » alterne les couleurs selon l’ordre des projets.',
+          options: [
+            { label: 'Automatique', value: 'auto' },
+            { label: 'Bleu', value: 'bleu' },
+            { label: 'Ciel', value: 'ciel' },
+            { label: 'Violet', value: 'violet' },
+            { label: 'Pêche', value: 'peche' },
+            { label: 'Menthe', value: 'menthe' },
+          ],
+          defaultValue: 'auto',
+        }),
         annee: fields.integer({
           label: 'Année',
           defaultValue: new Date().getFullYear(),

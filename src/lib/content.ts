@@ -113,6 +113,25 @@ export async function getActiveTypes(): Promise<{ value: ProjectType; label: str
   );
 }
 
+/** Couleurs de panneau, dans l'ordre d'alternance automatique (variables CSS --panel-<couleur>-*). */
+export const PANEL_COLORS = ['bleu', 'ciel', 'violet', 'peche', 'menthe'] as const;
+export type PanelColor = (typeof PANEL_COLORS)[number];
+
+/**
+ * Couleur de panneau de chaque projet : celle choisie dans Keystatic,
+ * sinon une couleur qui alterne selon la position du projet dans la liste triée.
+ * Calculée sur la liste complète, pour qu'un projet garde la même couleur sur toutes les pages.
+ */
+export async function getPanelColors(): Promise<Map<string, PanelColor>> {
+  const projects = await getProjects();
+  return new Map(
+    projects.map((p, i) => [
+      p.id,
+      p.data.couleurPanneau === 'auto' ? PANEL_COLORS[i % PANEL_COLORS.length]! : p.data.couleurPanneau,
+    ]),
+  );
+}
+
 /** Texte alternatif d'une capture générée automatiquement. */
 export function captureAlt(p: Project, device: 'ordinateur' | 'mobile'): string {
   const who = p.data.client || p.data.titre;
