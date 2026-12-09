@@ -1,0 +1,135 @@
+---
+/**
+ * Les 4 façons de travailler ensemble (src/data/offre.ts), en version légère :
+ * une ligne de 4 cartes. Avec `detail`, chaque carte peut déplier « Ce qui est inclus ».
+ */
+import { SERVICES } from '../data/offre';
+
+interface Props {
+  /** Affiche la description et la liste dépliable « Ce qui est inclus » (page Services). */
+  detail?: boolean;
+  headingLevel?: 'h2' | 'h3';
+}
+const { detail = false, headingLevel: H = 'h3' } = Astro.props;
+---
+
+<ul class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+  {
+    SERVICES.map((s, i) => (
+      <li id={detail ? s.id : undefined} class="offre card-lift scroll-mt-24" data-reveal>
+        <span class="offre-num tabular-nums" aria-hidden="true">
+          {String(i + 1).padStart(2, '0')}
+        </span>
+        <H class="h3 mt-6">
+          {detail ? (
+            s.nom
+          ) : (
+            <a href={`/services/#${s.id}`} class="after:absolute after:inset-0 after:rounded-[20px]">
+              {s.nom}
+            </a>
+          )}
+        </H>
+        <p class="mt-2 text-base text-ink-2">{detail ? s.description : s.accroche}</p>
+        {detail && (
+          <details class="inclus mt-5">
+            <summary>
+              Ce qui est inclus <span class="plus" aria-hidden="true" />
+            </summary>
+            <ul class="mt-3 text-[0.9375rem]">
+              {s.inclus.map((item) => (
+                <li class="border-t border-line-soft py-2">{item}</li>
+              ))}
+            </ul>
+          </details>
+        )}
+      </li>
+    ))
+  }
+</ul>
+
+<style>
+  .offre {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    padding: 24px;
+    border: 1px solid var(--color-line-soft);
+    border-radius: 20px;
+    background: rgb(255 255 255 / 0.8);
+  }
+  .offre-num {
+    display: inline-flex;
+    align-self: flex-start;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: var(--color-card);
+    font-size: 0.8125rem;
+    font-weight: 500;
+    color: var(--color-ink-2);
+  }
+  .inclus {
+    margin-top: auto;
+    padding-top: 20px;
+  }
+  .inclus summary {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 14px;
+    border-radius: 999px;
+    background: var(--color-card);
+    font-size: 0.875rem;
+    font-weight: 500;
+    cursor: pointer;
+    list-style: none;
+    transition: background-color 200ms ease;
+  }
+  .inclus summary::-webkit-details-marker {
+    display: none;
+  }
+  .inclus summary:hover {
+    background: var(--color-line-soft);
+  }
+  /* « + » qui tourne en « × » à l'ouverture. */
+  .plus {
+    position: relative;
+    width: 10px;
+    height: 10px;
+    transition: transform 300ms var(--ease-out-soft);
+  }
+  .plus::before,
+  .plus::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 0;
+    width: 100%;
+    height: 1.5px;
+    background: currentColor;
+    translate: 0 -50%;
+  }
+  .plus::after {
+    rotate: 90deg;
+  }
+  .inclus[open] .plus {
+    transform: rotate(45deg);
+  }
+  /* Ouverture en douceur (navigateurs récents). */
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (interpolate-size: allow-keywords) {
+      .inclus {
+        interpolate-size: allow-keywords;
+      }
+      .inclus::details-content {
+        height: 0;
+        overflow: clip;
+        transition:
+          height 350ms var(--ease-out-soft),
+          content-visibility 350ms allow-discrete;
+      }
+      .inclus[open]::details-content {
+        height: auto;
+      }
+    }
+  }
+</style>

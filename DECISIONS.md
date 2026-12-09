@@ -73,7 +73,10 @@ Pour éditer depuis le site en ligne plutôt qu’en local :
 - **Tri** : champ « Ordre » croissant, puis année décroissante.
 
 ### Pages et navigation
-- **Filtres /projets** : sans JavaScript, les filtres secteur mènent aux pages `/secteurs/<slug>/` et les filtres type à des pages `/projets/type/<type>/`. Avec JavaScript, le filtrage est instantané, l’URL est mise à jour (`?secteur=…&type=…`), le nombre de résultats est annoncé aux lecteurs d’écran, et un état vide propose de réinitialiser ou de nous contacter.
+- **/projets sans tri** (à ta demande, décembre 2026) : tous les projets en une grille, dans l’ordre de Keystatic ; les filtres secteur/type et les pages `/projets/type/<type>/` sont supprimés. Les pages `/secteurs/<slug>/` restent (référencement local).
+- **Accueil, décembre 2026** : « Secteurs » liste tous les secteurs qu’on peut traiter (Keystatic › Secteurs), même sans projet ; une tuile sans projet mène au formulaire avec le secteur présélectionné. « Services » est remplacé par « Tarifs et offres » (les 3 formules + les 4 façons de travailler), et le Process devient une frise aux cartes alternées gauche/droite. « Restaurant & bar » devient « Restaurant, café & bar », « Commerce & boutique » devient « Magasin & boutique ».
+- **Menu en pilules** : icône maison pour l’accueil, onglet Process retiré (le Process reste sur l’accueil et dans le pied de page). La pilule noire de l’onglet courant glisse vers le nouvel onglet au changement de page grâce aux View Transitions entre documents (CSS seul, sans JavaScript ; Chrome, Edge et Safari récents ; Firefox : navigation normale). Tous les boutons passent en pilule.
+- **/services** : les tarifs en haut, puis les 4 façons de travailler en cartes légères avec « Ce qui est inclus » dépliable.
 - **Formulaire** : avec JavaScript, envoi en `fetch` et confirmation sur place ; sans JavaScript, envoi classique et redirection vers `/contact/merci/`. Anti-spam : champ caché `botcheck` (honeypot Web3Forms). Le paramètre `?secteur=` pré-sélectionne la liste. Elle ne propose que les secteurs ayant un projet publié, plus « Autre », conformément à la règle « un secteur sans projet n’apparaît nulle part ».
 - **Menu mobile** : élément `<details>` natif, fonctionne sans JavaScript.
 - **Lien « Secteurs »** du menu : ancre vers la section 02 de l’accueil (pas de page index des secteurs, non demandée).

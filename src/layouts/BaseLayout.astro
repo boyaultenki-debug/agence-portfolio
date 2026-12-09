@@ -6,7 +6,7 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import Seo, { type SeoProps } from '../components/Seo.astro';
 import Nuees from '../components/Nuees.astro';
-import { getSettings, getActiveSectors } from '../lib/content';
+import { getSettings, getAllSectors } from '../lib/content';
 
 type Props = SeoProps & {
   /** Nuées décoratives : « fort » (accueil), « doux » (projets, secteurs, études de cas) ou aucune. */
@@ -16,7 +16,7 @@ type Props = SeoProps & {
 const { ambiance = 'aucune', ...seo } = Astro.props;
 
 const settings = await getSettings();
-const activeSectors = await getActiveSectors();
+const allSectors = await getAllSectors();
 ---
 
 <!doctype html>
@@ -46,7 +46,7 @@ const activeSectors = await getActiveSectors();
       <script is:inline defer src="https://cloud.umami.is/script.js" data-website-id="VOTRE-ID"></script>
     -->
   </head>
-  <body class="relative isolate flex min-h-dvh flex-col" data-ambiance={ambiance}>
+  <body id="top" class="relative isolate flex min-h-dvh flex-col" data-ambiance={ambiance}>
     {ambiance !== 'aucune' && <Nuees intensite={ambiance} />}
     <a
       href="#contenu"
@@ -57,7 +57,7 @@ const activeSectors = await getActiveSectors();
     <main id="contenu" tabindex="-1" class="flex-1 focus:outline-none">
       <slot />
     </main>
-    <Footer settings={settings} sectors={activeSectors.map((s) => s.sector)} />
+    <Footer settings={settings} sectors={allSectors} />
 
     <script>
       // Apparition douce au scroll. Sans effet si prefers-reduced-motion (voir global.css).

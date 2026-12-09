@@ -1,14 +1,12 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHeader from '../components/PageHeader.astro';
-import CtaBlock from '../components/CtaBlock.astro';
 import Tarifs from '../components/Tarifs.astro';
 import { getSettings } from '../lib/content';
-import { SERVICES, PROCESS } from '../data/offre';
+import SectionTitle from '../components/SectionTitle.astro';
+import Offres from '../components/Offres.astro';
 
 const settings = await getSettings();
-// Une couleur de panneau par offre (variables --panel-* de global.css).
-const COULEURS = ['bleu', 'ciel', 'violet', 'menthe'] as const;
 const crumbs = [
   { name: 'Accueil', path: '/' },
   { name: 'Services', path: '/services/' },
@@ -24,62 +22,14 @@ const crumbs = [
   <PageHeader
     title="Services"
     crumbs={crumbs}
-    lead="Quatre façons de travailler ensemble. Chaque projet commence par un échange pour comprendre votre activité."
+    lead="Trois formules claires, création et abonnement tout inclus. Chaque projet commence par un échange pour comprendre votre activité."
   />
 
-  {
-    SERVICES.map((s, i) => (
-      <section class="wrap mt-24 scroll-mt-8" id={s.id} aria-labelledby={`${s.id}-titre`}>
-        <div class="rule grid-12 gap-y-6 pt-5" data-reveal>
-          <span class="col-span-12 text-base font-medium text-accent md:col-span-2" aria-hidden="true">
-            {String(i + 1).padStart(2, '0')}
-          </span>
-          <div class="col-span-12 md:col-span-10 lg:col-span-4">
-            <h2 id={`${s.id}-titre`} class="display h2">
-              {s.nom}
-            </h2>
-            <p class="mt-4 text-xl leading-snug text-ink-2">{s.accroche}</p>
-          </div>
-          <div
-            class="offre grad-panel grad-panel--doux grain card-lift col-span-12 p-6 md:col-span-10 md:col-start-3 md:p-8 lg:col-span-6 lg:col-start-7"
-            data-couleur={COULEURS[i % COULEURS.length]}
-            data-glow
-          >
-            <p class="relative z-[2] text-ink-2">{s.description}</p>
-            <h3 class="eyebrow relative z-[2] mt-8">Inclus</h3>
-            <ul class="relative z-[2] mt-3 border-t border-[rgb(17_17_17/0.14)]">
-              {s.inclus.map((item) => (
-                <li class="border-b border-[rgb(17_17_17/0.14)] py-3">{item}</li>
-              ))}
-            </ul>
-            <div class="relative z-[2] mt-8 flex flex-wrap gap-x-8 gap-y-3">
-              <a href="#tarifs" class="btn-link">Voir les formules</a>
-              <a href="/contact/" class="btn-link">Demander un devis</a>
-            </div>
-          </div>
-        </div>
-      </section>
-    ))
-  }
+  <Tarifs number="01" first />
 
-  <Tarifs number={String(SERVICES.length + 1).padStart(2, '0')} />
-
-  <section class="wrap mt-28" aria-labelledby="process-titre">
-    <div class="rule pt-5">
-      <h2 id="process-titre" class="display h2">Comment on travaille</h2>
-    </div>
-    <ol class="mt-10 grid gap-x-6 gap-y-10 md:grid-cols-2 lg:grid-cols-4">
-      {
-        PROCESS.map((step, i) => (
-          <li class="border-t border-line pt-4" data-reveal>
-            <span class="text-sm tabular-nums text-muted">Étape {i + 1}</span>
-            <h3 class="h3 mt-2">{step.nom}</h3>
-            <p class="mt-3 text-base text-ink-2">{step.description}</p>
-          </li>
-        ))
-      }
-    </ol>
+  <section class="wrap mt-28 scroll-mt-8" aria-labelledby="offres-titre">
+    <SectionTitle number="02" title="Quatre façons de travailler ensemble" id="offres-titre" />
+    <Offres detail />
   </section>
 
-  <CtaBlock />
 </BaseLayout>

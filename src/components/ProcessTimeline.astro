@@ -1,0 +1,147 @@
+---
+/**
+ * Process en frise verticale : un fil au centre, les étapes en cartes alternées à gauche et à droite.
+ * Chaque carte arrive de son côté quand elle entre à l'écran ; le fil se dessine au fil du scroll.
+ * Mobile : fil à gauche, cartes à droite. Sans JS ou avec « réduire les animations » : tout est affiché, immobile.
+ */
+import { PROCESS } from '../data/offre';
+---
+
+<ol class="timeline mt-12">
+  {
+    PROCESS.map((step, i) => (
+      <li class:list={['tl-item', i % 2 === 0 ? 'tl-left' : 'tl-right']} data-reveal>
+        <span class="tl-dot" aria-hidden="true" />
+        <div class="tl-card card-lift">
+          <span class="tl-step tabular-nums">Étape {i + 1}</span>
+          <h3 class="h3 mt-4">{step.nom}</h3>
+          <p class="mt-2 text-base text-ink-2">{step.description}</p>
+        </div>
+      </li>
+    ))
+  }
+</ol>
+
+<style>
+  .timeline {
+    position: relative;
+    --rail: 11px; /* position du fil (mobile) */
+  }
+  /* Le fil */
+  .timeline::before {
+    content: '';
+    position: absolute;
+    top: 6px;
+    bottom: 6px;
+    left: var(--rail);
+    width: 1px;
+    background: var(--color-line);
+    transform-origin: top;
+  }
+  .tl-item {
+    position: relative;
+    padding-left: calc(var(--rail) + 32px);
+  }
+  .tl-item + .tl-item {
+    margin-top: 20px;
+  }
+  .tl-dot {
+    position: absolute;
+    top: 30px;
+    left: calc(var(--rail) - 5px);
+    width: 11px;
+    height: 11px;
+    border-radius: 999px;
+    background: var(--color-ink);
+    box-shadow: 0 0 0 5px var(--color-white);
+  }
+  .tl-card {
+    padding: 24px;
+    border: 1px solid var(--color-line-soft);
+    border-radius: 20px;
+    background: rgb(255 255 255 / 0.85);
+  }
+  .tl-step {
+    display: inline-flex;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: var(--color-card);
+    font-size: 0.8125rem;
+    font-weight: 500;
+    color: var(--color-ink-2);
+  }
+
+  /* Desktop : fil au centre, cartes en quinconce qui se chevauchent légèrement en hauteur. */
+  @media (min-width: 48rem) {
+    .timeline {
+      --rail: 50%;
+    }
+    .tl-item {
+      width: 50%;
+      padding-left: 0;
+    }
+    .tl-item + .tl-item {
+      margin-top: -56px;
+    }
+    .tl-left {
+      padding-right: 48px;
+    }
+    .tl-right {
+      margin-left: 50%;
+      padding-left: 48px;
+    }
+    .tl-left .tl-dot {
+      left: auto;
+      right: -5.5px;
+    }
+    .tl-right .tl-dot {
+      left: -5.5px;
+    }
+    .tl-card {
+      max-width: 440px;
+      padding: 28px;
+    }
+    .tl-left .tl-card {
+      margin-left: auto;
+    }
+  }
+
+  /* Animations : cartes qui arrivent de leur côté, point qui apparaît, fil qui se dessine au scroll. */
+  @media (prefers-reduced-motion: no-preference) {
+    .js .tl-item[data-reveal] {
+      transform: none;
+      translate: var(--from, -48px) 0;
+      transition:
+        opacity 700ms var(--ease-out-soft),
+        translate 700ms var(--ease-out-soft);
+    }
+    .js .tl-right[data-reveal] {
+      --from: 48px;
+    }
+    .js .tl-item[data-reveal].is-visible {
+      translate: 0 0;
+    }
+    .js .tl-item[data-reveal] .tl-dot {
+      scale: 0;
+      transition: scale 500ms cubic-bezier(0.3, 1.6, 0.5, 1) 250ms;
+    }
+    .js .tl-item[data-reveal].is-visible .tl-dot {
+      scale: 1;
+    }
+    @supports (animation-timeline: view()) {
+      .timeline::before {
+        animation: trace linear both;
+        animation-timeline: view();
+        animation-range: entry 20% cover 60%;
+      }
+      @keyframes trace {
+        from {
+          transform: scaleY(0);
+        }
+        to {
+          transform: scaleY(1);
+        }
+      }
+    }
+  }
+</style>

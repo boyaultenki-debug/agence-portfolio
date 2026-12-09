@@ -275,9 +275,15 @@
     font-weight: 500;
     line-height: 1.2;
     border: 0;
-    border-radius: 6px;
+    border-radius: 999px;
     cursor: pointer;
-    transition: background-color 200ms ease;
+    transition:
+      background-color 200ms ease,
+      transform 200ms var(--ease-out-soft);
+  }
+  .btn-primary:active,
+  .btn-secondary:active {
+    transform: scale(0.97);
   }
   .btn-primary {
     background: var(--color-ink);
@@ -521,6 +527,25 @@
     --g2y: 76%;
     --glow: 0.45;
   }
+}
+
+/*
+ * Changement de page : fondu enchaîné natif entre les pages (View Transitions entre documents),
+ * et la pilule du menu glisse de l'onglet quitté vers le nouvel onglet (view-transition-name: nav-pill).
+ * Navigateurs sans support : navigation classique, sans effet. Désactivé si « réduire les animations ».
+ */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+}
+::view-transition-group(nav-pill) {
+  animation-duration: 420ms;
+  animation-timing-function: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 220ms;
 }
 
 /* Apparition au scroll (fondu + 8px). N'agit que si le JS est actif et le mouvement autorisé. */

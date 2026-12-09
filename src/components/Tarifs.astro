@@ -8,14 +8,18 @@ import { FORMULES, ABONNEMENT, MENTION_TVA } from '../data/tarifs';
 
 interface Props {
   number: string;
+  /** Titre de la section (« Tarifs » par défaut). */
+  title?: string;
+  /** Première section de la page : moins d'espace au-dessus. */
+  first?: boolean;
 }
-const { number } = Astro.props;
+const { number, title = 'Tarifs', first = false } = Astro.props;
 
 const euros = (n: number) => `${new Intl.NumberFormat('fr-FR').format(n)} €`;
 ---
 
-<section class="wrap mt-28 scroll-mt-8" id="tarifs" aria-labelledby="tarifs-titre">
-  <SectionTitle number={number} title="Tarifs" id="tarifs-titre" />
+<section class:list={['wrap scroll-mt-8', first ? 'mt-16' : 'mt-28']} id="tarifs" aria-labelledby="tarifs-titre">
+  <SectionTitle number={number} title={title} id="tarifs-titre"><slot /></SectionTitle>
 
   <ul class="mt-10 grid gap-5 lg:grid-cols-3">
     {
@@ -32,7 +36,7 @@ const euros = (n: number) => `${new Intl.NumberFormat('fr-FR').format(n)} €`;
           <div class="flex min-h-7 items-start justify-between gap-4">
             <h3 class="h3">{f.nom}</h3>
             {f.recommande && (
-              <span class="rounded-[6px] bg-ink px-2.5 py-1 text-xs font-medium text-white">Recommandé</span>
+              <span class="rounded-full bg-ink px-3 py-1 text-xs font-medium text-white">Recommandé</span>
             )}
           </div>
 

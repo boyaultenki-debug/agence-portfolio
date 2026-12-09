@@ -2,11 +2,11 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHeader from '../../components/PageHeader.astro';
 import Txt from '../../components/Txt.astro';
-import { getActiveSectors, getSettings, PROJECT_TYPES } from '../../lib/content';
+import { getAllSectors, getSettings, PROJECT_TYPES } from '../../lib/content';
 import { absoluteUrl, filled } from '../../lib/seo';
 
 const settings = await getSettings();
-const sectors = await getActiveSectors();
+const sectors = await getAllSectors();
 const hasKey = filled(settings.web3formsKey);
 const redirectUrl = absoluteUrl('/contact/merci/', Astro.site);
 

@@ -26,10 +26,6 @@ export const PROJECT_TYPES: { value: ProjectType; label: string; slug: string }[
 export function typeLabel(type: ProjectType): string {
   return PROJECT_TYPES.find((t) => t.value === type)?.label ?? type;
 }
-export function typeSlug(type: ProjectType): string {
-  return PROJECT_TYPES.find((t) => t.value === type)?.slug ?? type;
-}
-
 export function isDraft(p: Project): boolean {
   return p.data.statut !== 'publie';
 }
@@ -100,17 +96,20 @@ export async function getActiveSectors(): Promise<SectorWithCount[]> {
     .filter((s) => s.count > 0);
 }
 
+/**
+ * Tous les secteurs de Keystatic (ceux qu'on peut traiter), avec leur nombre de projets publiés.
+ * Sert à la grille « Secteurs » de l'accueil et à la liste du formulaire de contact.
+ */
+export async function getAllSectors(): Promise<SectorWithCount[]> {
+  const [sectors, projects] = await Promise.all([getCollection('secteurs'), getProjects()]);
+  return sectors
+    .sort(sortSectors)
+    .map((sector) => ({ sector, count: projects.filter((p) => p.data.secteur === sector.id).length }));
+}
+
 export async function getSectorMap(): Promise<Map<string, Sector>> {
   const sectors = await getCollection('secteurs');
   return new Map(sectors.map((s) => [s.id, s]));
-}
-
-/** Types de projet réellement utilisés (pour les filtres). */
-export async function getActiveTypes(): Promise<{ value: ProjectType; label: string; slug: string; count: number }[]> {
-  const projects = await getProjects();
-  return PROJECT_TYPES.map((t) => ({ ...t, count: projects.filter((p) => p.data.type === t.value).length })).filter(
-    (t) => t.count > 0,
-  );
 }
 
 /** Couleurs de panneau, dans l'ordre d'alternance automatique (variables CSS --panel-<couleur>-*). */

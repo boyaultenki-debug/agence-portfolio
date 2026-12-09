@@ -5,7 +5,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import ProjectPanel from '../../components/ProjectPanel.astro';
 import CtaBlock from '../../components/CtaBlock.astro';
 import Txt from '../../components/Txt.astro';
-import { getProjects, getSectorMap, getSettings, getPanelColors, isDraft, typeLabel, typeSlug } from '../../lib/content';
+import { getProjects, getSectorMap, getSettings, getPanelColors, isDraft, typeLabel } from '../../lib/content';
 import { renderRichText } from '../../lib/markdoc';
 import { absoluteUrl, filled } from '../../lib/seo';
 
@@ -103,7 +103,7 @@ const description = data.resume || `${typeLabel(data.type)} réalisé par ${sett
       <p class="eyebrow text-ink-2">
         {sector && <a href={`/secteurs/${sector.id}/`} class="link-hover">{sector.data.nom}</a>}
         {sector && <span aria-hidden="true"> · </span>}
-        <a href={`/projets/type/${typeSlug(data.type)}/`} class="link-hover">{typeLabel(data.type)}</a>
+        {typeLabel(data.type)}
       </p>
       <h1 class="display h1-page mt-4 max-w-[18ch]">{data.titre}</h1>
       {data.resume && <p class="mt-8 max-w-[52ch] text-xl leading-snug text-ink-2 lg:text-2xl"><Txt text={data.resume} /></p>}

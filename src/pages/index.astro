@@ -2,21 +2,23 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import SectionTitle from '../components/SectionTitle.astro';
 import ProjectPanel from '../components/ProjectPanel.astro';
-import CtaBlock from '../components/CtaBlock.astro';
 import Txt from '../components/Txt.astro';
-import { getFeaturedProjects, getActiveSectors, getSectorMap, getSettings, getPanelColors } from '../lib/content';
-import { SERVICES, PROCESS } from '../data/offre';
+import Tarifs from '../components/Tarifs.astro';
+import Offres from '../components/Offres.astro';
+import ProcessTimeline from '../components/ProcessTimeline.astro';
+import { getFeaturedProjects, getAllSectors, getSectorMap, getSettings, getPanelColors, PANEL_COLORS } from '../lib/content';
 
 const settings = await getSettings();
 // « Projets récents » : les 3 premiers projets mis en avant (champ « Ordre » dans Keystatic).
 const featured = (await getFeaturedProjects()).slice(0, 3);
 const colors = await getPanelColors();
-const sectors = await getActiveSectors();
+// Secteurs : tous ceux qu'on peut traiter (Keystatic › Secteurs), qu'ils aient déjà des projets ou non.
+const sectors = await getAllSectors();
 const sectorMap = await getSectorMap();
 
-// Numérotation des sections : 01 Projets récents, 02 Secteurs, 03 Services, 04 Process.
-// Une section absente (aucun projet, aucun secteur actif) décale les numéros suivants.
-const order = [featured.length > 0 && 'projets', sectors.length > 0 && 'secteurs', 'services', 'process'].filter(Boolean);
+// Numérotation des sections : 01 Projets récents, 02 Secteurs, 03 Tarifs et offres, 04 Process.
+// Une section absente (aucun projet, aucun secteur) décale les numéros suivants.
+const order = [featured.length > 0 && 'projets', sectors.length > 0 && 'secteurs', 'tarifs', 'process'].filter(Boolean);
 const num = (key: string) => String(order.indexOf(key) + 1).padStart(2, '0');
 
 const title = `${settings.nom} — Agence web à ${settings.ville}`;
@@ -64,21 +66,26 @@ const description = `Des sites web simples et soignés pour les commerces et les
     )
   }
 
-  <!-- 02 Secteurs -->
+  <!-- 02 Secteurs : ce qu'on peut traiter -->
   {
     sectors.length > 0 && (
       <section class="wrap mt-28 scroll-mt-8" aria-labelledby="secteurs" id="secteurs-section">
         <SectionTitle number={num('secteurs')} title="Secteurs" id="secteurs" />
-        <ul class="mt-10">
-          {sectors.map(({ sector, count }) => (
-            <li class="border-b border-line first:border-t" data-reveal>
-              <a href={`/secteurs/${sector.id}/`} class="group row-slide grid-12 items-baseline gap-y-1 py-6">
-                <span class="col-span-12 text-2xl font-medium tracking-[-0.03em] md:col-span-5 lg:text-[1.75rem]">
-                  {sector.data.nom}
-                </span>
-                <span class="col-span-10 text-base text-ink-2 md:col-span-5">{sector.data.accroche}</span>
-                <span class="col-span-2 text-right text-base text-ink-2 tabular-nums">
-                  {count} <span class="sr-only">{count > 1 ? 'projets' : 'projet'}</span>
+        <p class="mt-6 max-w-[560px] text-ink-2 md:ml-[calc((100%+24px)/6)]">
+          Les activités pour lesquelles on conçoit des sites et des applications. La vôtre n’y est pas ? Parlons-en.
+        </p>
+        <ul class="mt-10 grid grid-cols-2 gap-3 lg:grid-cols-3">
+          {sectors.map(({ sector, count }, i) => (
+            <li data-reveal>
+              <a
+                href={count > 0 ? `/secteurs/${sector.id}/` : `/contact/?secteur=${sector.id}`}
+                class="secteur group"
+                data-couleur={PANEL_COLORS[i % PANEL_COLORS.length]}
+              >
+                <span class="text-lg font-medium tracking-[-0.02em] sm:text-xl">{sector.data.nom}</span>
+                <span class="mt-2 mb-6 hidden sm:block text-[0.9375rem] text-ink-2">{sector.data.accroche}</span>
+                <span class="secteur-pill">
+                  {count > 0 ? `${count} projet${count > 1 ? 's' : ''}` : 'En parler'}
                   <span class="arrow" aria-hidden="true">→</span>
                 </span>
               </a>
@@ -89,55 +96,72 @@ const description = `Des sites web simples et soignés pour les commerces et les
     )
   }
 
-  <!-- 03 Services -->
-  <section class="wrap mt-28" aria-labelledby="services-titre">
-    <SectionTitle number={num('services')} title="Services" id="services-titre">
-      <a href="/services/" class="btn-link text-base">Détail des offres et tarifs</a>
-    </SectionTitle>
-    <ul class="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
-      {
-        SERVICES.map((s) => (
-          <li class="card-lift relative rounded-[8px] bg-card p-6" data-reveal>
-            <h3 class="h3">
-              <a href={`/services/#${s.id}`} class="after:absolute after:inset-0 after:rounded-[8px]">
-                {s.nom}
-              </a>
-            </h3>
-            <p class="mt-3 text-base text-ink-2">{s.description}</p>
-          </li>
-        ))
-      }
-    </ul>
-  </section>
+  <!-- 03 Tarifs et offres -->
+  <Tarifs number={num('tarifs')} title="Tarifs et offres">
+    <a href="/services/" class="btn-link group text-base">
+      Détail des offres <span class="arrow" aria-hidden="true">→</span>
+    </a>
+  </Tarifs>
+  <div class="wrap">
+    <Offres />
+  </div>
 
   <!-- 04 Process -->
   <section class="wrap mt-28 scroll-mt-8" id="process" aria-labelledby="process-titre">
     <SectionTitle number={num('process')} title="Process" id="process-titre" />
-    <ol class="mt-10 grid gap-x-6 gap-y-10 md:grid-cols-2 lg:grid-cols-4">
-      {
-        PROCESS.map((step, i) => (
-          <li class="border-t border-line pt-5" data-reveal>
-            <span class="text-sm text-muted tabular-nums">Étape {i + 1}</span>
-            <h3 class="h3 mt-2">
-              {step.nom}
-              {i < PROCESS.length - 1 && (
-                <span class="hidden text-muted lg:inline" aria-hidden="true">
-                  {' '}
-                  →
-                </span>
-              )}
-            </h3>
-            <p class="mt-3 text-base text-ink-2">{step.description}</p>
-          </li>
-        ))
-      }
-    </ol>
+    <ProcessTimeline />
   </section>
 
-  <CtaBlock />
 </BaseLayout>
 
 <style>
+  /* Tuiles secteur : blanches, la teinte pastel de leur couleur apparaît au survol. */
+  .secteur {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    height: 100%;
+    padding: 18px;
+    border: 1px solid var(--color-line-soft);
+    border-radius: 20px;
+    background: rgb(255 255 255 / 0.8);
+    transition:
+      background-color 300ms ease,
+      border-color 300ms ease,
+      transform 300ms var(--ease-out-soft);
+  }
+  @media (min-width: 40rem) {
+    .secteur {
+      gap: 0;
+      padding: 24px;
+    }
+  }
+  .secteur:hover {
+    background: var(--pbg);
+    border-color: transparent;
+  }
+  .secteur-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    align-self: flex-start;
+    margin-top: auto;
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: var(--color-card);
+    font-size: 0.8125rem;
+    font-weight: 500;
+    transition: background-color 300ms ease;
+  }
+  .secteur:hover .secteur-pill {
+    background: var(--color-white);
+  }
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .secteur:hover {
+      transform: translateY(-4px);
+    }
+  }
+
   .hero {
     padding-top: 48px;
   }

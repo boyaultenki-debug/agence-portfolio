@@ -1,26 +1,89 @@
 ---
+/**
+ * Pied de page : une phrase qui dit ce qu'on fait et pour qui, un appel à échanger,
+ * puis les colonnes Ce qu'on fait / Secteurs / Agence / Contact.
+ */
 import Logo from './Logo.astro';
 import Txt from './Txt.astro';
-import type { Sector, Settings } from '../lib/content';
+import { SERVICES } from '../data/offre';
+import type { Settings, SectorWithCount } from '../lib/content';
 
 interface Props {
   settings: Settings;
-  sectors: Sector[];
+  /** Tous les secteurs ; ceux sans projet publié mènent au formulaire de contact. */
+  sectors: SectorWithCount[];
 }
 const { settings, sectors } = Astro.props;
 const year = new Date().getFullYear();
 ---
 
 <footer class="wrap mt-32 pb-10">
-  <div class="rule grid-12 gap-y-10 pt-10">
+  <div class="footer-hero rule pt-12 lg:pt-16">
+    <p class="display max-w-[900px] text-[2rem] leading-[1.08] md:text-[2.75rem] lg:text-[3.25rem]">
+      Des sites web et des applications pour les entreprises et les particuliers.
+    </p>
+    <p class="mt-5 max-w-[620px] text-ink-2">
+      Vitrine pour un commerce, boutique en ligne, outil métier ou site personnel : on conçoit, on met en ligne et on
+      s’occupe de la suite, à <Txt text={settings.ville} /> et à distance.
+    </p>
+    <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+      <a href="/contact/" class="btn-primary">Parler de mon projet <span aria-hidden="true">→</span></a>
+      <a href={`mailto:${settings.email}`} class="btn-secondary"><Txt text={settings.email} /></a>
+    </div>
+  </div>
+
+  <div class="mt-20 grid-12 gap-y-10 border-t border-line pt-10">
     <div class="col-span-12 lg:col-span-4">
       <a href="/" class="text-3xl" aria-label={`${settings.nom}, accueil`}><Logo name={settings.nom} /></a>
       <p class="mt-5 max-w-sm text-base text-ink-2"><Txt text={settings.presentation} /></p>
     </div>
-    <div class="col-span-12 sm:col-span-4 lg:col-span-3">
+
+    <nav class="col-span-6 sm:col-span-4 lg:col-span-2" aria-labelledby="f-offres">
+      <h2 id="f-offres" class="eyebrow text-ink-2">Ce qu’on fait</h2>
+      <ul class="mt-4 space-y-2 text-base">
+        {
+          SERVICES.map((s) => (
+            <li>
+              <a class="link-hover u-anim" href={`/services/#${s.id}`}>{s.nom}</a>
+            </li>
+          ))
+        }
+        <li><a class="link-hover u-anim" href="/services/#tarifs">Tarifs</a></li>
+      </ul>
+    </nav>
+
+    {
+      sectors.length > 0 && (
+        <nav class="col-span-6 sm:col-span-4 lg:col-span-2" aria-labelledby="f-secteurs">
+          <h2 id="f-secteurs" class="eyebrow text-ink-2">Secteurs</h2>
+          <ul class="mt-4 space-y-2 text-base">
+            {sectors.map(({ sector, count }) => (
+              <li>
+                <a class="link-hover u-anim" href={count > 0 ? `/secteurs/${sector.id}/` : `/contact/?secteur=${sector.id}`}>
+                  {sector.data.nom}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      )
+    }
+
+    <nav class="col-span-6 sm:col-span-4 lg:col-span-2" aria-labelledby="f-agence">
+      <h2 id="f-agence" class="eyebrow text-ink-2">Agence</h2>
+      <ul class="mt-4 space-y-2 text-base">
+        <li><a class="link-hover u-anim" href="/">Accueil</a></li>
+        <li><a class="link-hover u-anim" href="/projets/">Projets</a></li>
+        <li><a class="link-hover u-anim" href="/services/">Services</a></li>
+        <li><a class="link-hover u-anim" href="/#process">Process</a></li>
+        <li><a class="link-hover u-anim" href="/contact/">Contact</a></li>
+      </ul>
+    </nav>
+
+    <div class="col-span-6 sm:col-span-4 lg:col-span-2">
       <h2 class="eyebrow text-ink-2">Contact</h2>
       <ul class="mt-4 space-y-2 text-base">
-        <li><a class="link-hover u-anim" href={`mailto:${settings.email}`}><Txt text={settings.email} /></a></li>
+        <li><a class="link-hover u-anim break-all" href={`mailto:${settings.email}`}><Txt text={settings.email} /></a></li>
         {
           settings.telephone && (
             <li>
@@ -42,32 +105,14 @@ const year = new Date().getFullYear();
         }
       </ul>
     </div>
-    {
-      sectors.length > 0 && (
-        <div class="col-span-6 sm:col-span-4 lg:col-span-3">
-          <h2 class="eyebrow text-ink-2">Secteurs</h2>
-          <ul class="mt-4 space-y-2 text-base">
-            {sectors.map((s) => (
-              <li>
-                <a class="link-hover u-anim" href={`/secteurs/${s.id}/`}>
-                  {s.data.nom}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </div>
-      )
-    }
-    <div class="col-span-6 sm:col-span-4 lg:col-span-2">
-      <h2 class="eyebrow text-ink-2">Agence</h2>
-      <ul class="mt-4 space-y-2 text-base">
-        <li><a class="link-hover u-anim" href="/projets/">Projets</a></li>
-        <li><a class="link-hover u-anim" href="/services/">Services</a></li>
-        <li><a class="link-hover u-anim" href="/contact/">Contact</a></li>
-        <li><a class="link-hover u-anim" href="/mentions-legales/">Mentions légales</a></li>
-        <li><a class="link-hover u-anim" href="/confidentialite/">Confidentialité</a></li>
-      </ul>
-    </div>
   </div>
-  <p class="mt-16 text-sm text-ink-2">© {year} {settings.nom}. Ce site n’utilise ni cookie ni traceur.</p>
+
+  <div class="mt-16 flex flex-col gap-4 text-sm text-ink-2 md:flex-row md:items-center md:justify-between">
+    <p>© {year} {settings.nom}. Ce site n’utilise ni cookie ni traceur.</p>
+    <ul class="flex flex-wrap gap-x-6 gap-y-2">
+      <li><a class="link-hover u-anim" href="/mentions-legales/">Mentions légales</a></li>
+      <li><a class="link-hover u-anim" href="/confidentialite/">Confidentialité</a></li>
+      <li><a class="link-hover u-anim group" href="#top">Haut de page <span class="arrow inline-block" aria-hidden="true">↑</span></a></li>
+    </ul>
+  </div>
 </footer>

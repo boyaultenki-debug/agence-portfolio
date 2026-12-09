@@ -2,7 +2,6 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHeader from '../../components/PageHeader.astro';
 import ProjectBrowser from '../../components/ProjectBrowser.astro';
-import CtaBlock from '../../components/CtaBlock.astro';
 import { getSettings } from '../../lib/content';
 
 const settings = await getSettings();
@@ -14,12 +13,11 @@ const crumbs = [
 
 <BaseLayout ambiance="doux"
   title={`Projets : sites web réalisés par ${settings.nom}`}
-  description={`Les sites web créés par ${settings.nom} pour des commerces, artisans et PME. Filtrez par secteur ou par type de projet.`}
+  description={`Les sites web créés par ${settings.nom} pour des commerces, artisans et PME.`}
   breadcrumbs={crumbs}
 >
-  <PageHeader title="Projets" crumbs={crumbs} lead="Des sites conçus pour des commerces, artisans et PME. Filtrez par secteur pour voir ce qu’on a fait dans le vôtre." />
+  <PageHeader title="Projets" crumbs={crumbs} lead="Des sites et des applications conçus pour des commerces, des artisans, des PME et des particuliers." />
   <section class="wrap mt-16" aria-label="Liste des projets">
     <ProjectBrowser />
   </section>
-  <CtaBlock />
 </BaseLayout>
