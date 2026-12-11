@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /contact/merci/
+
+Sitemap: https://boyaultenki-debug.github.io/agence-portfolio/sitemap-index.xml
