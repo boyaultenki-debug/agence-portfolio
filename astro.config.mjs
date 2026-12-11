@@ -4,7 +4,7 @@ import tailwindcss from '@tailwindcss/vite';
 import sitemap from '@astrojs/sitemap';
 import react from '@astrojs/react';
 import keystatic from '@keystatic/astro';
-import { SITE_URL } from './site.config.mjs';
+import { SITE_URL, BASE_PATH } from './site.config.mjs';
 
 /**
  * L'admin Keystatic (/keystatic) n'est monté qu'en développement (`npm run dev`).
@@ -15,6 +15,7 @@ const isDev = process.argv.includes('dev');
 
 export default defineConfig({
   site: SITE_URL,
+  base: BASE_PATH,
   output: 'static',
   trailingSlash: 'ignore',
   compressHTML: true,

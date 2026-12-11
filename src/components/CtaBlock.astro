@@ -1,4 +1,5 @@
 ---
+import { url } from '../lib/url';
 interface Props {
   title?: string;
   text?: string;
@@ -17,6 +18,6 @@ const {
   <div class="rounded-[8px] bg-card px-6 py-16 text-center md:px-12 lg:py-20" data-reveal>
     <h2 id="cta-title" class="display h2 mx-auto max-w-[24ch]">{title}</h2>
     <p class="mx-auto mt-4 max-w-[52ch] text-ink-2">{text}</p>
-    <a href={href} class="btn-primary mt-8 w-full sm:w-auto">{label}</a>
+    <a href={url(href)} class="btn-primary mt-8 w-full sm:w-auto">{label}</a>
   </div>
 </section>

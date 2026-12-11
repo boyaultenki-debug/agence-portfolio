@@ -1,4 +1,5 @@
 ---
+import { url } from '../../lib/url';
 import type { GetStaticPaths } from 'astro';
 import { Picture } from 'astro:assets';
 import BaseLayout from '../../layouts/BaseLayout.astro';
@@ -95,13 +96,13 @@ const description = data.resume || `${typeLabel(data.type)} réalisé par ${sett
     <header class="wrap pt-8 lg:pt-14">
       <nav aria-label="Fil d’Ariane" class="mb-8 text-sm text-ink-2">
         <ol class="flex flex-wrap gap-x-2">
-          <li class="flex gap-x-2"><a href="/" class="link-hover underline underline-offset-4">Accueil</a><span aria-hidden="true">/</span></li>
-          <li class="flex gap-x-2"><a href="/projets/" class="link-hover underline underline-offset-4">Projets</a><span aria-hidden="true">/</span></li>
+          <li class="flex gap-x-2"><a href={url('/')} class="link-hover underline underline-offset-4">Accueil</a><span aria-hidden="true">/</span></li>
+          <li class="flex gap-x-2"><a href={url('/projets/')} class="link-hover underline underline-offset-4">Projets</a><span aria-hidden="true">/</span></li>
           <li><span aria-current="page">{data.titre}</span></li>
         </ol>
       </nav>
       <p class="eyebrow text-ink-2">
-        {sector && <a href={`/secteurs/${sector.id}/`} class="link-hover">{sector.data.nom}</a>}
+        {sector && <a href={url(`/secteurs/${sector.id}/`)} class="link-hover">{sector.data.nom}</a>}
         {sector && <span aria-hidden="true"> · </span>}
         {typeLabel(data.type)}
       </p>
@@ -123,7 +124,7 @@ const description = data.resume || `${typeLabel(data.type)} réalisé par ${sett
         <div>
           <dt class="eyebrow text-ink-2">Secteur</dt>
           <dd class="mt-1 font-medium">
-            {sector ? <a href={`/secteurs/${sector.id}/`} class="link-hover underline underline-offset-4">{sector.data.nom}</a> : <span class="todo">[À REMPLIR]</span>}
+            {sector ? <a href={url(`/secteurs/${sector.id}/`)} class="link-hover underline underline-offset-4">{sector.data.nom}</a> : <span class="todo">[À REMPLIR]</span>}
           </dd>
         </div>
         <div>
@@ -226,11 +227,11 @@ const description = data.resume || `${typeLabel(data.type)} réalisé par ${sett
     hasNav && (
       <nav class="wrap mt-24" aria-label="Projets précédent et suivant">
         <div class="rule grid grid-cols-2 gap-6 pt-5">
-          <a href={`/projets/${prev.id}/`} class="group link-hover" rel="prev">
+          <a href={url(`/projets/${prev.id}/`)} class="group link-hover" rel="prev">
             <span class="text-sm text-ink-2">← Projet précédent</span>
             <span class="mt-1 block text-xl font-medium tracking-[-0.03em] lg:text-2xl">{prev.data.titre}</span>
           </a>
-          <a href={`/projets/${next.id}/`} class="group link-hover text-right" rel="next">
+          <a href={url(`/projets/${next.id}/`)} class="group link-hover text-right" rel="next">
             <span class="text-sm text-ink-2">Projet suivant →</span>
             <span class="mt-1 block text-xl font-medium tracking-[-0.03em] lg:text-2xl">{next.data.titre}</span>
           </a>
@@ -245,7 +246,7 @@ const description = data.resume || `${typeLabel(data.type)} réalisé par ${sett
       <section class="wrap mt-24" aria-labelledby="meme-secteur">
         <div class="rule flex flex-wrap items-end justify-between gap-4 pt-5">
           <h2 id="meme-secteur" class="display h2">Autres projets dans ce secteur</h2>
-          <a href={`/secteurs/${sector.id}/`} class="btn-link text-base">
+          <a href={url(`/secteurs/${sector.id}/`)} class="btn-link text-base">
             Tout le secteur {sector.data.nom}
           </a>
         </div>
@@ -260,6 +261,6 @@ const description = data.resume || `${typeLabel(data.type)} réalisé par ${sett
 
   <CtaBlock
     title={sector ? `Vous êtes dans le secteur ${sector.data.nom.toLowerCase()} ?` : 'Un projet similaire ?'}
-    href={sector ? `/contact/?secteur=${sector.id}` : '/contact/'}
+    href={url(sector ? `/contact/?secteur=${sector.id}` : '/contact/')}
   />
 </BaseLayout>

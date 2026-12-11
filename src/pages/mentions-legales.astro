@@ -1,4 +1,5 @@
 ---
+import { url } from '../lib/url';
 import LegalPage from '../components/LegalPage.astro';
 import Txt from '../components/Txt.astro';
 import { getSettings } from '../lib/content';
@@ -74,6 +75,6 @@ const v = (x: string) => x || '[À REMPLIR]';
   <h2>Données personnelles et cookies</h2>
   <p>
     Ce site ne dépose aucun cookie et n’utilise aucun traceur. Le traitement des informations envoyées via le formulaire
-    de contact est décrit dans la <a href="/confidentialite/">politique de confidentialité</a>.
+    de contact est décrit dans la <a href={url('/confidentialite/')}>politique de confidentialité</a>.
   </p>
 </LegalPage>

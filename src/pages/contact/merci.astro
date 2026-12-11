@@ -1,4 +1,5 @@
 ---
+import { url } from '../../lib/url';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { getSettings } from '../../lib/content';
 const settings = await getSettings();
@@ -9,8 +10,8 @@ const settings = await getSettings();
     <h1 class="display h1-page max-w-[16ch]">Merci, c’est bien reçu.</h1>
     <p class="mt-8 max-w-[48ch] text-xl text-ink-2">On revient vers vous rapidement, par email ou par téléphone.</p>
     <div class="mt-10 flex flex-wrap items-center gap-x-8 gap-y-4">
-      <a href="/projets/" class="btn-primary">Voir les projets <span aria-hidden="true">→</span></a>
-      <a href="/" class="btn-link">Retour à l’accueil</a>
+      <a href={url('/projets/')} class="btn-primary">Voir les projets <span aria-hidden="true">→</span></a>
+      <a href={url('/')} class="btn-link">Retour à l’accueil</a>
     </div>
   </section>
 </BaseLayout>

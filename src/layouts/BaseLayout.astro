@@ -1,4 +1,5 @@
 ---
+import { url } from '../lib/url';
 import '../styles/global.css';
 import interTight400 from '@fontsource/inter-tight/files/inter-tight-latin-400-normal.woff2?url';
 import interTight500 from '@fontsource/inter-tight/files/inter-tight-latin-500-normal.woff2?url';
@@ -27,8 +28,8 @@ const allSectors = await getAllSectors();
     <Seo {...seo} />
     <link rel="preload" href={interTight400} as="font" type="font/woff2" crossorigin />
     <link rel="preload" href={interTight500} as="font" type="font/woff2" crossorigin />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="sitemap" href="/sitemap-index.xml" />
+    <link rel="icon" type="image/svg+xml" href={url('/favicon.svg')} />
+    <link rel="sitemap" href={url('/sitemap-index.xml')} />
     <meta name="theme-color" content="#ffffff" />
     <script is:inline>
       document.documentElement.classList.add('js');

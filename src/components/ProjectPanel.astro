@@ -1,4 +1,5 @@
 ---
+import { url } from '../lib/url';
 /**
  * Panneau de projet : captures ordinateur + mobile posées sur un dégradé granuleux.
  *
@@ -58,7 +59,7 @@ const meta = [sectorName, typeLabel(data.type)].filter(Boolean).join(' · ');
     data-couleur={color}
     data-panel
     data-glow={isLink ? true : undefined}
-    {...isLink ? { href: `/projets/${project.id}/` } : {}}
+    {...isLink ? { href: url(`/projets/${project.id}/`) } : {}}
   >
     {
       isLink && (

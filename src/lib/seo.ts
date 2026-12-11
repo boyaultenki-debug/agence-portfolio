@@ -1,4 +1,5 @@
 import type { Settings } from './content';
+import { url } from './url';
 
 export interface Crumb {
   name: string;
@@ -10,8 +11,9 @@ export function filled(v: string | null | undefined): v is string {
   return !!v && v.trim() !== '' && !/\[[^\]]+\]/.test(v);
 }
 
+/** URL absolue d'une route du site (le préfixe de déploiement est ajouté ici). */
 export function absoluteUrl(path: string, site: URL | undefined): string {
-  return new URL(path, site ?? 'https://example.com').href;
+  return new URL(url(path), site ?? 'https://example.com').href;
 }
 
 export function breadcrumbLd(crumbs: Crumb[], site: URL | undefined) {

@@ -1,4 +1,5 @@
 ---
+import { url } from '../../lib/url';
 import type { GetStaticPaths } from 'astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHeader from '../../components/PageHeader.astro';
@@ -39,7 +40,7 @@ const description = (
   <PageHeader title={h1} crumbs={crumbs}>
     <p slot="eyebrow" class="eyebrow mb-4 text-ink-2">Secteur · {sector.data.nom}</p>
     <div class="mt-10 flex flex-wrap items-center gap-x-8 gap-y-4">
-      <a href={`/contact/?secteur=${sector.id}`} class="btn-primary">Parler de mon projet</a>
+      <a href={url(`/contact/?secteur=${sector.id}`)} class="btn-primary">Parler de mon projet</a>
       <a href="#realisations" class="btn-link">Voir les réalisations ({count})</a>
     </div>
   </PageHeader>
@@ -56,7 +57,7 @@ const description = (
 
   <section class="wrap mt-24" aria-labelledby="realisations">
     <SectionTitle number="01" title={`Nos réalisations : ${sector.data.nom.toLowerCase()}`} id="realisations">
-      <a href="/projets/" class="btn-link text-base">Tous les projets</a>
+      <a href={url('/projets/')} class="btn-link text-base">Tous les projets</a>
     </SectionTitle>
     <div class="mt-10 grid gap-6 lg:grid-cols-2">
       {projects.map((p, i) => (
@@ -68,6 +69,6 @@ const description = (
   <CtaBlock
     title={`Un site pour votre activité à ${ville} ?`}
     text={`Dites-nous en plus sur votre activité : le formulaire est déjà réglé sur « ${sector.data.nom} ».`}
-    href={`/contact/?secteur=${sector.id}`}
+    href={url(`/contact/?secteur=${sector.id}`)}
   />
 </BaseLayout>

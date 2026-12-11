@@ -1,4 +1,5 @@
 ---
+import { url } from '../../lib/url';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHeader from '../../components/PageHeader.astro';
 import Txt from '../../components/Txt.astro';
@@ -108,7 +109,7 @@ const crumbs = [
           <div class="sm:col-span-2">
             <p class="text-sm text-ink-2">
               Les champs marqués * sont obligatoires. Vos informations servent uniquement à répondre à votre demande
-              (<a href="/confidentialite/" class="underline underline-offset-2 link-hover">politique de confidentialité</a>).
+              (<a href={url('/confidentialite/')} class="underline underline-offset-2 link-hover">politique de confidentialité</a>).
             </p>
             <button type="submit" class="btn-primary mt-6" disabled={!hasKey} data-submit>
               Envoyer la demande <span aria-hidden="true">→</span>
@@ -120,7 +121,7 @@ const crumbs = [
         <div class="hidden rounded-[8px] bg-card p-8" data-success tabindex="-1">
           <p class="display h2">Merci, c’est bien reçu.</p>
           <p class="mt-4 text-ink-2">On revient vers vous rapidement, par email ou par téléphone.</p>
-          <a href="/projets/" class="btn-link mt-8">Voir les projets en attendant</a>
+          <a href={url('/projets/')} class="btn-link mt-8">Voir les projets en attendant</a>
         </div>
       </div>
     </div>

@@ -1,4 +1,5 @@
 ---
+import { url } from '../lib/url';
 import CtaBlock from '../components/CtaBlock.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import SectionTitle from '../components/SectionTitle.astro';
@@ -37,8 +38,8 @@ const description = `Des sites web simples et soignés pour les commerces et les
       Sites vitrines, e-commerce et projets sur mesure pour les commerces et les PME.
     </p>
     <div class="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
-      <a href="/projets/" class="btn-primary">Voir les projets</a>
-      <a href="/contact/" class="btn-secondary">Parler de mon projet</a>
+      <a href={url('/projets/')} class="btn-primary">Voir les projets</a>
+      <a href={url('/contact/')} class="btn-secondary">Parler de mon projet</a>
     </div>
 
   </section>
@@ -48,7 +49,7 @@ const description = `Des sites web simples et soignés pour les commerces et les
     featured.length > 0 && (
       <section class="wrap mt-24 lg:mt-28" aria-labelledby="projets-titre">
         <SectionTitle number={num('projets')} title="Projets récents" id="projets-titre">
-          <a href="/projets/" class="btn-link group text-base">
+          <a href={url('/projets/')} class="btn-link group text-base">
             Tous les projets <span class="arrow" aria-hidden="true">→</span>
           </a>
         </SectionTitle>
@@ -79,7 +80,7 @@ const description = `Des sites web simples et soignés pour les commerces et les
           {sectors.map(({ sector, count }, i) => (
             <li data-reveal>
               <a
-                href={count > 0 ? `/secteurs/${sector.id}/` : `/contact/?secteur=${sector.id}`}
+                href={url(count > 0 ? `/secteurs/${sector.id}/` : `/contact/?secteur=${sector.id}`)}
                 class="secteur group"
                 data-couleur={PANEL_COLORS[i % PANEL_COLORS.length]}
               >
@@ -99,7 +100,7 @@ const description = `Des sites web simples et soignés pour les commerces et les
 
   <!-- 03 Tarifs et offres -->
   <Tarifs number={num('tarifs')} title="Tarifs et offres">
-    <a href="/services/" class="btn-link group text-base">
+    <a href={url('/services/')} class="btn-link group text-base">
       Détail des offres <span class="arrow" aria-hidden="true">→</span>
     </a>
   </Tarifs>

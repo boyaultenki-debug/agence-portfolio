@@ -1,4 +1,5 @@
 ---
+import { url } from '../lib/url';
 /**
  * Section « Tarifs » : 3 formules, données dans src/data/tarifs.ts.
  * Desktop : 3 colonnes. Mobile : cartes empilées, formule recommandée en premier.
@@ -62,7 +63,7 @@ const euros = (n: number) => `${new Intl.NumberFormat('fr-FR').format(n)} €`;
           </ul>
 
           <div class="mt-8">
-            <a href="/contact/" class:list={['w-full', f.recommande ? 'btn-primary' : 'btn-secondary']}>
+            <a href={url('/contact/')} class:list={['w-full', f.recommande ? 'btn-primary' : 'btn-secondary']}>
               Choisir {f.nom}
             </a>
           </div>

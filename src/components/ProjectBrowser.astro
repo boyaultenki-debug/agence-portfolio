@@ -1,4 +1,5 @@
 ---
+import { url } from '../lib/url';
 /**
  * Grille de tous les projets publiés, en panneaux compacts (sans tri : tous les projets, dans l'ordre défini dans Keystatic).
  */
@@ -28,7 +29,7 @@ const colors = await getPanelColors();
     <div class="rounded-[20px] bg-card px-6 py-16 text-center">
       <p class="h3">Les premiers projets arrivent bientôt.</p>
       <div class="mt-8 flex justify-center">
-        <a href="/contact/" class="btn-primary">Parler de mon projet</a>
+        <a href={url('/contact/')} class="btn-primary">Parler de mon projet</a>
       </div>
     </div>
   )

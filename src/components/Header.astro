@@ -1,4 +1,5 @@
 ---
+import { url, stripBase } from '../lib/url';
 import Logo from './Logo.astro';
 
 interface Props {
@@ -11,7 +12,7 @@ const links = [
   { href: '/services/', label: 'Services' },
 ];
 
-const path = Astro.url.pathname;
+const path = stripBase(Astro.url.pathname);
 // Accueil : uniquement la page d'accueil. Projets : aussi les pages secteur.
 const isCurrent = (href: string) =>
   href === '/' ? path === '/' : path.startsWith(href) || (href === '/projets/' && path.startsWith('/secteurs/'));
@@ -21,14 +22,14 @@ const contactCurrent = path.startsWith('/contact/');
 
 <header class="wrap relative">
   <div class="grid grid-cols-[1fr_auto] items-center gap-6 py-5 md:grid-cols-[1fr_auto_1fr] lg:py-6">
-    <a href="/" class="justify-self-start text-[1.375rem]" aria-label={`${agencyName}, accueil`}>
+    <a href={url('/')} class="justify-self-start text-[1.375rem]" aria-label={`${agencyName}, accueil`}>
       <Logo name={agencyName} />
     </a>
 
     <nav aria-label="Navigation principale" class="hidden md:block">
       <ul class="pills">
         <li>
-          <a href="/" class="pill pill--home" aria-current={homeCurrent ? 'page' : undefined}>
+          <a href={url('/')} class="pill pill--home" aria-current={homeCurrent ? 'page' : undefined}>
             {homeCurrent && <span class="pill-bg" aria-hidden="true" />}
             <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
               <path d="M3.5 10.5 12 3.5l8.5 7" />
@@ -40,7 +41,7 @@ const contactCurrent = path.startsWith('/contact/');
         {
           links.map((l) => (
             <li>
-              <a href={l.href} class="pill" aria-current={isCurrent(l.href) ? 'page' : undefined}>
+              <a href={url(l.href)} class="pill" aria-current={isCurrent(l.href) ? 'page' : undefined}>
                 {isCurrent(l.href) && <span class="pill-bg" aria-hidden="true" />}
                 {l.label}
               </a>
@@ -51,7 +52,7 @@ const contactCurrent = path.startsWith('/contact/');
     </nav>
 
     <a
-      href="/contact/"
+      href={url('/contact/')}
       class="contact-btn hidden justify-self-end md:inline-flex"
       aria-current={contactCurrent ? 'page' : undefined}
     >
@@ -69,7 +70,7 @@ const contactCurrent = path.startsWith('/contact/');
             [{ href: '/', label: 'Accueil' }, ...links, { href: '/contact/', label: 'Me contacter' }].map((l) => (
               <li>
                 <a
-                  href={l.href}
+                  href={url(l.href)}
                   class="block py-3 text-[2rem] font-medium tracking-[-0.03em]"
                   aria-current={isCurrent(l.href) ? 'page' : undefined}
                 >

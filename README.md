@@ -153,7 +153,20 @@ Les demandes arrivent directement dans votre boîte mail.
 
 ---
 
-## Mettre en ligne (première fois)
+## Mettre en ligne sur GitHub Pages (en place)
+
+Le site est publié sur **https://boyaultenki-debug.github.io/agence-portfolio/**.
+Pour publier une mise à jour :
+
+```bash
+npm run deploy:pages
+```
+
+Le script compile le site et l’envoie sur la branche `gh-pages`, que GitHub sert (réglage : **Settings › Pages › Deploy from a branch › gh-pages / (root)**). Le site se met à jour une à deux minutes après.
+
+Pour passer plus tard sur un nom de domaine à la racine (ou sur Cloudflare ci-dessous), modifiez `SITE_URL` et `BASE_PATH` dans `site.config.mjs`.
+
+## Mettre en ligne sur Cloudflare (alternative)
 
 ### 1. Envoyer le code sur GitHub
 
